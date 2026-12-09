@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niña Faith Debut Script</title>
+<script>document.documentElement.classList.add("js")</script>
+<meta name="claude:search" content="A complete program flow and hosting script for an 18th birthday debut with a midnight blue royal theme. The host reads each segment's spoken lines, stage directions and music cues, from guest arrival through 18 Roses, Candles, Treasures, the cake ceremony and the closing. Set in a moonlit midnight-blue sky with glowing script titles and glass cards for each segment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Parisienne&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, warm, elegant — a royal evening read aloud by a host.
+   IDEA: the host's program booklet, set in the same moonlit midnight-blue world as the invitation page.
+   PICTURE: a night-garden banner with a glowing lily, hanging lily vines and a lily bed in the mist, her name glowing over it; glass cards for each segment.
+   COLOUR and TYPE: Royal #000080, Sapphire #0F52BA, Prussian #003153, Sapphire Navy #082567, Steel #4682B4, silver; Great Vibes + Cinzel + Lora.
+   LAYOUT: top bar, moonlit banner, event line, sticky section links, run of show, then one glass card per segment. */
+:root{color-scheme:dark;--royal:#000080;--sapphire:#0F52BA;--prussian:#003153;--navy:#082567;--steel:#4682B4;--silver:#c9d3e3;
+  --ink:#eef3fb;--muted:#b4c4de;--glass:rgba(8,37,103,.58);--line:rgba(201,211,227,.22);--accent:#9fc4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 Lora,Georgia,serif;overflow-x:clip;background:#020a2e}
+.bgsky{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 50% 30%,rgba(15,82,186,.45),transparent 70%),linear-gradient(180deg,#082567 0%,#000080 45%,#003153 100%)}
+.bgsky svg,.sky{position:absolute;inset:0;width:100%;height:100%}
+.sky .tw,.bgsky .tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.sway{animation:sway 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;background:var(--prussian);padding:8px max(5vw,16px)}
+.top .brand{font-family:"Great Vibes",cursive;color:#fff;font-size:28px;text-decoration:none;line-height:1}
+.capN{font-family:Parisienne,cursive;font-size:.92em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:999px}
+.top nav a[aria-current]{background:var(--sapphire)}
+.top nav a:hover,.top nav a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.scene{position:relative;height:clamp(460px,74vh,760px);overflow:hidden;text-align:center;color:#fff;
+  background:radial-gradient(60% 45% at 50% 42%,rgba(70,130,180,.75),transparent 70%),linear-gradient(180deg,#000080 0%,#0a2a8a 30%,#0F52BA 58%,#4682B4 80%,#082567 100%)}
+.scene-text{position:absolute;left:0;right:0;bottom:clamp(30px,7vh,90px);padding:0 16px}
+.scene .kick{font:500 clamp(13px,1.8vw,16px)/1.4 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;margin:0;color:#eef3fb;text-shadow:0 2px 12px rgba(0,0,128,.8)}
+.scene h1{font:400 clamp(56px,11vw,128px)/1.05 "Great Vibes",cursive;margin:6px 0 0;text-wrap:balance;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 44px rgba(15,82,186,.95);animation:rise 1.5s cubic-bezier(.2,.7,.2,1) .3s both}
+.decade{font:400 clamp(28px,4.4vw,48px)/1.1 "Great Vibes",cursive;margin:2px 0 0;color:#eef3fb;text-shadow:0 0 12px rgba(255,255,255,.7),0 0 30px rgba(0,0,128,.8);animation:rise 1.5s cubic-bezier(.2,.7,.2,1) .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+.cover-info{text-align:center;padding:26px max(5vw,16px);background:linear-gradient(180deg,#082567,rgba(0,0,128,.6));border-bottom:1px solid var(--line)}
+.cover-info p{margin:4px 0;font:600 clamp(14px,1.9vw,17px)/1.5 Cinzel,serif;letter-spacing:.08em;text-transform:uppercase}
+.cover-info p span{opacity:.55;margin:0 10px;font-weight:400}
+.blank{display:inline-block;min-width:9em;border-bottom:1px solid var(--silver);color:var(--muted);font-style:italic;font-size:.85em;padding:0 4px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:rgba(0,49,83,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;color:#fff;text-decoration:none;font:600 13px/1 Cinzel,serif;letter-spacing:.04em;padding:10px 14px;border-radius:999px;border:1px solid transparent}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.1);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}
+main{max-width:940px;margin:0 auto}
+.h-lily{display:inline-block;width:.66em;height:.66em;margin-right:.18em;vertical-align:-.02em;filter:drop-shadow(0 0 6px rgba(159,196,255,.7))}
+h2{font:400 clamp(40px,6vw,58px)/1.1 "Great Vibes",cursive;color:#fff;margin:0;text-wrap:balance;text-shadow:0 0 10px rgba(255,255,255,.6),0 0 28px rgba(70,130,180,.9)}
+.intro,.seg{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,40px);backdrop-filter:blur(6px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+/* lily touches across the program */
+.intro,.seg{position:relative;isolation:isolate;overflow:hidden}
+.card-lily{position:absolute;right:-6px;bottom:-4px;width:clamp(110px,16vw,190px);height:auto;z-index:-1;opacity:.32;pointer-events:none}
+.seg>header{border-bottom:0;background:linear-gradient(90deg,transparent,rgba(201,211,227,.45) 12%,rgba(201,211,227,.45) 44%,transparent 46%,transparent 54%,rgba(201,211,227,.45) 56%,rgba(201,211,227,.45) 88%,transparent) bottom/100% 1px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cg%20transform%3D'translate(10%2010)'%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(30)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(90)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(150)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(210)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(270)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(330)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%23ffffff'%20transform%3D'rotate(0)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%23ffffff'%20transform%3D'rotate(120)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%23ffffff'%20transform%3D'rotate(240)'%2F%3E%3Ccircle%20r%3D'1.7'%20fill%3D'%234682B4'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") bottom center/18px 18px no-repeat;padding-bottom:20px}
+.say::before{padding-left:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cg%20transform%3D'translate(10%2010)'%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%239fc4ff'%20opacity%3D'.75'%20transform%3D'rotate(30)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%239fc4ff'%20opacity%3D'.75'%20transform%3D'rotate(90)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%239fc4ff'%20opacity%3D'.75'%20transform%3D'rotate(150)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%239fc4ff'%20opacity%3D'.75'%20transform%3D'rotate(210)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%239fc4ff'%20opacity%3D'.75'%20transform%3D'rotate(270)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%239fc4ff'%20opacity%3D'.75'%20transform%3D'rotate(330)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%239fc4ff'%20transform%3D'rotate(0)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%239fc4ff'%20transform%3D'rotate(120)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%239fc4ff'%20transform%3D'rotate(240)'%2F%3E%3Ccircle%20r%3D'1.7'%20fill%3D'%230F52BA'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left center/15px 15px no-repeat}
+main .cue{position:relative;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cg%20transform%3D'translate(10%2010)'%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(30)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(90)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(150)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(210)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(270)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%23ffffff'%20opacity%3D'.75'%20transform%3D'rotate(330)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%23ffffff'%20transform%3D'rotate(0)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%23ffffff'%20transform%3D'rotate(120)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%23ffffff'%20transform%3D'rotate(240)'%2F%3E%3Ccircle%20r%3D'1.7'%20fill%3D'%234682B4'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:right 10px top 8px;background-size:16px 16px;padding-right:34px}
+main .names li::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020%2020'%3E%3Cg%20transform%3D'translate(10%2010)'%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%232f6fd0'%20opacity%3D'.75'%20transform%3D'rotate(30)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%232f6fd0'%20opacity%3D'.75'%20transform%3D'rotate(90)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%232f6fd0'%20opacity%3D'.75'%20transform%3D'rotate(150)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%232f6fd0'%20opacity%3D'.75'%20transform%3D'rotate(210)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%232f6fd0'%20opacity%3D'.75'%20transform%3D'rotate(270)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5'%20rx%3D'1.9'%20ry%3D'4.8'%20fill%3D'%232f6fd0'%20opacity%3D'.75'%20transform%3D'rotate(330)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%232f6fd0'%20transform%3D'rotate(0)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%232f6fd0'%20transform%3D'rotate(120)'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'-5.2'%20rx%3D'2.1'%20ry%3D'5'%20fill%3D'%232f6fd0'%20transform%3D'rotate(240)'%2F%3E%3Ccircle%20r%3D'1.7'%20fill%3D'%23000080'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/26px 26px no-repeat;text-align:center;line-height:1.6;color:#fff;text-shadow:0 0 3px #000080,0 0 6px #000080;font-size:.92em}
+.cover-info{position:relative;overflow:hidden}
+.cover-lily{position:absolute;bottom:-6px;width:clamp(70px,11vw,140px);height:auto;opacity:.85;pointer-events:none}
+.cover-lily.l{left:max(1vw,4px)}.cover-lily.r{right:max(1vw,4px)}
+.foot-lily{display:block;width:44px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 0 8px rgba(159,196,255,.6))}
+@media print{.card-lily,.cover-lily,.foot-lily{display:none}}
+.intro{margin:clamp(28px,4vw,56px) max(5vw,16px) 26px}
+@media(min-width:1040px){.intro{margin-inline:0}}
+.intro p{max-width:68ch}
+.ros{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.ros li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ros time{font-family:Cinzel,serif;font-weight:700;color:var(--accent);white-space:nowrap;text-align:right}
+.ros a{color:inherit;text-decoration:none}.ros a:hover,.ros a:focus-visible{color:#fff;text-decoration:underline}
+.note{font-size:14px;color:var(--muted)}
+.seg{margin:0 0 26px}
+.seg header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.seg header time{font:600 14px/1 Cinzel,serif;letter-spacing:.06em;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(201,211,227,.08))}
+.why{font-style:italic;color:var(--muted);margin:0 0 12px}
+.cue{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px;color:#dbe5f5}
+.cue b{font:700 12px/1 Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:8px}
+.say{margin:16px 0;padding-left:18px;border-left:2px solid var(--accent);font-size:18px;color:#f4f7fc}
+.say::before{content:"HOST";display:block;font:700 12px/1 Cinzel,serif;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+.say p{margin:0 0 10px}.say b{color:#fff}
+.names{list-style:none;padding:0;margin:12px 0;columns:2 250px;column-gap:28px;counter-reset:n}
+.names li{break-inside:avoid;padding:6px 0;border-bottom:1px dashed var(--line);counter-increment:n;display:flex;gap:10px}
+.names li::before{content:counter(n);flex:0 0 1.8em;text-align:right;font-family:Cinzel,serif;font-weight:700;color:var(--accent)}
+.names em{color:var(--accent);font-size:15px}
+.names .open{color:var(--muted);font-style:italic}
+footer{background:var(--prussian);color:var(--silver);text-align:center;font-size:15px}
+footer p{margin:4px 0}footer strong{color:#fff;font-family:Cinzel,serif;letter-spacing:.04em}
+body{animation:pageIn .8s ease both}
+@keyframes pageIn{from{opacity:0}}
+body.leaving{opacity:0;transition:opacity .45s ease}
+.js .seg{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .seg.in{opacity:1;transform:none}
+@media(max-width:600px){.ros li{grid-template-columns:5.2em minmax(0,1fr);gap:10px}.say{font-size:17px}}
+@media(prefers-reduced-motion:reduce){body,.scene h1,.decade,.sway,.tw{animation:none!important}.js .seg{opacity:1;transform:none;transition:none}}
+@media print{
+  .bgsky,.top,nav.scroll,.scene svg{display:none}
+  body{background:#fff;color:#000;font-size:12.5pt;animation:none}
+  .scene{height:auto;background:none;color:#000;padding:10pt 0}.scene-text{position:static}
+  .scene h1,.decade,h2,.scene .kick{color:#000;text-shadow:none;animation:none}
+  .cover-info{background:none;color:#000;border:none}
+  .intro,.seg{background:none;border:none;box-shadow:none;backdrop-filter:none;padding:0;margin:0 0 16pt;opacity:1!important;transform:none!important;color:#000}
+  .say{color:#000;border-color:#0F52BA;break-inside:avoid}.say::before,.cue b,.ros time,.names li::before,.names em{color:#0F52BA}.say b{color:#000}
+  .cue{color:#000;background:none;border:1px solid #bbb}.why,.note,.names .open{color:#333}
+  .seg header time{color:#000;border-color:#999;background:none}.seg header,.ros,.ros li,.names li{border-color:#ccc}
+  footer{background:none;color:#000}footer strong{color:#000}
+}
+/* back-to-top: a glass button in the bottom-left corner, with a ring that fills as you scroll */
+.to-top{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:54px;height:54px;padding:0;border-radius:50%;cursor:pointer;color:#fff;
+  border:1px solid rgba(255,255,255,.55);background:radial-gradient(circle at 50% 30%,rgba(47,111,208,.95),rgba(8,37,103,.95));box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5);
+  display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(18px) scale(.85);transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s,box-shadow .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg)}
+.to-top .ring{fill:none;stroke:#cfe0ff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157;filter:drop-shadow(0 0 3px rgba(127,176,240,.9))}
+.to-top b{font-size:22px;line-height:1;transition:transform .3s}
+.to-top:hover,.to-top:focus-visible{outline:none;box-shadow:0 14px 32px rgba(0,0,0,.45),0 0 0 5px rgba(255,255,255,.14),0 0 28px rgba(127,176,240,.8)}
+.to-top:hover b,.to-top:focus-visible b{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.to-top,.to-top b{transition:none}}
+@media print{.to-top{display:none}}
+</style>
+</head>
+<body>
+
+<div class="bgsky" aria-hidden="true"><svg id="bgsky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg></div>
+
+<div class="top">
+  <a class="brand" href="index.html"><span class="capN">N</span>iña Faith · 18</a>
+  <nav aria-label="Pages"><a href="index.html">The Debutante</a><a href="program.html" aria-current="page">Program &amp; Script</a></nav>
+</div>
+
+<section class="scene">
+  <svg class="sky" id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="scene-text">
+    <p class="kick">Debut Program &amp; Hosting Script</p>
+    <h1><span class="capN">N</span>iña Faith Briones</h1>
+    <p class="decade">a decade and eight</p>
+  </div>
+</section>
+
+<section class="cover-info">
+  <p>Saturday, January 16, 2027<span>|</span>5:00 PM</p>
+  <p>SLT Court, Kingswood Village</p>
+  <p>Host: <span class="blank">&nbsp;</span></p>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#flow">Run of show</a><a href="#arrival">Arrival</a><a href="#opening">Opening</a><a href="#entrance">Grand entrance</a><a href="#roses">18 Roses</a><a href="#bills">18 Bills</a><a href="#candles">18 Candles</a><a href="#treasures">18 Treasures</a><a href="#parents">Parents</a><a href="#cake">Cake</a><a href="#dinner">Dinner</a><a href="#shots">18 Shots</a><a href="#closing">Closing</a>
+</nav>
+
+<main>
+
+<section class="intro" id="flow">
+  <h2>Run of show</h2>
+  <p>Tonight is told as one story: a young girl's journey to becoming a woman. Each segment opens a new chapter, and the host guides guests from one to the next. Spoken lines are marked HOST. Stage directions and music cues are in the shaded boxes. Blank lines are for details still to be filled in.</p>
+  <ol class="ros" id="ros"></ol>
+  <p class="note">Times are a suggested schedule starting at 5:00 PM; adjust to the venue's timing. Because dinner comes later in the evening, serve light snacks and drinks during registration.</p>
+</section>
+
+<div class="band" style="padding-top:0">
+
+<!-- ARRIVAL -->
+<article class="seg" id="arrival">
+  <header><h2>Guest Arrival &amp; Registration</h2><time>5:00 PM</time></header>
+  <p class="why">The doors open and the evening begins softly.</p>
+  <div class="cue"><b>Stage</b>Ushers greet guests at the entrance, guide them to the registration table and guest book, and show them to their seats. Soft instrumental music plays (classical covers of love songs, piano or strings). Lights are warm and slightly dim, with blue uplighting on the stage.</div>
+  <div class="cue"><b>Reminder</b>Make sure all participants of the 18 Roses, 18 Bills, 18 Candles, 18 Treasures and 18 Shots have signed in and know their seating area.</div>
+  <div class="say">
+    <p><b>First call (about 5:30 PM):</b> Good evening, everyone, and welcome! We are so happy you're here. Please make yourselves comfortable, enjoy the refreshments, and don't forget to sign the guest book. Your message will be a treasure for our debutante for many years to come. Our program will begin in a few minutes.</p>
+    <p><b>Second call (about 5:55 PM):</b> Ladies and gentlemen, may we ask everyone to please take your seats. For our participants in tonight's 18 Roses, 18 Candles, 18 Treasures, 18 Bills and 18 Shots, please check in with our coordinator so we can prepare you for your special moment. Our program will begin shortly.</p>
+  </div>
+</article>
+
+<!-- OPENING -->
+<article class="seg" id="opening">
+  <header><h2>Opening Spiel</h2><time>6:00 PM</time></header>
+  <p class="why">The host sets the tone: royal, warm, and all about Niña.</p>
+  <div class="cue"><b>Lights</b>House lights dim. A soft spotlight on the host. <b>Music</b>Elegant intro music fades out as the host begins.</div>
+  <div class="say">
+    <p>Good evening, ladies and gentlemen, family and friends.</p>
+    <p>Tonight, under a sky of midnight blue, we gather for a very special celebration. Some nights are ordinary. But some nights are written in our hearts forever, and tonight is one of those nights.</p>
+    <p>Eighteen years ago, a little girl came into this world and filled her family's home with joy. She learned to walk, to laugh, to dream. She grew in kindness, in faith, and in grace. And tonight, that little girl steps into a brand new chapter of her life as a young woman.</p>
+    <p>Welcome, everyone, to the 18th birthday celebration of <b>Miss Niña Faith Briones</b>!</p>
+    <p>I am <span class="blank">host's name</span>, and it is my honor to be your host for this royal evening. Tonight we will celebrate her journey: the love that raised her, the friendships that shaped her, and the bright future waiting ahead of her.</p>
+    <p>But before anything else, let us begin the right way, by giving thanks to the One who made this night possible.</p>
+  </div>
+</article>
+
+<!-- PRAYER -->
+<article class="seg" id="prayer">
+  <header><h2>Invocation / Prayer</h2><time>6:05 PM</time></header>
+  <p class="why">We begin with gratitude.</p>
+  <div class="say">
+    <p>Every blessing in Niña's life is a gift from above: her family, her health, her friends, and every year that brought her here. So let us open our evening with a prayer.</p>
+    <p>May I request everyone to please rise, as we invite <span class="blank">name of prayer leader</span> to lead us in prayer.</p>
+  </div>
+  <div class="cue"><b>Stage</b>Prayer leader comes to the microphone. Music is off. After the prayer, the host returns.</div>
+  <div class="say">
+    <p>Thank you, <span class="blank">name</span>. Amen. You may now take your seats.</p>
+    <p>With hearts full of thanks, it is now time to officially welcome everyone to this celebration. Here to give our welcome remarks, please give a warm round of applause for <span class="blank">name and relationship to Niña</span>.</p>
+  </div>
+</article>
+
+<!-- WELCOME -->
+<article class="seg" id="welcome">
+  <header><h2>Welcome Remarks</h2><time>6:10 PM</time></header>
+  <p class="why">The family opens its doors and its hearts to every guest.</p>
+  <div class="cue"><b>Stage</b>The family representative speaks (about 3 minutes). Soft music under applause as they walk up and return.</div>
+  <div class="say">
+    <p>Thank you so much, <span class="blank">name</span>, for those warm and heartfelt words.</p>
+    <p>Ladies and gentlemen, every royal celebration needs its princess. The moment we have all been waiting for is here. Please rise, and let us turn our eyes to the entrance.</p>
+  </div>
+</article>
+
+<!-- GRAND ENTRANCE -->
+<article class="seg" id="entrance">
+  <header><h2>Grand Entrance of the Celebrant</h2><time>6:15 PM</time></header>
+  <p class="why">Niña steps into the room, and into her new chapter.</p>
+  <div class="cue"><b>Lights</b>Room dims to deep blue. Spotlight at the entrance doors. <b>Music</b>Grand entrance song (a suggestion: "A Thousand Years" or an orchestral piece of Niña's choice).</div>
+  <div class="say">
+    <p>Ladies and gentlemen, she has been a daughter, a sister, a friend, and a source of light to everyone around her. Tonight, she stands at the doorway of womanhood, ready to welcome everything the future holds.</p>
+    <p>Dressed in elegance, glowing with grace, and surrounded by the love of everyone in this room, please welcome with a big round of applause… our debutante, <b>Miss Niña Faith Briones!</b></p>
+  </div>
+  <div class="cue"><b>Stage</b>Niña enters and walks slowly down the aisle to the stage or her throne. Guests applaud and take photos. Hold the music until she is seated, then fade.</div>
+  <div class="say">
+    <p>Isn't she beautiful? Niña, you look absolutely stunning tonight. Everyone, you may now take your seats.</p>
+    <p>Now, every princess has a story. And before we celebrate who she is today, let us take a moment to get to know the young woman behind tonight's crown.</p>
+  </div>
+</article>
+
+<!-- INTRODUCTION -->
+<article class="seg" id="intro">
+  <header><h2>Introduction of Niña Faith Briones</h2><time>6:20 PM</time></header>
+  <p class="why">Her story, from childhood to today.</p>
+  <div class="cue"><b>Option</b>If there is a photo slideshow or video (AVP) of Niña's life, play it after the host's introduction. Fill in the blanks with her real details before the event.</div>
+  <div class="say">
+    <p>Niña Faith Briones was born on <span class="blank">birth date</span> to <span class="blank">parents' names</span>. From the very beginning, her name said it all: <i>Niña</i>, a little girl so dearly loved, and <i>Faith</i>, a reminder that she would always be held by something bigger than herself.</p>
+    <p>She is currently <span class="blank">school / course / year</span>. Those who know her will tell you she loves <span class="blank">hobbies and interests</span>, and that she has a heart that <span class="blank">a quality her family loves most about her</span>.</p>
+    <p>She dreams of becoming <span class="blank">her dream or goal</span>, and if tonight is any sign, that dream is already on its way.</p>
+    <p>Turning 18 is not just about getting older. It is about growing wiser, braver, and kinder. It is about learning that the girl you were will always be part of the woman you are becoming.</p>
+    <p>Let us take a look back at the beautiful journey that brought her here.</p>
+  </div>
+  <div class="cue"><b>AV</b>Play the life-story video. Lights low. After it ends, lights slowly come back up.</div>
+  <div class="say">
+    <p>What a journey, from her first steps to this very moment. Niña, every chapter of your life has prepared you for tonight.</p>
+    <p>And now, it is time for one of the most beautiful traditions of a debut. Eighteen gentlemen who have been part of her life will now each share a dance with her. Ladies and gentlemen, the 18 Roses.</p>
+  </div>
+</article>
+
+<!-- 18 ROSES -->
+<article class="seg" id="roses">
+  <header><h2>18 Roses</h2><time>6:35 PM</time></header>
+  <p class="why">Love, respect, admiration, and the relationships that shaped her life.</p>
+  <div class="say">
+    <p>In a traditional debut, the 18 Roses stand for love, respect, admiration, and the meaningful relationships that have helped shape the debutante's life. Each gentleman will hand Niña a rose and share a dance with her: a quiet thank-you for being part of her story.</p>
+    <p>Niña, may we invite you to the center of the dance floor.</p>
+    <p>Our first rose, please welcome, <b>Mr. Thompson Briones</b>.</p>
+  </div>
+  <div class="cue"><b>Stage</b>Each rose is called in order. He gives Niña a rose and they dance for about 30–45 seconds. An usher collects the roses into a vase. <b>Music</b>A medley of slow songs; switch to the requested songs for the 17th and 18th roses.</div>
+  <div class="say">
+    <p><b>Calling each rose:</b> "Our next rose, please welcome Mr. ______." / "Next, a gentleman who has always been there for her, Mr. ______."</p>
+    <p><b>Before the 17th rose:</b> We are nearing the end of our 18 Roses. Our 17th rose has chosen a special song for this dance, "Lover." Please welcome, <b>Mr. Christian Dave Hernan</b>.</p>
+    <p><b>Before the 18th rose:</b> And now, our final rose. Some people come into our lives and leave footprints on our hearts forever. For this last dance, he has chosen the song "Everything I Own." Please welcome our 18th rose, <b>Mr. Renato Briones Sr.</b></p>
+  </div>
+  <ol class="names" data-list="roses"></ol>
+  <div class="say">
+    <p>Let's give a warm round of applause to all our 18 Roses! Gentlemen, thank you for being part of Niña's life and for making this moment so special.</p>
+    <p>Niña, please stay on the dance floor, because the dancing isn't over yet. It is time for a tradition that brings blessings for the road ahead.</p>
+  </div>
+</article>
+
+<!-- 18 BILLS -->
+<article class="seg" id="bills">
+  <header><h2>18 Bills</h2><time>7:05 PM</time></header>
+  <p class="why">Blessings pinned with love, for the journey ahead.</p>
+  <div class="say">
+    <p>The 18 Bills is a tradition where bills are pinned to the debutante's dress while she dances. Each bill is a small blessing, a wish for abundance, and a sign that the people around her will always support her dreams.</p>
+    <p>May we call on our 18 Bills to come forward as we call your names.</p>
+  </div>
+  <div class="cue"><b>Stage</b>Each guest pins a bill on Niña's dress (or sash) and shares a short dance. Prepare safety pins in a small tray at the edge of the dance floor. <b>Music</b>Upbeat but elegant songs.</div>
+  <ol class="names" data-list="bills"></ol>
+  <div class="say">
+    <p>Thank you to all our 18 Bills for your generous blessings! Niña, may every blessing tonight grow into something beautiful in your future.</p>
+    <p>Now, let us move from dance to light. Eighteen special ladies are about to light the way into Niña's next chapter.</p>
+  </div>
+</article>
+
+<!-- 18 CANDLES -->
+<article class="seg" id="candles">
+  <header><h2>18 Candles</h2><time>7:25 PM</time></header>
+  <p class="why">Eighteen lights for her journey to a bright future.</p>
+  <div class="cue"><b>Lights</b>Dim the room to deep blue. <b>Stage</b>Niña is seated at the center. Each lady receives a candle; an usher lights it for her. After her message she places it on the candle stand. <b>Music</b>Soft instrumental.</div>
+  <div class="say">
+    <p>The 18 Candles symbolize Niña's journey to a bright future. Each candle carries a wish, a prayer, or a piece of wisdom from a woman who has been a light in her life.</p>
+    <p>Ladies, when your name is called, please come forward, light your candle, and share a short message or wish for our debutante.</p>
+    <p><b>Audience moment:</b> Everyone, as our candles are lit, may we invite you to turn on your phone flashlights and gently raise them. Let us fill this room with light for Niña.</p>
+    <p><b>Calling each candle:</b> "Our first candle, please welcome Ms. ______." / "Next, someone who has brightened her days, Ms. ______."</p>
+  </div>
+  <ol class="names" data-list="candles"></ol>
+  <div class="say">
+    <p>Look at this room, glowing with eighteen lights of love. Niña, may these wishes guide you whenever the road feels dark. Thank you to all our 18 Candles.</p>
+    <p>Lights carry wishes. But a young woman also needs things to carry with her as she grows. That brings us to our next tradition.</p>
+  </div>
+</article>
+
+<!-- 18 TREASURES -->
+<article class="seg" id="treasures">
+  <header><h2>18 Treasures</h2><time>7:50 PM</time></header>
+  <p class="why">Eighteen gifts for her path to womanhood.</p>
+  <div class="cue"><b>Stage</b>Each guest brings a wrapped gift to Niña, says a few words about what it means, and gives her a hug or takes a photo. An usher places the gifts on a gift table.</div>
+  <div class="say">
+    <p>The 18 Treasures, also called the 18 Gifts, symbolize the things a debutante needs to succeed on her journey toward womanhood. It might be something practical, something sentimental, or something that simply reminds her who she is.</p>
+    <p>When your name is called, please come forward, present your treasure, and tell Niña why you chose it for her.</p>
+    <p><b>Calling each treasure:</b> "Our next treasure is from Ms. ______." / "Let's see what treasure Ms. ______ has for Niña."</p>
+  </div>
+  <ol class="names" data-list="treasures"></ol>
+  <div class="say">
+    <p>Thank you to all our 18 Treasures! Niña, these gifts will remind you that you are prepared, you are loved, and you are never alone.</p>
+    <p>And speaking of gifts, some of our guests have prepared something special to share with us all tonight.</p>
+  </div>
+</article>
+
+<!-- PERFORMANCES -->
+<article class="seg" id="performances">
+  <header><h2>Special Performances</h2><time>8:10 PM</time></header>
+  <p class="why">Talent and love, offered as a gift.</p>
+  <div class="cue"><b>Stage</b>List each act and prepare their music in advance. Keep each act to 3–5 minutes.</div>
+  <div class="say">
+    <p>Ladies and gentlemen, music says what words sometimes cannot. For our first special performance, please welcome <span class="blank">performer</span>, who will be <span class="blank">singing / dancing / playing</span> "<span class="blank">title</span>."</p>
+    <p><b>Between acts:</b> Thank you, <span class="blank">name</span>! Next, please put your hands together for <span class="blank">performer</span>.</p>
+    <p><b>After the last act:</b> Thank you to all our performers for sharing your talents with Niña tonight.</p>
+    <p>Throughout tonight, we have heard from friends and family. But there are two people whose love started this whole story, long before any of us met Niña.</p>
+  </div>
+</article>
+
+<!-- PARENTS -->
+<article class="seg" id="parents">
+  <header><h2>Birthday Message from Parents</h2><time>8:25 PM</time></header>
+  <p class="why">The people who were there from the very first day.</p>
+  <div class="cue"><b>Lights</b>Soft spotlight. <b>Music</b>Gentle piano underneath, low. Have tissues ready for Niña.</div>
+  <div class="say">
+    <p>They held her first, prayed for her most, and loved her before she even knew their names. They watched her grow from a tiny baby to the beautiful young woman we see tonight.</p>
+    <p>Ladies and gentlemen, please welcome the proud parents of our debutante, <span class="blank">parents' names</span>, for their birthday message to their daughter.</p>
+  </div>
+  <div class="say">
+    <p>Thank you so much for those beautiful words. I think there's not a single dry eye in the room right now.</p>
+    <p>Niña, may you always remember that no matter how grown up you become, you will always be their little girl.</p>
+    <p>And every birthday, whether it's the 1st or the 18th, needs one sweet thing. Let's bring out the cake!</p>
+  </div>
+</article>
+
+<!-- CAKE -->
+<article class="seg" id="cake">
+  <header><h2>Birthday Cake Ceremony</h2><time>8:35 PM</time></header>
+  <p class="why">A wish made in front of everyone she loves.</p>
+  <div class="cue"><b>Stage</b>The cake is wheeled out or revealed with candles lit. Invite the parents and family to stand beside Niña. Photographer ready.</div>
+  <div class="say">
+    <p>Here is a cake fit for a princess! May we invite Niña, together with her parents and family, to come to the cake.</p>
+    <p>Niña, before you blow out your candles, close your eyes and make a wish. Not just a wish for tonight, but a wish for the woman you want to become.</p>
+  </div>
+</article>
+
+<!-- BIRTHDAY SONG -->
+<article class="seg" id="song">
+  <header><h2>Birthday Song</h2><time>8:40 PM</time></header>
+  <p class="why">One voice from the whole room.</p>
+  <div class="say">
+    <p>Everyone, please rise and sing with me. Let's make this the loudest and happiest birthday song Niña has ever heard. On the count of three. One, two, three…</p>
+  </div>
+  <div class="cue"><b>Music</b>"Happy Birthday" plays (or is sung live). Niña makes a wish and blows out the candles. Applause; confetti or cold sparks if planned.</div>
+  <div class="say">
+    <p>Happy 18th birthday, Niña! May every wish you made tonight come true.</p>
+    <p>Everyone, you may take your seats. After all this celebration, I'm sure everyone is ready for the next part of the evening.</p>
+  </div>
+</article>
+
+<!-- DINNER -->
+<article class="seg" id="dinner">
+  <header><h2>Dinner</h2><time>8:45 PM</time></header>
+  <p class="why">Food, conversation, and time together.</p>
+  <div class="say">
+    <p>Ladies and gentlemen, dinner is now served! A delicious meal has been prepared for all of us. We will call the tables in order, starting with Niña's family table. Please wait for your table to be called.</p>
+    <p>While you enjoy your meal, feel free to visit the photo wall and write a message in the guest book if you haven't yet. Enjoy your dinner!</p>
+  </div>
+  <div class="cue"><b>Stage</b>Call tables by number. Soft music plays. The host steps away. Resume about 45 minutes later, once most guests have finished.</div>
+  <div class="say">
+    <p><b>Coming back:</b> I hope everyone enjoyed their dinner! Now that we've all been fed, let's raise our glasses, because the next tradition is a toast.</p>
+  </div>
+</article>
+
+<!-- 18 SHOTS -->
+<article class="seg" id="shots">
+  <header><h2>18 Shots</h2><time>9:30 PM</time></header>
+  <p class="why">A toast to the debutante, from the friends who walk beside her.</p>
+  <div class="cue"><b>Stage</b>Prepare 18 shot glasses on a tray beside Niña. Each participant comes up, raises a glass with her, shares a short toast or wish, and they drink together. Offer a non-alcoholic option.</div>
+  <div class="say">
+    <p>The 18 Shots is a fun way for Niña's closest friends to share a toast with her: a wish, a funny memory, or a word of encouragement. When your name is called, please come forward, raise your glass, and share your toast.</p>
+    <p><b>Calling each shot:</b> "Our next toast, please welcome ______!"</p>
+  </div>
+  <ol class="names" data-list="shots"></ol>
+  <div class="say">
+    <p>Cheers to Niña! And thank you to all our 18 Shots.</p>
+    <p>Before the night ends, let's make sure this evening is captured, so Niña can look back on it for years to come.</p>
+  </div>
+</article>
+
+<!-- PHOTO -->
+<article class="seg" id="photo">
+  <header><h2>Photo Opportunity</h2><time>9:45 PM</time></header>
+  <p class="why">Memories to keep.</p>
+  <div class="cue"><b>Stage</b>Photographer at the stage. Call groups in this order so it runs quickly.</div>
+  <div class="say">
+    <p>It's time for our photo opportunity! Please come up when your group is called:</p>
+    <p>First, Niña's parents and immediate family… Next, relatives… Then the 18 Roses… the 18 Candles… the 18 Treasures… the 18 Bills… the 18 Shots… and finally, friends and classmates.</p>
+    <p>And of course, everyone else is welcome to come up for a photo after the groups. Let's make the most of this beautiful night!</p>
+  </div>
+  <div class="say">
+    <p>Thank you, everyone. Now, there is one voice we haven't heard from yet tonight. Ladies and gentlemen, our debutante, Miss Niña Faith Briones.</p>
+  </div>
+</article>
+
+<!-- THANK YOU -->
+<article class="seg" id="thanks">
+  <header><h2>Thank You Message</h2><time>10:00 PM</time></header>
+  <p class="why">Niña's own words to the people she loves.</p>
+  <div class="cue"><b>Stage</b>Niña speaks (about 3 minutes). Soft music underneath.</div>
+  <div class="say">
+    <p>Thank you, Niña. Those were beautiful words from a beautiful heart. We are all so proud of the woman you are becoming.</p>
+  </div>
+</article>
+
+<!-- CLOSING -->
+<article class="seg" id="closing">
+  <header><h2>Closing Remarks</h2><time>10:05 PM</time></header>
+  <p class="why">The last page of tonight, and the first page of her new chapter.</p>
+  <div class="cue"><b>Lights</b>Spotlight on Niña, then slowly widen to the whole room. <b>Music</b>Gentle closing song, rising at the end.</div>
+  <div class="say">
+    <p>Ladies and gentlemen, our night is coming to a close.</p>
+    <p>Tonight, we watched a little girl's story turn into a young woman's journey. We danced with her, lit candles for her, gave her treasures, prayed for her, and celebrated her. And through it all, one thing was clear: Niña Faith is deeply loved.</p>
+    <p>Niña, being 18 doesn't mean you have to have everything figured out. It means you are ready to begin. There will be new doors, new dreams, and new challenges. On some days you will feel brave, and on some days you won't. But remember this night. Remember the faces in this room. Remember that you carry your family's love, your friends' wishes, and your faith wherever you go.</p>
+    <p>May your heart stay kind, may your dreams stay big, and may your faith always lead you home.</p>
+    <p>To Niña's family, thank you for opening your hearts and inviting us to share this moment. And to all our guests, thank you for making tonight so meaningful. Please take your souvenirs on your way out, and travel home safely.</p>
+    <p>Once again, let us all raise our hands and give one last round of applause for our beautiful debutante, <b>Miss Niña Faith Briones!</b></p>
+    <p>I am <span class="blank">host's name</span>. Good night, God bless, and happy 18th birthday, Niña!</p>
+  </div>
+  <div class="cue"><b>Music</b>Closing music swells. Niña and family stay near the stage for goodbyes and final photos.</div>
+</article>
+
+</div>
+</main>
+
+<footer class="band">
+  <p><strong>Niña Faith Briones · 18</strong></p>
+  <p>Program and hosting script credits: Sherilyn Briones</p>
+</footer>
+
+<script>
+{
+const L = {
+  roses: ["Mr. Thompson Briones","Mr. Addie Marc Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. Elmer Villena","Mr. John Aj Villarta","Mr. Aj Versoza","Mr. Garveen Cañedo","Mr. Fritz Lykhaim Arquillano","Mr. John Mark Engco","Mr. Glenn John Concepcion","Mr. Michael Briones","Mr. Karl Gilbert Resma","Mr. Jayjohn Genabe Villena","Mr. Johnreb Briones","Mr. Renato Briones Jr.",["Mr. Christian Dave Hernan","Lover"],["Mr. Renato Briones Sr.","Everything I Own"]],
+  bills: ["Konsehal Ging2","Ate Armie","Ma'am Fanie","Ate Joanna","Ate Gi2","Ate Lordee","Nang Trening","Ate Susan","Ma'am Susan","Ma Susan","Te Laiza","Ate Pinky","Jonathan","Mr. Ricah Jocson","Mrs. Maria Dolores Deiparine","Ate Shem",null,null],
+  candles: ["Ms. Feyre Grace Briones","Mrs. Clarette Briones","Ms. Christine Briones","Ms. Sherilyn Briones","Mrs. Kimberly Briones","Ms. Cathlyn Villondo","Ms. Actrezah Dingal","Ms. Ryzamae Jocson","Ms. Layve Gem Escalante","Ms. Jelliane Laspuña","Ms. Kimberly Caralde","Ms. Victoria Aldueso","Ms. Kashieka Belarma","Ms. Aileen Pardillo","Ms. Jamaica Reston","Ms. Shanty Nudnud","Ms. Edelweisse Tabanas","Ms. Shae Marie Ocampo"],
+  treasures: ["Ms. Hannah Jane Omasdang","Ms. Mariahney Damaolao","Ms. Layel Escalante","Ms. Ryza Bacarisas","Ms. Eliza Castillo","Ms. Katrina Kate Pantuan","Ms. Kimberly Villagracia","Ms. Mariel","Ms. Vaneza Flores","Ms. Tamira Denise Ravelo","Ms. Kassandra Deiparine","Ms. Akihira Sellona","Ms. Hannah","Ms. Ikaika Adlawan","Ms. Niña Marie Repunte","Ms. Chezka Bacarisas","Ms. Janna Mikaela Pardillo","Ms. Sophie Canencia"],
+  shots: ["Ms. Layel Escalante","Mr. Duane Jocson","Ms. Lila Fernandez","Mr. Poyo","Ms. Ashley Kate Tolentino","Ms. Cathlyn Villondo","Mr. Hutch","Mr. Tamtam","Mr. Emoy","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Twinkalet Ogabang","Ms. Layve Escalante","Ms. Zyrenne Arago","Ms. Yuri Nicole","Ms. Eliza Castillo","Ms. Kassandra Deiparine","Mr. Marco"]
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for (const ol of document.querySelectorAll("ol.names")) {
+  ol.innerHTML = L[ol.dataset.list].map(e => {
+    if (e === null) return '<li class="open">To be confirmed</li>';
+    const [n, song] = Array.isArray(e) ? e : [e];
+    return `<li><span>${esc(n)}${song ? ` <em>♪ ${esc(song)}</em>` : ""}</span></li>`;
+  }).join("");
+}
+document.getElementById("ros").innerHTML = [...document.querySelectorAll("article.seg")].map(a =>
+  `<li><time>${esc(a.querySelector("header time").textContent)}</time><a href="#${a.id}">${esc(a.querySelector("h2").textContent)}</a></li>`
+).join("");
+// lily banner and starry page background (seeded so it looks the same every visit)
+let seed = 18;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const spark = (x, y, r) => `<path class="tw" style="animation-delay:${(rnd() * 3).toFixed(2)}s" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#fff"/>`;
+const stars = (n, w, h, maxY) => { let o = ""; for (let i = 0; i < n; i++) { const x = rnd() * w, y = rnd() * (maxY || h), r = 0.6 + rnd() * 1.6, op = 0.3 + rnd() * 0.6; const tw = i % 4 === 0 ? ` class="tw" style="animation-delay:${(rnd() * 3).toFixed(2)}s"` : ""; o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${op.toFixed(2)}"${tw}/>`; } return o; };
+// lily banner: a large glowing lily, hanging lily vines, a lily bed in the mist
+{
+  const P = n => +n.toFixed(1);
+  const LDEFS = `
+    <linearGradient id="lilyF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fb0f0"/><stop offset=".38" stop-color="#e6edf8"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="lilyB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4682B4"/><stop offset=".45" stop-color="#c9d3e3"/><stop offset="1" stop-color="#eef3fb"/></linearGradient>
+    <linearGradient id="lilyLeaf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#03205a"/><stop offset=".6" stop-color="#0F52BA"/><stop offset="1" stop-color="#4682B4"/></linearGradient>
+    <linearGradient id="lilyBud" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4682B4"/><stop offset=".5" stop-color="#c9d3e3"/><stop offset="1" stop-color="#ffffff"/></linearGradient>`;
+  // one petal pointing up from the centre, tip slightly curled
+  const petal = (L, W, fill, rib) => `<path d="M0 0C${P(W*.62)} ${P(-L*.16)} ${P(W)} ${P(-L*.56)} ${P(W*.22)} ${P(-L*.92)}Q${P(W*.02)} ${P(-L*1.03)} ${P(-W*.16)} ${P(-L*.9)}C${P(-W*.92)} ${P(-L*.56)} ${P(-W*.62)} ${P(-L*.16)} 0 0Z" fill="${fill}"/>` +
+    (rib ? `<path d="M0 ${P(-L*.08)}Q${P(W*.06)} ${P(-L*.5)} ${P(W*.02)} ${P(-L*.86)}" stroke="#9fc4ff" stroke-opacity=".7" stroke-width="${P(Math.max(.8, L/120))}" fill="none"/>` +
+      `<circle cx="${P(W*.16)}" cy="${P(-L*.2)}" r="${P(L*.006)}" fill="#0F52BA" opacity=".55"/><circle cx="${P(-W*.12)}" cy="${P(-L*.26)}" r="${P(L*.005)}" fill="#0F52BA" opacity=".5"/><circle cx="${P(W*.05)}" cy="${P(-L*.32)}" r="${P(L*.005)}" fill="#0F52BA" opacity=".45"/>` : "");
+  // a six-petalled lily; tilt squashes it for a three-quarter view
+  const lily = (x, y, L, rot = 0, tilt = 1) => {
+    const W = L * .27;
+    let s = `<g transform="translate(${P(x)} ${P(y)}) rotate(${rot}) scale(1 ${tilt})">`;
+    for (let a = 60; a < 360; a += 120) s += `<g transform="rotate(${a})">${petal(L * .96, W * 1.05, "url(#lilyB)", true)}</g>`;
+    for (let a = 0; a < 360; a += 120) s += `<g transform="rotate(${a})">${petal(L, W, "url(#lilyF)", true)}</g>`;
+    for (let a = 15; a < 360; a += 60) {
+      const r = a * Math.PI / 180, l = L * .58, ex = Math.sin(r) * l, ey = -Math.cos(r) * l;
+      s += `<path d="M0 0Q${P(ex * .3 + Math.cos(r) * L * .06)} ${P(ey * .3 + Math.sin(r) * L * .06)} ${P(ex)} ${P(ey)}" stroke="#c9d3e3" stroke-width="${P(Math.max(.8, L / 110))}" fill="none"/>` +
+           `<ellipse cx="${P(ex)}" cy="${P(ey)}" rx="${P(L * .018)}" ry="${P(L * .045)}" transform="rotate(${a} ${P(ex)} ${P(ey)})" fill="#0F52BA"/>`;
+    }
+    s += `<path d="M0 0L${P(L * .04)} ${P(-L * .6)}" stroke="#e6edf8" stroke-width="${P(Math.max(1, L / 80))}"/><circle cx="${P(L * .04)}" cy="${P(-L * .62)}" r="${P(L * .03)}" fill="#c9d3e3"/>`;
+    s += `<circle r="${P(L * .07)}" fill="#9fc4ff" opacity=".8"/></g>`;
+    return s;
+  };
+  const leaf = (x, y, l, rot, w = .16) => `<g transform="translate(${P(x)} ${P(y)}) rotate(${rot})"><path d="M0 0Q${P(l * w)} ${P(-l * .5)} 0 ${P(-l)}Q${P(-l * w)} ${P(-l * .5)} 0 0Z" fill="url(#lilyLeaf)"/><path d="M0 0Q${P(l * .02)} ${P(-l * .5)} 0 ${P(-l * .95)}" stroke="#7fb0f0" stroke-opacity=".5" stroke-width="1"/></g>`;
+  const bud = (x, y, l, rot) => `<g transform="translate(${P(x)} ${P(y)}) rotate(${rot})"><path d="M0 0C${P(l * .22)} ${P(-l * .3)} ${P(l * .16)} ${P(-l * .82)} 0 ${P(-l)}C${P(-l * .16)} ${P(-l * .82)} ${P(-l * .22)} ${P(-l * .3)} 0 0Z" fill="url(#lilyBud)"/><path d="M0 ${P(-l * .1)}Q${P(l * .03)} ${P(-l * .5)} 0 ${P(-l * .9)}" stroke="#9fc4ff" stroke-opacity=".6" fill="none"/></g>`;
+
+  let g = `<defs>${LDEFS}
+    <filter id="blur18" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>`;
+  g += stars(170, 1600, 1000, 760);
+  // centrepiece: a large glowing lily with buds, leaves and two smaller lilies
+  g += `<g class="moon-g" transform="translate(248 82) scale(.69)">`;  // smaller and higher here so the banner text stays clear
+  g += `<circle cx="800" cy="400" r="300" fill="#9fc4ff" opacity=".4" filter="url(#blur40)"/>`;
+  [[-62, 330], [-38, 360], [-14, 300], [14, 300], [38, 360], [62, 330]].forEach(([r, l]) => g += leaf(800, 640, l, r));
+  g += bud(800, 640, 230, -24) + bud(800, 640, 210, 26);
+  g += lily(575, 505, 150, -28, .9) + lily(1025, 505, 150, 28, .9);
+  g += lily(800, 405, 255, 0, .94);
+  g += `</g>`;
+  [[300, 200, 16], [1300, 240, 13], [520, 300, 9], [1110, 290, 11], [760, 90, 8]].forEach(([x, y, r]) => g += spark(x, y, r));
+  // hanging lily vines, heavier at the sides
+  g += `<g class="strands">`;
+  for (let i = 0; i < 22; i++) {
+    const side = i % 2 ? 1 : -1, x = 800 + side * (300 + rnd() * 520), len = 90 + rnd() * (Math.abs(x - 800) > 520 ? 340 : 170);
+    let st = `<g class="sway" style="animation-delay:-${(rnd() * 6).toFixed(2)}s"><path d="M${P(x)} 0Q${P(x + side * 10)} ${P(len / 2)} ${P(x)} ${P(len)}" stroke="#7fb0f0" stroke-opacity=".7" stroke-width="1.4" fill="none"/>`;
+    for (let y = 26 + rnd() * 20, k = 0; y < len - 24; y += 30 + rnd() * 18, k++) st += leaf(x, y, 16 + rnd() * 8, (k % 2 ? 55 : -55) + 180, .3);
+    st += rnd() < 0.55 ? lily(x, len + 20, 30 + rnd() * 16, 180, .8) : bud(x, len, 30 + rnd() * 12, 180);
+    g += st + `</g>`;
+  }
+  g += `<path d="M0 6 Q200 110 400 20 Q600 120 800 26 Q1000 120 1200 20 Q1400 110 1600 6" fill="none" stroke="#9fc4ff" stroke-opacity=".5" stroke-width="1.5"/></g>`;
+  // mist with a bed of lilies along the bottom
+  g += `<g class="clouds">`;
+  for (let i = 0; i < 30; i++) {
+    const x = rnd() * 1700 - 50, y = 860 + rnd() * 140, rx = 90 + rnd() * 160, ry = 30 + rnd() * 50;
+    const c = ["#ffffff", "#e6edf8", "#c9d3e3", "#9fc4ff", "#4682B4"][Math.floor(rnd() * 5)];
+    g += `<ellipse cx="${P(x)}" cy="${P(y)}" rx="${P(rx)}" ry="${P(ry)}" fill="${c}" opacity="${(0.3 + rnd() * 0.35).toFixed(2)}" filter="url(#blur18)"/>`;
+  }
+  for (let x = -20; x < 1640; x += 38 + rnd() * 30) g += leaf(x, 1010, 55 + rnd() * 60, -40 + rnd() * 80, .2);
+  for (let x = 40; x < 1600; x += 150 + rnd() * 120) {
+    if (Math.abs(x - 800) < 160) continue;
+    g += rnd() < .7 ? lily(x, 930 + rnd() * 40, 46 + rnd() * 26, -20 + rnd() * 40, .72) : bud(x, 990, 70 + rnd() * 30, -15 + rnd() * 30);
+  }
+  g += `</g>`;
+  document.getElementById("sky").innerHTML = g;
+  window.LILY = { P, lily, leaf, bud };
+  document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${LDEFS}</defs></svg>`);
+}
+document.getElementById("bgsky").innerHTML = stars(150, 1600, 1000) + [[180,160,12],[1420,220,10],[1300,780,12],[260,820,9],[820,480,7]].map(([x,y,r]) => spark(x, y, r)).join("") +
+  `<g opacity=".16">${LILY.lily(120, 880, 110, -20, .85) + LILY.lily(1480, 150, 90, 25, .85) + LILY.lily(1490, 860, 120, 15, .85) + LILY.lily(110, 150, 70, -30, .85) + LILY.lily(820, 520, 60, 10, .85)}</g>`;
+document.querySelectorAll("h2").forEach(t => t.insertAdjacentHTML("afterbegin", `<svg class="h-lily" viewBox="0 0 100 100" aria-hidden="true">${LILY.lily(50, 54, 44, 0, .92)}</svg>`));
+// lily sprays: in each card's corner, at both ends of the date band, and above the footer
+{
+  const { lily, leaf, bud } = LILY;
+  const spray = flip => `<g${flip ? ' transform="translate(200 0) scale(-1 1)"' : ""}>` + leaf(110, 200, 120, -50, .2) + leaf(110, 200, 150, -18, .2) + leaf(110, 200, 120, 18, .2) + bud(110, 200, 118, -4) + lily(70, 110, 48, -24, .85) + lily(146, 128, 38, 28, .8) + `</g>`;
+  document.querySelectorAll(".intro, .seg").forEach(c => c.insertAdjacentHTML("afterbegin", `<svg class="card-lily" viewBox="0 0 200 200" aria-hidden="true">${spray(true)}</svg>`));
+  const cover = document.querySelector(".cover-info");
+  if (cover) cover.insertAdjacentHTML("afterbegin", `<svg class="cover-lily l" viewBox="0 0 200 200" aria-hidden="true">${spray(false)}</svg><svg class="cover-lily r" viewBox="0 0 200 200" aria-hidden="true">${spray(true)}</svg>`);
+  const foot = document.querySelector("footer");
+  if (foot) foot.insertAdjacentHTML("afterbegin", `<svg class="foot-lily" viewBox="0 0 100 100" aria-hidden="true">${lily(50, 54, 44, 0, .92)}</svg>`);
+}
+}
+{
+document.documentElement.classList.add("js");
+const segs = document.querySelectorAll(".seg");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+  segs.forEach(el => io.observe(el));
+} else segs.forEach(el => el.classList.add("in"));
+addEventListener("beforeprint", () => segs.forEach(el => el.classList.add("in")));
+document.querySelectorAll('a[href$=".html"]').forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); document.body.classList.add("leaving"); setTimeout(() => location.href = a.href, 420);
+}));
+addEventListener("pageshow", () => document.body.classList.remove("leaving"));
+}
+</script>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="ring" cx="27" cy="27" r="25"/></svg><b aria-hidden="true">↑</b></button>
+<script>
+// back to top: shows after scrolling down, the ring tracks how far down the page you are
+(() => {
+  const btn = document.getElementById("to-top"), ring = btn.querySelector(".ring");
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+    btn.classList.toggle("show", y > 400);
+    ring.style.strokeDashoffset = 157 * (1 - (max > 0 ? Math.min(y / max, 1) : 0));
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+  btn.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+})();
+</script>
+</body>
+</html>

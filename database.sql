@@ -1,0 +1,183 @@
+-- Nina Faith 18th Birthday — The 18s
+-- Import in phpMyAdmin (Import tab) or: mysql -u root < database.sql
+
+CREATE DATABASE IF NOT EXISTS ninafaith_debut
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ninafaith_debut;
+
+DROP TABLE IF EXISTS segment_entries;
+DROP TABLE IF EXISTS segments;
+DROP TABLE IF EXISTS guests;
+
+-- One row per person. guest_id is the primary key, so a person who
+-- appears in several segments is stored only once.
+CREATE TABLE guests (
+  guest_id  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title     VARCHAR(10)  NULL,            -- Mr. / Ms. / Mrs. (NULL for nicknames)
+  full_name VARCHAR(100) NOT NULL,
+  PRIMARY KEY (guest_id)
+) ENGINE=InnoDB;
+
+-- The five "18s" segments.
+CREATE TABLE segments (
+  segment_id  TINYINT UNSIGNED NOT NULL,
+  code        VARCHAR(20)  NOT NULL,
+  title       VARCHAR(50)  NOT NULL,
+  description VARCHAR(150) NULL,
+  sort_order  TINYINT UNSIGNED NOT NULL,
+  PRIMARY KEY (segment_id),
+  UNIQUE KEY uq_segment_code (code)
+) ENGINE=InnoDB;
+
+-- Who is in which segment, and in what order.
+-- Primary key (segment_id, position): each slot 1–18 holds one person.
+-- Unique (segment_id, guest_id): a person can't be in the same segment twice.
+CREATE TABLE segment_entries (
+  segment_id TINYINT UNSIGNED NOT NULL,
+  position   TINYINT UNSIGNED NOT NULL,
+  guest_id   INT UNSIGNED     NOT NULL,
+  song       VARCHAR(100)     NULL,
+  PRIMARY KEY (segment_id, position),
+  UNIQUE KEY uq_segment_guest (segment_id, guest_id),
+  CONSTRAINT fk_entry_segment FOREIGN KEY (segment_id) REFERENCES segments (segment_id),
+  CONSTRAINT fk_entry_guest   FOREIGN KEY (guest_id)   REFERENCES guests (guest_id),
+  CONSTRAINT chk_position CHECK (position BETWEEN 1 AND 18)
+) ENGINE=InnoDB;
+
+INSERT INTO segments (segment_id, code, title, description, sort_order) VALUES
+  (1, 'roses',     '18 Roses',      'The gentlemen who will dance with the debutante',     1),
+  (2, 'candles',   '18 Candles',    'The ladies who will light a candle and share a wish', 2),
+  (3, 'bills',     '18 Bills', 'Blessings from our dear family and friends',          3),
+  (4, 'treasures', '18 Treasures',  'Gifts to keep, from the ones who know her best',      4),
+  (5, 'shots',     '18 Shots',      'A toast to the debutante',                            5);
+
+INSERT INTO guests (guest_id, title, full_name) VALUES
+  -- 18 Roses
+  (1,  'Mr.',  'Thompson Briones'),
+  (2,  'Mr.',  'Addie Marc Villena'),
+  (3,  'Mr.',  'Dave'),
+  (4,  'Mr.',  'Kyle'),
+  (5,  'Mr.',  'Elmer Villena'),
+  (6,  'Mr.',  'John Aj Villarta'),
+  (7,  'Mr.',  'Aj Versoza'),
+  (8,  'Mr.',  'Garveen Cañedo'),
+  (9,  'Mr.',  'Fritz Lykhaim Arquillano'),
+  (10, 'Mr.',  'John Mark Engco'),
+  (11, 'Mr.',  'Glenn John Concepcion'),
+  (12, 'Mr.',  'Michael Villena Briones'),
+  (13, 'Mr.',  'Karl Gilbert Resma'),
+  (14, 'Mr.',  'Jayjohn Genabe Villena'),
+  (15, 'Mr.',  'Johnreb Briones'),
+  (16, 'Mr.',  'Renato Briones Jr.'),
+  (17, 'Mr.',  'Christian Dave Hernan'),
+  (18, 'Mr.',  'Renato Briones Sr.'),
+  -- 18 Candles
+  (19, 'Ms.',  'Feyre Grace Villena'),
+  (20, 'Mrs.', 'Clarette Briones'),
+  (21, 'Ms.',  'Christine Briones'),
+  (22, 'Ms.',  'Sherilyn Briones'),
+  (23, 'Mrs.', 'Kimberly Briones'),
+  (24, 'Ms.',  'Cathlyn Villondo'),
+  (25, 'Ms.',  'Actrezah Dingal'),
+  (26, 'Ms.',  'Ryzamae Jocson'),
+  (27, 'Ms.',  'Layve Gem Escalante'),
+  (28, 'Ms.',  'Jelliane Laspuña'),
+  (29, 'Ms.',  'Kimberly Caralde'),
+  (30, 'Ms.',  'Victoria Aldueso'),
+  (31, 'Ms.',  'Kashieka Belarma'),
+  (32, 'Ms.',  'Aileen Pardillo'),
+  (33, 'Ms.',  'Jamaica Reston'),
+  (34, 'Ms.',  'Shanty Nudnud'),
+  (35, 'Ms.',  'Edelweisse Tabanas'),
+  (36, 'Ms.',  'Shae Marie Ocampo'),
+  -- 18 Bills
+  (37, NULL,   'Konsehal Ging2'),
+  (38, NULL,   'Ate Armie'),
+  (39, NULL,   'Ma''am Fanie'),
+  (40, NULL,   'Ate Joanna'),
+  (41, NULL,   'Ate Gi2'),
+  (42, NULL,   'Ate Lordee'),
+  (43, NULL,   'Nang Trening'),
+  (44, NULL,   'Ate Susan'),
+  (45, NULL,   'Ma''am Susan'),
+  (46, NULL,   'Ma Susan'),
+  (47, NULL,   'Te Laiza'),
+  (48, NULL,   'Ate Pinky'),
+  (49, NULL,   'Jonathan'),
+  (50, 'Mr.',  'Ricah Jocson'),
+  (51, NULL,   'Maria Dolores Deiparine'),
+  (52, NULL,   'Ate Shem'),
+  -- 18 Treasures
+  (53, 'Ms.',  'Hannah Jane Omasdang'),
+  (54, 'Ms.',  'Mariahney Damaolao'),
+  (55, 'Ms.',  'Layel Escalante'),
+  (56, 'Ms.',  'Ryza Bacarisas'),
+  (57, 'Ms.',  'Eliza Castillo'),
+  (58, 'Ms.',  'Katrina Kate Pantuan'),
+  (59, 'Ms.',  'Kimberly Villagracia'),
+  (60, 'Ms.',  'Mariel'),
+  (61, 'Ms.',  'Vaneza Flores'),
+  (62, 'Ms.',  'Tamira Denise Ravelo'),
+  (63, 'Ms.',  'Kassandra Deiparine'),
+  (64, 'Ms.',  'Akihira Sellona'),
+  (65, 'Ms.',  'Hannah'),
+  (66, 'Ms.',  'Ikaika Adlawan'),
+  (67, 'Ms.',  'Niña Marie Repunte'),
+  (68, 'Ms.',  'Chezka Bacarisas'),
+  (69, 'Ms.',  'Janna Mikaela Pardillo'),
+  (70, 'Ms.',  'Sophie Canencia'),
+  -- 18 Shots (new people only; repeats reuse their existing guest_id)
+  (71, 'Mr.',  'Duane Jocson'),
+  (72, 'Ms.',  'Lila Fernandez'),
+  (73, 'Mr.',  'Poyo'),
+  (74, 'Ms.',  'Ashley Kate Tolentino'),
+  (75, 'Mr.',  'Hutch'),
+  (76, 'Mr.',  'Tamtam'),
+  (77, 'Mr.',  'Emoy'),
+  (78, 'Mr.',  'Joshua Cañada'),
+  (79, 'Ms.',  'Twinkalet Ogabang'),
+  (80, 'Ms.',  'Layve Escalante'),   -- possibly same person as #27 Layve Gem Escalante
+  (81, 'Ms.',  'Zyrenne Arago'),
+  (82, 'Ms.',  'Yuri Nicole'),
+  (83, 'Mr.',  'Marco');
+
+INSERT INTO segment_entries (segment_id, position, guest_id, song) VALUES
+  -- 1: 18 Roses
+  (1, 1, 1, NULL), (1, 2, 2, NULL), (1, 3, 3, NULL), (1, 4, 4, NULL),
+  (1, 5, 5, NULL), (1, 6, 6, NULL), (1, 7, 7, NULL), (1, 8, 8, NULL),
+  (1, 9, 9, NULL), (1, 10, 10, NULL), (1, 11, 11, NULL), (1, 12, 12, NULL),
+  (1, 13, 13, NULL), (1, 14, 14, NULL), (1, 15, 15, NULL), (1, 16, 16, NULL),
+  (1, 17, 17, 'Lover'),
+  (1, 18, 18, 'Everything I Own'),
+  -- 2: 18 Candles
+  (2, 1, 19, NULL), (2, 2, 20, NULL), (2, 3, 21, NULL), (2, 4, 22, NULL),
+  (2, 5, 23, NULL), (2, 6, 24, NULL), (2, 7, 25, NULL), (2, 8, 26, NULL),
+  (2, 9, 27, NULL), (2, 10, 28, NULL), (2, 11, 29, NULL), (2, 12, 30, NULL),
+  (2, 13, 31, NULL), (2, 14, 32, NULL), (2, 15, 33, NULL), (2, 16, 34, NULL),
+  (2, 17, 35, NULL), (2, 18, 36, NULL),
+  -- 3: 18 Bills (16 so far — positions 17 and 18 still open)
+  (3, 1, 37, NULL), (3, 2, 38, NULL), (3, 3, 39, NULL), (3, 4, 40, NULL),
+  (3, 5, 41, NULL), (3, 6, 42, NULL), (3, 7, 43, NULL), (3, 8, 44, NULL),
+  (3, 9, 45, NULL), (3, 10, 46, NULL), (3, 11, 47, NULL), (3, 12, 48, NULL),
+  (3, 13, 49, NULL), (3, 14, 50, NULL), (3, 15, 51, NULL), (3, 16, 52, NULL),
+  -- 4: 18 Treasures
+  (4, 1, 53, NULL), (4, 2, 54, NULL), (4, 3, 55, NULL), (4, 4, 56, NULL),
+  (4, 5, 57, NULL), (4, 6, 58, NULL), (4, 7, 59, NULL), (4, 8, 60, NULL),
+  (4, 9, 61, NULL), (4, 10, 62, NULL), (4, 11, 63, NULL), (4, 12, 64, NULL),
+  (4, 13, 65, NULL), (4, 14, 66, NULL), (4, 15, 67, NULL), (4, 16, 68, NULL),
+  (4, 17, 69, NULL), (4, 18, 70, NULL),
+  -- 5: 18 Shots (24, 28, 55, 57, 63 are people already listed above)
+  (5, 1, 55, NULL), (5, 2, 71, NULL), (5, 3, 72, NULL), (5, 4, 73, NULL),
+  (5, 5, 74, NULL), (5, 6, 24, NULL), (5, 7, 75, NULL), (5, 8, 76, NULL),
+  (5, 9, 77, NULL), (5, 10, 28, NULL), (5, 11, 78, NULL), (5, 12, 79, NULL),
+  (5, 13, 80, NULL), (5, 14, 81, NULL), (5, 15, 82, NULL), (5, 16, 57, NULL),
+  (5, 17, 63, NULL), (5, 18, 83, NULL);
+
+-- Handy view: the full program in order.
+CREATE OR REPLACE VIEW program AS
+SELECT s.sort_order, s.title AS segment, e.position, g.guest_id,
+       CONCAT_WS(' ', g.title, g.full_name) AS name, e.song
+FROM segment_entries e
+JOIN segments s ON s.segment_id = e.segment_id
+JOIN guests   g ON g.guest_id   = e.guest_id
+ORDER BY s.sort_order, e.position;
