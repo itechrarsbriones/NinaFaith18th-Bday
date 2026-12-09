@@ -47,7 +47,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,
 .invite{position:relative;overflow:hidden;padding:clamp(44px,6vw,84px) max(5vw,16px) clamp(56px,7vw,100px);background:linear-gradient(180deg,#082567 0%,#000080 55%,#003153 100%)}
 .invite .sky{opacity:.8}
 .invite>*:not(.sky){position:relative}
-.invite>.lily-corner,.remind>.lily-corner{position:absolute;width:clamp(120px,19vw,280px);height:auto;pointer-events:none;opacity:.9;z-index:0}
+.invite>.lily-corner,.remind>.lily-corner,#tables>.lily-corner{position:absolute;width:clamp(120px,19vw,280px);height:auto;pointer-events:none;opacity:.9;z-index:0}
 .lily-corner.tl{top:0;left:0}.lily-corner.tr{top:0;right:0}.lily-corner.bl{bottom:0;left:0}.lily-corner.br{bottom:0;right:0}
 .arch-lily{position:absolute;top:10px;left:50%;width:clamp(64px,12vw,96px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 0 12px rgba(159,196,255,.6));pointer-events:none}
 .rule{display:flex;align-items:center;gap:16px;max-width:780px;margin:0 auto;font:500 clamp(14px,1.8vw,18px)/1.3 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#e6edf8}
@@ -76,6 +76,51 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 .e18-stage{z-index:1}
 .e18-track>.e18,.e18-track>.e18:nth-child(even){background:none;border-top:0}
 .e18-track .bokeh{display:none}
+/* Tables: seating plan, one card per table on the same night sky as the 18s */
+#tables{background:radial-gradient(70% 60% at 50% 42%,#4682B4 0%,#082567 45%,#003153 75%,#02101f 100%);position:relative;overflow:clip;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(5vw,16px)}
+#tables>.bokeh{z-index:0}
+#tables>.wrap{position:relative;z-index:1}
+.tbl-title{font:400 clamp(58px,10vw,108px)/1.05 "Great Vibes",cursive;margin:0;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.85),0 0 32px rgba(70,130,180,.95)}
+.tbl-lead{font:16px/1.6 Lora,Georgia,serif;color:#dbe5f5;max-width:46ch;margin:14px auto 0}
+.tbl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(34px,4vw,46px) clamp(18px,3vw,28px);margin-top:clamp(40px,5vw,60px);align-items:start}
+.tbl{position:relative;padding:78px 26px 62px;color:#082567;border-radius:4px;transition:opacity .35s,transform .35s,box-shadow .35s;
+  background:radial-gradient(120% 80% at 50% 0%,#ffffff,#eef3fb 55%,#d9e4f4);
+  box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 8px #f7f9fd,inset 0 0 0 9.5px #0F52BA,inset 0 0 0 12px #f7f9fd,inset 0 0 0 13px rgba(15,82,186,.45)}
+/* lily theme on the table cards: lily corners like the 18s scrolls, a lily crowning each title */
+.tbl .orn{position:absolute;display:block;width:clamp(62px,7vw,78px);height:auto;z-index:0;pointer-events:none}
+.tbl .tl{top:4px;left:4px}.tbl .tr{top:4px;right:4px;transform:scaleX(-1)}.tbl .bl{bottom:4px;left:4px;transform:scaleY(-1)}.tbl .br{bottom:4px;right:4px;transform:scale(-1,-1)}
+.tbl .tbl-lily{position:absolute;top:10px;left:50%;width:64px;height:auto;transform:translateX(-50%);filter:drop-shadow(0 2px 6px rgba(15,82,186,.35));pointer-events:none}
+.tbl h3,.tbl .seats,.tbl ol{position:relative;z-index:1}
+.tbl h3{font:400 clamp(38px,4.6vw,46px)/1 "Great Vibes",cursive;margin:0;color:#000080;text-shadow:0 1px 0 #fff,0 0 12px rgba(70,130,180,.35)}
+.tbl h3::after{content:"";display:block;width:min(140px,60%);height:8px;margin:8px auto 0;
+  background:radial-gradient(circle,#0F52BA 0 3px,transparent 3.5px) center/8px 8px no-repeat,linear-gradient(90deg,transparent,#0F52BA 30%,#0F52BA 70%,transparent) center/100% 1px no-repeat}
+.tbl .seats{display:block;margin:6px 0 0;font:italic 13px/1.2 Lora,serif;color:#4682B4}
+.tbl ol{list-style:none;margin:14px 0 0;padding:0}
+.tbl li{font:600 13px/1.45 Cinzel,serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border-radius:6px;transition:background .3s,color .3s}
+.tbl li+li{border-top:1px solid rgba(15,82,186,.12)}
+/* search highlight: matching names glow, their table lifts, the others fade back */
+.tbl li.match{background:linear-gradient(90deg,#0F52BA,#4682B4);color:#fff;border-top-color:transparent;box-shadow:0 0 14px rgba(15,82,186,.55)}
+.tbl li.match+li{border-top-color:transparent}
+.tbl li.pulse{animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(127,176,240,.6),0 0 26px rgba(15,82,186,.9)}}
+#tables .tbl.has-match{transform:translateY(-6px);box-shadow:0 22px 46px rgba(0,0,0,.5),0 0 34px rgba(159,196,255,.75),inset 0 0 0 8px #f7f9fd,inset 0 0 0 9.5px #0F52BA,inset 0 0 0 12px #f7f9fd,inset 0 0 0 13px rgba(15,82,186,.45)}
+#tables .tbl.dim{opacity:.4}
+@media(prefers-reduced-motion:reduce){.tbl,.tbl li{transition:none}.tbl li.pulse{animation:none}#tables .tbl.has-match{transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* search box under the Tables title */
+.finder{max-width:540px;margin:22px auto 0;color:#fff}
+.finder-box{display:flex;align-items:center;gap:10px;margin-top:18px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px rgba(127,176,240,.25);transition:box-shadow .3s,border-color .3s}
+.finder-box:focus-within{border-color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 3px rgba(127,176,240,.55)}
+.finder-box svg{flex:none;width:20px;height:20px;fill:none;stroke:#c9d3e3;stroke-width:2.2;stroke-linecap:round}
+.finder input{flex:1;background:none;border:0;outline:none;color:#fff;font:17px/1 Lora,Georgia,serif;padding:15px 0}
+.finder input::placeholder{color:#b8c7e0}
+.finder input::-webkit-search-cancel-button{filter:invert(1)}
+.finder-results{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.finder-results button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px;border-radius:14px;cursor:pointer;text-align:left;
+  font:600 14px/1.3 Cinzel,serif;letter-spacing:.04em;color:#fff;background:linear-gradient(180deg,rgba(15,82,186,.55),rgba(2,10,46,.7));border:1px solid rgba(201,211,227,.4)}
+.finder-results button:hover,.finder-results button:focus-visible{outline:none;border-color:#fff;box-shadow:0 0 18px rgba(127,176,240,.6)}
+.finder-results b{flex:none;font:700 12px/1 Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:#082567;background:#e6edf8;padding:7px 11px;border-radius:999px}
+.finder-results .none{font:italic 15px/1.5 Lora,serif;color:#c9d3e3;padding:6px 0}
 /* 18s slider */
 .e18-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;outline:none}
 .e18-track::-webkit-scrollbar{display:none}
@@ -356,7 +401,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 
 <div class="top">
   <a class="brand" href="index.html"><span class="capN">N</span>iña Faith · 18</a>
-  <nav aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html">Program &amp; Script</a></nav>
+  <nav aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#tables">Tables</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html">Program &amp; Script</a></nav>
 </div>
 
 <section class="hero">
@@ -365,7 +410,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
     <div class="scene-text">
       <h1><span class="capN">N</span>iña Faith Briones</h1>
       <p class="decade">a decade and eight</p>
-      <p class="born">Born <time datetime="2009-01-15">January 15, 2009</time></p>
+      <p class="born">Born <time datetime="--01-15">January 15</time></p>
     </div>
   </div>
   <div class="invite">
@@ -419,6 +464,21 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   </div>
   </div>
   <p class="e18-hint" aria-hidden="true">Swipe to see the next list</p>
+</section>
+
+<section id="tables" aria-labelledby="tables-title">
+  <div class="bokeh" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="tbl-title" id="tables-title">Tables</h2>
+    <p class="tbl-lead">Find your name and your table for the evening.</p>
+    <div class="finder" role="search">
+      <label class="sr" for="find-name">Search your name</label>
+      <div class="finder-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="find-name" type="search" placeholder="Type your name" autocomplete="off" spellcheck="false" aria-controls="find-results"></div>
+      <ul class="finder-results" id="find-results" aria-live="polite"></ul>
+    </div>
+    <div class="tbl-grid" id="tbl-grid"></div>
+  </div>
 </section>
 
 <section class="remind" id="details">
@@ -659,12 +719,22 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 document.documentElement.classList.add("js");
 {
 const L = {
-  roses: ["Mr. Thompson Briones","Mr. Addie Marc Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. Elmer Villena","Mr. John Aj Villarta","Mr. Aj Versoza","Mr. Garveen Cañedo","Mr. Fritz Lykhaim Arquillano","Mr. John Mark Engco","Mr. Glenn John Concepcion","Mr. Michael Briones","Mr. Karl Gilbert Resma","Mr. Jayjohn Genabe Villena","Mr. Johnreb Briones","Mr. Renato Briones Jr.",["Mr. Christian Dave Hernan","Lover"],["Mr. Renato Briones Sr.","Everything I Own"]],
-  candles: ["Ms. Feyre Grace Briones","Mrs. Clarette Briones","Ms. Christine Briones","Ms. Sherilyn Briones","Mrs. Kimberly Briones","Ms. Cathlyn Villondo","Ms. Actrezah Dingal","Ms. Ryzamae Jocson","Ms. Layve Gem Escalante","Ms. Jelliane Laspuña","Ms. Kimberly Caralde","Ms. Victoria Aldueso","Ms. Kashieka Belarma","Ms. Aileen Pardillo","Ms. Jamaica Reston","Ms. Shanty Nudnud","Ms. Edelweisse Tabanas","Ms. Shae Marie Ocampo"],
+  roses: ["Mr. Thompson Jay Briones","Mr. Addie Marc Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. Elmer Villena","Mr. John Aj Villarta","Mr. Aj Versoza","Mr. Garveen Cañedo","Mr. Fritz Lykhaim Arquillano","Mr. John Mark Engco","Mr. Glenn John Concepcion","Mr. Michael Briones","Mr. Karl Gilbert Resma","Mr. Jayjohn Genabe Villena","Mr. Johnreb Briones","Mr. Renato Briones Jr.",["Mr. Christian Dave Hernan","Lover"],["Mr. Renato Briones Sr.","Everything I Own"]],
+  candles: ["Ms. Feyre Grace Briones","Mrs. Aurea Clarette Briones","Ms. Christine Briones","Ms. Sherilyn Briones","Mrs. Kimberly Briones","Ms. Cathlyn Villondo","Ms. Actrezah Dingal","Ms. Ryzamae Jocson","Ms. Layve Gem Escalante","Ms. Jelliane Laspuña","Ms. Kimberly Caralde","Ms. Victoria Aldueso","Ms. Kashieka Belarma","Ms. Aileen Grace Pardillo","Ms. Jamaica Reston","Ms. Shanty Nudnud","Ms. Edelweisse Tabanas","Ms. Shae Marie Ocampo"],
   treasures: ["Ms. Hannah Jane Omasdang","Ms. Mariahney Damaolao","Ms. Layel Escalante","Ms. Ryza Bacarisas","Ms. Eliza Castillo","Ms. Katrina Kate Pantuan","Ms. Kimberly Villagracia","Ms. Mariel","Ms. Vaneza Flores","Ms. Tamira Denise Ravelo","Ms. Kassandra Deiparine","Ms. Akihira Sellona","Ms. Hannah","Ms. Ikaika Adlawan","Ms. Niña Marie Repunte","Ms. Chezka Bacarisas","Ms. Janna Mikaela Pardillo","Ms. Sophie Canencia"],
-  bills: ["Konsehal Ging2","Ate Armie","Ma'am Fanie","Ate Joanna","Ate Gi2","Ate Lordee","Nang Trening","Ate Susan","Ma'am Susan","Ma Susan","Te Laiza","Ate Pinky","Jonathan","Mr. Ricah Jocson","Mrs. Maria Dolores Deiparine","Ate Shem",null,null],
-  shots: ["Ms. Layel Escalante","Mr. Duane Jocson","Ms. Lila Fernandez","Mr. Poyo","Ms. Ashley Kate Tolentino","Ms. Cathlyn Villondo","Mr. Hutch","Mr. Tamtam","Mr. Emoy","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Twinkalet Ogabang","Ms. Layve Escalante","Ms. Zyrenne Arago","Ms. Yuri Nicole","Ms. Eliza Castillo","Ms. Kassandra Deiparine","Mr. Marco"]
+  bills: ["Konsehal Ging2","Ate Armie Adlawan","Ma'am Fanie","Ate Joanna","Ate Gi2","Ate Lordee Repunte","Nang Trening","Ate Susan","Ma'am Susan","Ma Susan","Te Laiza Hernan","Ate Pinky","Jonathan","Mr. Ricah Jocson","Mrs. Maria Dolores Deiparine","Ate Shem",null,null],
+  shots: ["Ms. Layel Escalante","Mr. Duane Jocson","Ms. Lila Fernandez","Mr. Poyo","Ms. Ashley Kate Tolentino","Ms. Cathlyn Villondo","Mr. Hutch","Mr. Tamtam","Mr. Emoy","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Twinkalet Ogabang","Ms. Layve Gem Escalante","Ms. Zyrenne Arago","Ms. Yuri Nicole","Ms. Eliza Castillo","Ms. Kassandra Deiparine","Mr. Marco"]
 };
+const T = [
+  ["Mr. Renato Briones Sr.","Mrs. Babyluz Briones","Mr. Johnreb Briones","Mrs. Aurea Clarette Briones","Mr. Renato Briones Jr.","Mrs. Kimberly Briones","Mr. Thompson Jay Briones","Ms. Feyre Grace Briones","Ms. Sherilyn Briones","Ms. Christine Briones","Ms. Ruthesa Abangan","Mr. Jayjohn Genabe Villena"],
+  ["Mr. Christian Dave Hernan","Mr. Ricah Jocson","Ms. Aileen Grace Pardillo","Ms. Janna Mikaela Pardillo","Ms. Elyzza Marie Pardillo","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Cathlyn Villondo","Ms. Shanty Nudnud","Mr. Glenn John Concepcion","Ms. Ryzamae Jocson","Ms. Jamaica Reston","Mr. Emoy"],
+  ["Ms. Shae Marie Ocampo","Ms. Edelweisse Tabanas","Ms. Kashieka Belarma","Ms. Eliza Castillo","Ms. Victoria Aldueso","Ms. Kimberly Caralde","Ms. Tamira Denise Ravelo","Ms. Vaneza Flores","Ms. Hannah Jane Omasdang","Ms. Chezka Bacarisas","Ms. Ryza Bacarisas","Ms. Kimberly Villagracia"],
+  ["Mr. Addie Marc Villena","Mr. Elmer Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. John Aj Villarta","Jonathan","Mr. Aj Versoza","Mr. Karl Gilbert Resma","Mr. Michael Briones","Ms. Mariel","Ate Gi2","Ate Shem","Konsehal Ging2"],
+  ["Mr. Duane Jocson","Ate Lordee Repunte","Ms. Amariah Margarett Repunte","Te Laiza Hernan","Ms. Lyka","Mr. John Mark Engco","Ms. Niña Marie Repunte","Ma Susan","Ma'am Fanie","Ma'am Susan","Nang Trening","Ate Susan"],
+  ["Ms. Mariahney Damaolao","Ms. Twinkalet Ogabang","Ms. Layel Escalante","Ms. Layve Gem Escalante","Ms. Akihira Sellona","Mr. Garveen Cañedo","Ms. Kassandra Deiparine","Ms. Actrezah Dingal","Mr. Fritz Lykhaim Arquillano","Mr. Hutch","Ms. Sophie Canencia","Ms. Yuri Nicole","Mr. Tamtam","Mr. Poyo"],
+  ["Ate Armie Adlawan","Ate Joanna","Ate Pinky","Ms. Hannah","Ms. Katrina Kate Pantuan","Ms. Ikaika Adlawan","Mr. Matthew Unabia","Mr. Marco","Ms. Ashley Kate Tolentino","Ms. Zyrenne Arago","Ms. Lila Fernandez","Mr. Arniel Briones"],
+  ["Mrs. Maria Dolores Deiparine","Mr. Allan Briones","Ms. Myca Briones","Ms. Lara","Ms. Charlene Briones","Ms. Arlene Briones","Mrs. Linda Briones","Mr. Arnold Briones"]
+];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 for (const ol of document.querySelectorAll("ol[data-list]")) {
   ol.innerHTML = L[ol.dataset.list].map(e => {
@@ -672,6 +742,35 @@ for (const ol of document.querySelectorAll("ol[data-list]")) {
     const [n, song] = Array.isArray(e) ? e : [e];
     return `<li><span>${esc(n)}${song ? ` <em>♪ ${esc(song)}</em>` : ""}</span></li>`;
   }).join("");
+}
+// Tables: every table on show at once, one card each
+const grid = document.getElementById("tbl-grid");
+grid.innerHTML = T.map((names, i) =>
+  `<article class="tbl"><h3>Table ${i + 1}</h3><span class="seats">${names.length} guests</span><ol>${names.map(n => `<li>${esc(n)}</li>`).join("")}</ol></article>`).join("");
+// search: highlight every matching name in the cards, list the matches with their table
+{
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const cards = [...grid.children];
+const seats = cards.flatMap((card, i) => [...card.querySelectorAll("li")].map(li => ({ name: li.textContent, key: norm(li.textContent).split(" "), li, card, table: "Table " + (i + 1) })));
+const input = document.getElementById("find-name"), out = document.getElementById("find-results");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let found = [];
+const show = () => {
+  const words = norm(input.value).split(" ").filter(Boolean);
+  found = words.length ? seats.filter(p => words.every(w => p.key.some(k => k.startsWith(w)))) : [];
+  seats.forEach(p => p.li.classList.toggle("match", found.includes(p)));
+  cards.forEach(c => { const hit = found.some(p => p.card === c); c.classList.toggle("has-match", hit); c.classList.toggle("dim", words.length > 0 && !hit); });
+  out.innerHTML = !words.length ? "" : found.length
+    ? found.slice(0, 8).map((p, j) => `<li><button type="button" data-j="${j}"><span>${esc(p.name)}</span><b>${p.table}</b></button></li>`).join("")
+    : '<li class="none">No name found. Try your first name only, or ask an usher.</li>';
+};
+const jump = p => {
+  p.li.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "center" });
+  p.li.classList.remove("pulse"); void p.li.offsetWidth; p.li.classList.add("pulse");
+};
+input.addEventListener("input", show);
+input.addEventListener("keydown", e => { if (e.key === "Enter" && found[0]) { e.preventDefault(); jump(found[0]); } });
+out.addEventListener("click", e => { const b = e.target.closest("button[data-j]"); if (b) jump(found[+b.dataset.j]); });
 }
 }
 
@@ -726,7 +825,7 @@ const LILY = (() => {
     LILY.vine(28, 170, 1) + LILY.vine(78, 110, -1, false) + LILY.vine(132, 200, 1) + LILY.vine(196, 80, -1, false) + `</g></svg>`;
   const bottom = flip => `<svg class="lily-corner ${flip ? "br" : "bl"}" viewBox="0 0 300 260" aria-hidden="true"><g${flip ? ' transform="translate(300 0) scale(-1 1)"' : ""}>` +
     LILY.spray(78, 262, 1) + LILY.spray(190, 266, .62) + `</g></svg>`;
-  document.querySelectorAll(".invite, .remind").forEach(sec => sec.insertAdjacentHTML("afterbegin", top(0) + top(1) + bottom(0) + bottom(1)));
+  document.querySelectorAll(".invite, .remind, #tables").forEach(sec => sec.insertAdjacentHTML("afterbegin", top(0) + top(1) + bottom(0) + bottom(1)));
   // a lily crowning the Dress Code arch
   document.querySelectorAll(".arch2").forEach(a => a.insertAdjacentHTML("afterbegin",
     `<svg class="arch-lily" viewBox="0 0 120 100" aria-hidden="true">${LILY.leaf(60, 70, 46, -68, .2) + LILY.leaf(60, 70, 46, 68, .2) + LILY.bud(60, 70, 40, -30) + LILY.bud(60, 70, 40, 30) + LILY.lily(60, 52, 40, 0, .9)}</svg>`));
@@ -772,7 +871,9 @@ ${LILY.leaf(9, 56, 16, 28, .32) + LILY.leaf(8, 42, 13, -20, .32) + LILY.leaf(56,
 ${LILY.bud(66, 9, 15, 96) + LILY.bud(9, 66, 15, 174)}
 ${LILY.lily(27, 27, 23, -45, .92, true)}
 </svg>`;
-document.querySelectorAll(".scroll").forEach(s => s.insertAdjacentHTML("afterbegin", ["tl","tr","bl","br"].map(c => orn.replace("CL", c)).join("")));
+document.querySelectorAll(".scroll, .tbl").forEach(s => s.insertAdjacentHTML("afterbegin", ["tl","tr","bl","br"].map(c => orn.replace("CL", c)).join("")));
+// a lily crowning each table card
+document.querySelectorAll(".tbl").forEach(t => t.insertAdjacentHTML("afterbegin", `<svg class="tbl-lily" viewBox="0 0 120 100" aria-hidden="true">${LILY.leaf(60, 70, 46, -68, .2) + LILY.leaf(60, 70, 46, 68, .2) + LILY.bud(60, 70, 40, -30) + LILY.bud(60, 70, 40, 30) + LILY.lily(60, 52, 40, 0, .9)}</svg>`));
 }
 
 // floral crest above and below each 18s card (floral design)
@@ -923,7 +1024,7 @@ document.getElementById("sky2").innerHTML = sky2;
 
 // fade sections up as they scroll into view
 function startReveal() {
-  const els = [...document.querySelectorAll(".invite > *:not(.sky), .e18 .scroll, .e18 h3, .e18 .meaning, .arch2, .loc > *, .reminder-block > *, .gift-block > *, .cta > *")];
+  const els = [...document.querySelectorAll(".invite > *:not(.sky), .e18 .scroll, .e18 h3, .e18 .meaning, #tables .wrap > *:not(.tbl-grid), .tbl, .arch2, .loc > *, .reminder-block > *, .gift-block > *, .cta > *")];
   const oneCol = document.getElementById("eighteens").classList.contains("s-scroll");
   document.querySelectorAll(".e18 ol").forEach(ol => [...ol.children].forEach((li, i) => { li.style.setProperty("--d", (oneCol ? 0.25 + i * 0.07 : (i % 9) * 0.06).toFixed(2) + "s"); els.push(li); }));
   els.forEach(el => el.setAttribute("data-reveal", ""));
