@@ -21,20 +21,40 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,serif;overflow-x:clip}
+html{background:#082567}
+body{margin:0;background:#082567;color:var(--ink);font:17px/1.65 Lora,Georgia,serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;background:var(--prussian);padding:8px max(5vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;background:#082567;padding:8px max(5vw,16px);box-shadow:0 8px 24px rgba(2,10,46,.35)}
 .top .brand{font-family:"Great Vibes",cursive;color:#fff;font-size:28px;text-decoration:none;line-height:1}
 .capN{font-family:Parisienne,cursive;font-size:.92em}
-.top nav{display:flex;gap:4px;flex-wrap:wrap}
-.top nav a{color:#fff;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:999px}
-.top nav a[aria-current]{background:var(--sapphire)}
-.top nav a:hover,.top nav a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
-.hero{color:#fff;text-align:center;background:#003153}
+.top nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{position:relative;flex:none;color:#fff;text-decoration:none;font:500 12.5px/1 Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:12px 0;-webkit-font-smoothing:antialiased}
+.top nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:6px;height:1px;background:#fff;transition:left .3s,right .3s}
+.top nav a:focus-visible::after,.top nav a:active::after,.top nav a.tap::after{left:0;right:0}
+@media(hover:hover){.top nav a:hover::after{left:0;right:0}}
+.top nav a{-webkit-tap-highlight-color:transparent}
+.top nav a:focus-visible{outline:none}
+.top{position:sticky;top:0;z-index:5}
+.menu-btn{display:none}
+@media(max-width:760px){
+  .top{position:sticky;top:0;z-index:5;flex-wrap:nowrap}
+  .menu-btn{display:grid;place-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;background:none;border:0;border-radius:8px;cursor:pointer}
+  .menu-btn span{display:block;width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,var(--silver));transition:transform .3s,opacity .3s}
+  .menu-btn:focus-visible{outline:1px dotted rgba(255,255,255,.7);outline-offset:2px}
+  .top.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .top.open .menu-btn span:nth-child(2){opacity:0}
+  .top.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .top nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:center;gap:0;overflow:hidden;background:#082567;border-radius:0 0 24px 24px;
+    padding:0 max(5vw,16px);max-height:0;visibility:hidden;box-shadow:0 18px 30px rgba(2,10,46,.45);transition:max-height .35s ease,padding .35s ease,visibility 0s .35s}
+  .top.open nav{max-height:85vh;overflow-y:auto;padding:8px max(5vw,16px) 20px;visibility:visible;transition:max-height .35s ease,padding .35s ease}
+  .top nav a{font-size:13.5px;padding:15px 0}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.top nav,.menu-btn span{transition:none}}
+.hero{color:#fff;text-align:center;background:none}
 .scene{position:relative;height:clamp(560px,100vh,920px);overflow:hidden;
-  background:radial-gradient(60% 45% at 50% 42%,rgba(70,130,180,.75),transparent 70%),linear-gradient(180deg,#000080 0%,#0a2a8a 30%,#0F52BA 58%,#4682B4 80%,#082567 100%)}
+  background:none}
 .sky{position:absolute;inset:0;width:100%;height:100%}
 .sky .tw{animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
@@ -44,7 +64,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,
 .scene-text{position:absolute;left:0;right:0;bottom:clamp(36px,8vh,100px);padding:0 16px}
 .scene h1{font:400 clamp(54px,10vw,140px)/1.05 "Great Vibes",cursive;margin:0;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 44px rgba(15,82,186,.95)}
 .decade{font:400 clamp(30px,5vw,56px)/1.1 "Great Vibes",cursive;margin:2px 0 0;color:#eef3fb;text-shadow:0 0 12px rgba(255,255,255,.7),0 0 30px rgba(0,0,128,.8)}
-.invite{position:relative;overflow:hidden;padding:clamp(44px,6vw,84px) max(5vw,16px) clamp(56px,7vw,100px);background:linear-gradient(180deg,#082567 0%,#000080 55%,#003153 100%)}
+.invite{position:relative;overflow:hidden;padding:clamp(44px,6vw,84px) max(5vw,16px) clamp(56px,7vw,100px);background:none}
 .invite .sky{opacity:.8}
 .invite>*:not(.sky){position:relative}
 .invite>.lily-corner,.remind>.lily-corner,#tables>.lily-corner{position:absolute;width:clamp(120px,19vw,280px);height:auto;pointer-events:none;opacity:.9;z-index:0}
@@ -71,13 +91,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,
 .btn:hover,.btn:focus-visible{background:var(--silver);outline:2px solid #fff;outline-offset:3px}
 h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.1;color:var(--accent);margin:0 0 8px;text-wrap:balance}
 .lead{color:var(--muted);max-width:68ch;margin:0 0 22px}
-#eighteens{background:radial-gradient(70% 60% at 50% 42%,#0F52BA 0%,#000080 42%,#082567 70%,#020a2e 100%);position:relative;overflow:clip}
+#eighteens{background:none;position:relative;overflow:clip}
 #eighteens>.bokeh{z-index:0}
 .e18-stage{z-index:1}
 .e18-track>.e18,.e18-track>.e18:nth-child(even){background:none;border-top:0}
 .e18-track .bokeh{display:none}
 /* Tables: seating plan, one card per table on the same night sky as the 18s */
-#tables{background:radial-gradient(70% 60% at 50% 42%,#4682B4 0%,#082567 45%,#003153 75%,#02101f 100%);position:relative;overflow:clip;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(5vw,16px)}
+#tables{background:none;position:relative;overflow:clip;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(5vw,16px)}
 #tables>.bokeh{z-index:0}
 #tables>.wrap{position:relative;z-index:1}
 .tbl-title{font:400 clamp(58px,10vw,108px)/1.05 "Great Vibes",cursive;margin:0;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.85),0 0 32px rgba(70,130,180,.95)}
@@ -108,8 +128,9 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 @media(prefers-reduced-motion:reduce){.tbl,.tbl li{transition:none}.tbl li.pulse{animation:none}#tables .tbl.has-match{transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* search box under the Tables title */
-.finder{max-width:540px;margin:22px auto 0;color:#fff}
-.finder-box{display:flex;align-items:center;gap:10px;margin-top:18px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px rgba(127,176,240,.25);transition:box-shadow .3s,border-color .3s}
+.finder{max-width:540px;margin:22px auto 0;color:#fff;position:sticky;top:calc(var(--bar-h,60px) + 4px);z-index:4}
+.finder-results{max-height:45svh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px}
+.finder-box{display:flex;align-items:center;gap:10px;margin-top:18px;padding:0 20px;border-radius:999px;background:#263c76;border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px rgba(127,176,240,.25);transition:box-shadow .3s,border-color .3s}
 .finder-box:focus-within{border-color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 3px rgba(127,176,240,.55)}
 .finder-box svg{flex:none;width:20px;height:20px;fill:none;stroke:#c9d3e3;stroke-width:2.2;stroke-linecap:round}
 .finder input{flex:1;background:none;border:0;outline:none;color:#fff;font:17px/1 Lora,Georgia,serif;padding:15px 0}
@@ -117,10 +138,10 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 .finder input::-webkit-search-cancel-button{filter:invert(1)}
 .finder-results{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .finder-results button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px;border-radius:14px;cursor:pointer;text-align:left;
-  font:600 14px/1.3 Cinzel,serif;letter-spacing:.04em;color:#fff;background:linear-gradient(180deg,rgba(15,82,186,.55),rgba(2,10,46,.7));border:1px solid rgba(201,211,227,.4)}
+  font:600 14px/1.3 Cinzel,serif;letter-spacing:.04em;color:#fff;background:linear-gradient(180deg,#0c3a8f,#061a4a);border:1px solid rgba(201,211,227,.4)}
 .finder-results button:hover,.finder-results button:focus-visible{outline:none;border-color:#fff;box-shadow:0 0 18px rgba(127,176,240,.6)}
 .finder-results b{flex:none;font:700 12px/1 Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:#082567;background:#e6edf8;padding:7px 11px;border-radius:999px}
-.finder-results .none{font:italic 15px/1.5 Lora,serif;color:#c9d3e3;padding:6px 0}
+.finder-results .none{font:italic 15px/1.5 Lora,serif;color:#c9d3e3;padding:10px 18px;background:#263c76;border-radius:14px}
 /* 18s slider */
 .e18-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;outline:none}
 .e18-track::-webkit-scrollbar{display:none}
@@ -143,8 +164,8 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 #eighteens.swiped .e18-hint{opacity:0}
 @media(prefers-reduced-motion:reduce){.e18-track{scroll-behavior:auto}.e18-hint::after{animation:none}}
 .e18{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(6vw,20px);
-  background:radial-gradient(70% 60% at 50% 42%,#0F52BA 0%,#000080 42%,#082567 70%,#020a2e 100%);border-top:1px solid rgba(201,211,227,.12)}
-.e18:nth-child(even){background:radial-gradient(70% 60% at 50% 42%,#4682B4 0%,#082567 45%,#003153 75%,#02101f 100%)}
+  background:none;border-top:0}
+.e18:nth-child(even){background:none}
 .bokeh{position:absolute;inset:0;pointer-events:none}
 .bokeh i{position:absolute;border-radius:50%}
 .bokeh i.tw{animation:glow 4.5s ease-in-out infinite}
@@ -207,7 +228,7 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 .s-floral .scroll li em{font-size:12.5px;text-transform:none;letter-spacing:0;color:#9fc4ff;margin:3px 0 0}
 @media(max-width:620px){.s-floral .scroll ol{columns:1}}
 .remind{position:relative;overflow:hidden;text-align:center;color:#fff;padding:clamp(64px,9vw,120px) max(6vw,20px);
-  background:radial-gradient(50% 40% at 50% 30%,rgba(70,130,180,.45),transparent 70%),radial-gradient(60% 50% at 80% 90%,rgba(15,82,186,.35),transparent 70%),linear-gradient(180deg,#003153 0%,#082567 50%,#000080 100%)}
+  background:none}
 .remind .sky{position:absolute;inset:0;width:100%;height:100%}
 .remind-in{position:relative;max-width:620px;margin:0 auto}
 .remind h2{font:400 clamp(48px,9vw,84px)/1.1 "Great Vibes",cursive;color:#fff;margin:0;text-shadow:0 0 12px rgba(255,255,255,.75),0 0 34px rgba(70,130,180,.9)}
@@ -218,8 +239,6 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
   background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(201,211,227,.2));border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8);margin:0}
 .loc .when{font:700 clamp(19px,2.6vw,24px)/1.3 Cinzel,serif;letter-spacing:.06em;margin:28px 0 0;text-transform:uppercase}
 .loc .when span{opacity:.6;margin:0 10px;font-weight:400}
-.venue{margin:26px auto 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 16px 40px rgba(0,0,0,.45);background:#082567;max-width:100%}
-.venue-art{display:block;width:100%;height:auto}
 .map{margin:26px auto 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 16px 40px rgba(0,0,0,.45);background:#082567;aspect-ratio:4/3;max-height:460px;width:100%}
 .map iframe{display:block;width:100%;height:100%;border:0}
 .maplink{display:inline-block;margin-top:18px;color:#fff;font:600 15px/1 Cinzel,serif;letter-spacing:.06em;text-decoration:none;padding:12px 22px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
@@ -237,14 +256,17 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 .dots figcaption{font-size:13px;line-height:1.3;color:var(--silver);margin-top:6px}
 .group{margin:20px auto 0;max-width:480px}
 .group-art{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
-.donts{list-style:none;padding:0;margin:6px 0 0}
-.donts li{font:400 clamp(14px,1.8vw,16px)/1.55 Cinzel,serif;text-transform:uppercase;letter-spacing:.05em;color:#e6edf8}
-.donts li::before{content:"✕";margin-right:8px;color:var(--silver)}
 .maplink:hover,.maplink:focus-visible{background:rgba(255,255,255,.12);outline:2px solid #fff;outline-offset:3px}
-.cta{background:var(--navy);color:#fff;text-align:center}
+.cta{background:none;color:#fff;text-align:center}
 .cta h2{color:#fff}.cta p{color:var(--silver);max-width:60ch;margin:0 auto}
-footer{background:var(--prussian);color:var(--silver);text-align:center;font-size:15px}
-footer p{margin:4px 0}footer strong{color:#fff;font-family:Cinzel,serif}
+footer{background:none;color:var(--silver);text-align:center;font-size:15px}
+footer p{margin:4px 0}
+/* contact cards in the footer */
+.contact{list-style:none;margin:0 auto 28px;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;text-align:left}
+.contact a{display:block;height:100%;padding:18px 22px;border-radius:12px;border-left:3px solid var(--silver);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(201,211,227,.14);
+  color:#fff;text-decoration:none;font:16px/1.4 Lora,Georgia,serif;overflow-wrap:anywhere;transition:background .3s,box-shadow .3s}
+.contact span{display:block;margin-bottom:6px;font:600 12px/1 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#9fc4ff}
+.contact a:hover,.contact a:focus-visible{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(201,211,227,.35);outline:none}footer strong{color:#fff;font-family:Cinzel,serif}
 /* living lilies in the closing section and footer */
 .cta,footer{position:relative;overflow:hidden}
 .cta>:not(.alive),footer>:not(.alive){position:relative;z-index:1}
@@ -254,18 +276,18 @@ footer p{margin:4px 0}footer strong{color:#fff;font-family:Cinzel,serif}
 .alive.corner.l{left:0}.alive.corner.r{right:0}
 .alive.hang{width:clamp(110px,17vw,230px);height:auto;top:0}
 .alive.hang.l{left:0}.alive.hang.r{right:0}
-.alive .sw{transform-box:fill-box;transform-origin:50% 100%;animation:lilySway 5.5s ease-in-out infinite alternate}
+.alive .sw{transform-box:fill-box;transform-origin:50% 100%;animation:lilySway 9s ease-in-out infinite alternate}
 .alive .sw.from-top{transform-origin:50% 0}
-@keyframes lilySway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-.cta-lily,.foot-lily{display:block;height:auto;margin:0 auto;filter:drop-shadow(0 0 14px rgba(159,196,255,.8));animation:lilyBreathe 6s ease-in-out infinite}
+@keyframes lilySway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+.cta-lily,.foot-lily{display:block;height:auto;margin:0 auto;filter:drop-shadow(0 0 14px rgba(159,196,255,.8));animation:lilyBreathe 8s ease-in-out infinite}
 .cta-lily{width:clamp(70px,9vw,100px);margin-bottom:6px}
 .foot-lily{width:46px;margin-bottom:4px}
-@keyframes lilyBreathe{0%,100%{transform:scale(.94) rotate(-6deg);filter:drop-shadow(0 0 8px rgba(159,196,255,.55))}50%{transform:scale(1.06) rotate(6deg);filter:drop-shadow(0 0 20px rgba(200,225,255,.95))}}
+@keyframes lilyBreathe{0%,100%{transform:scale(.985);filter:drop-shadow(0 0 10px rgba(159,196,255,.55))}50%{transform:scale(1.015);filter:drop-shadow(0 0 16px rgba(200,225,255,.8))}}
 .petals{inset:0}
 .petals i{position:absolute;top:-30px;left:var(--x);width:var(--s);height:calc(var(--s) * 2.3);border-radius:50% 50% 50% 50% / 88% 88% 12% 12%;
   background:linear-gradient(180deg,#ffffff,#e6edf8 55%,#9fc4ff);box-shadow:0 0 10px rgba(159,196,255,.5);opacity:0;
   animation:petalFall var(--t) linear var(--dl) infinite}
-@keyframes petalFall{0%{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:.9}50%{transform:translate(var(--dx),55vh) rotate(200deg)}90%{opacity:.8}100%{transform:translate(calc(var(--dx) * -.4),110vh) rotate(400deg);opacity:0}}
+@keyframes petalFall{0%{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:.9}50%{transform:translate(var(--dx),55vh) rotate(40deg)}90%{opacity:.8}100%{transform:translate(calc(var(--dx) * -.4),110vh) rotate(80deg);opacity:0}}
 footer{padding-bottom:clamp(80px,10vw,110px)}
 .alive.bed{left:0;right:0;bottom:0;width:100%;height:clamp(70px,9vw,100px)}
 @media(prefers-reduced-motion:reduce){.alive .sw,.cta-lily,.foot-lily{animation:none}.petals{display:none}}
@@ -303,8 +325,8 @@ footer{padding-bottom:clamp(80px,10vw,110px)}
 @keyframes pulse{50%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 10px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.8)}}
 @media(prefers-reduced-motion:reduce){.gate button,.gate button::before{animation:none;transition:none}.gate{transition:none}}
 body.locked{overflow:hidden}
-/* ---------- opening: the lily blooms open, petals burst out, then the page is revealed ---------- */
-.bloom{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+/* ---------- opening: the lily lifts and dissolves, then the page fades in ---------- */
+.bloom{display:none}
 .bloom i{position:absolute;left:50%;top:50%;width:var(--s);height:calc(var(--s) * 2.4);border-radius:50% 50% 50% 50% / 88% 88% 12% 12%;opacity:0;
   background:linear-gradient(180deg,#ffffff,#e6edf8 55%,#9fc4ff);box-shadow:0 0 12px rgba(159,196,255,.55);
   animation:petal var(--t) cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
@@ -319,36 +341,36 @@ body{animation:pageIn .8s ease both}
 @keyframes pageIn{from{opacity:0}}
 body.leaving{opacity:0;transition:opacity .45s ease}
 .gate-in>*{transition:opacity .6s ease,transform .7s ease,filter .6s ease}
-.gate.opening .gate-in>*:not(.moon){opacity:0;transform:translateY(14px);filter:blur(5px)}
-.gate svg.moon{position:relative;z-index:3;transition:transform 1.5s cubic-bezier(.6,0,.2,1),opacity .7s ease .95s,filter 1.5s ease}
-.gate.opening svg.moon{transform:translateY(var(--to-mid,0px)) rotate(60deg) scale(7);opacity:0;filter:drop-shadow(0 0 40px rgba(255,255,255,.95))}
-.gate.iris{-webkit-mask-image:radial-gradient(circle at 50% 45%,transparent var(--r),#000 calc(var(--r) + 80px));mask-image:radial-gradient(circle at 50% 45%,transparent var(--r),#000 calc(var(--r) + 80px));animation:iris 1.4s cubic-bezier(.7,0,.3,1) forwards}
-@keyframes iris{0%{--r:0px;opacity:1}75%{opacity:1}100%{--r:150vmax;opacity:0}}
-.js .moon-g{opacity:0;transform:scale(.85) translateY(30px);transform-box:fill-box;transform-origin:50% 50%;transition:opacity 1.6s ease .2s,transform 2.2s cubic-bezier(.2,.7,.2,1) .2s}
-.js .strands{opacity:0;transform:translateY(-70px);transition:opacity 1.4s ease .5s,transform 2s cubic-bezier(.2,.7,.2,1) .5s}
-.js .clouds{opacity:0;transform:translateY(40px);transition:opacity 1.6s ease .3s,transform 2s cubic-bezier(.2,.7,.2,1) .3s}
+.gate.opening .gate-in>*:not(.moon){opacity:0;transform:translateY(6px)}
+.gate svg.moon{position:relative;z-index:3;transition:transform 1.6s cubic-bezier(.25,.1,.25,1),opacity 1.2s ease .3s,filter 1.6s ease}
+.gate.opening svg.moon{transform:translateY(-12px) scale(1.12);opacity:0;filter:drop-shadow(0 0 40px rgba(255,255,255,.95))}
+.gate.iris{animation:iris 1.4s ease forwards}
+@keyframes iris{to{opacity:0}}
+.js .moon-g{opacity:0;transform:scale(.98);transform-box:fill-box;transform-origin:50% 50%;transition:opacity 2.4s ease .2s,transform 3s cubic-bezier(.25,.1,.25,1) .2s}
+.js .strands{opacity:0;transform:translateY(-12px);transition:opacity 2.4s ease .5s,transform 3s cubic-bezier(.25,.1,.25,1) .5s}
+.js .clouds{opacity:0;transform:translateY(10px);transition:opacity 2.4s ease .3s,transform 3s cubic-bezier(.25,.1,.25,1) .3s}
 .born{font:600 clamp(12px,1.6vw,16px)/1.4 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin:12px 0 0;text-shadow:0 1px 2px rgba(0,0,80,.9),0 0 10px rgba(0,0,128,.95),0 0 22px rgba(0,0,128,.8)}
 .born::before,.born::after{content:"";display:inline-block;vertical-align:middle;width:clamp(22px,4vw,48px);height:1px;margin:0 .8em;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 6px rgba(0,0,128,.9)}
 .born::after{transform:scaleX(-1)}
-.js .scene h1,.js .decade,.js .born{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity 1.2s ease,transform 1.5s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
+.js .scene h1,.js .decade,.js .born{opacity:0;transform:translateY(10px);transition:opacity 1.6s ease,transform 1.8s cubic-bezier(.25,.1,.25,1)}
 .js .scene h1{transition-delay:.9s}.js .decade{transition-delay:1.35s}.js .born{transition-delay:1.75s}
 .opened .moon-g,.opened .strands,.opened .clouds{opacity:1;transform:none}
 .opened .scene h1,.opened .decade,.opened .born{opacity:1;transform:none;filter:none}
-.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.25,.1,.25,1);transition-delay:var(--d,0s)}
 .js [data-reveal].in{opacity:1;transform:none}
-/* scroll 18s: names rise one by one out of a soft blur; the title grows in */
-.js .s-scroll .scroll li[data-reveal]{transform:translateY(16px);filter:blur(5px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:var(--d,0s)}
-.js .s-scroll .scroll li[data-reveal].in{transform:none;filter:none}
-.js .s-scroll .scroll h3[data-reveal]{transform:scale(.86);filter:blur(4px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .9s ease}
-.js .s-scroll .scroll h3[data-reveal].in{transform:none;filter:none}
-/* floral 18s: names slide in from the side, their flower bullets bloom, the bouquets open */
-.js .s-floral .scroll li[data-reveal]{transform:translateX(-22px)}
+/* scroll 18s: names and title fade softly into place */
+.js .s-scroll .scroll li[data-reveal]{transform:translateY(6px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.25,.1,.25,1);transition-delay:var(--d,0s)}
+.js .s-scroll .scroll li[data-reveal].in{transform:none}
+.js .s-scroll .scroll h3[data-reveal]{transform:translateY(8px);transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.25,.1,.25,1)}
+.js .s-scroll .scroll h3[data-reveal].in{transform:none}
+/* floral 18s: names, flower bullets and bouquets fade softly into place */
+.js .s-floral .scroll li[data-reveal]{transform:translateY(6px)}
 .js .s-floral .scroll li[data-reveal].in{transform:none}
-.js .s-floral .scroll li[data-reveal]::before{scale:0;rotate:-120deg;transition:scale .7s cubic-bezier(.3,1.5,.5,1),rotate .9s ease;transition-delay:calc(var(--d,0s) + .25s)}
-.js .s-floral .scroll li[data-reveal].in::before{scale:1;rotate:0deg}
+.js .s-floral .scroll li[data-reveal]::before{opacity:0;transition:opacity 1s ease;transition-delay:calc(var(--d,0s) + .25s)}
+.js .s-floral .scroll li[data-reveal].in::before{opacity:1}
 .js .s-floral .scroll li[data-reveal]::after{opacity:0;transition:opacity .8s ease;transition-delay:calc(var(--d,0s) + .45s)}
 .js .s-floral .scroll li[data-reveal].in::after{opacity:1}
-.js .s-floral .scroll[data-reveal] .fl{opacity:0;scale:.55;transition:opacity 1s ease .35s,scale 1.2s cubic-bezier(.3,1.3,.5,1) .35s}
+.js .s-floral .scroll[data-reveal] .fl{opacity:0;scale:.97;transition:opacity 1.6s ease .3s,scale 2s cubic-bezier(.25,.1,.25,1) .3s}
 .js .s-floral .scroll[data-reveal].in .fl{opacity:1;scale:1}
 @media(prefers-reduced-motion:reduce){
   body,.gate.iris{animation:none}.gate.iris{opacity:0}
@@ -385,6 +407,15 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 .to-top:hover b,.to-top:focus-visible b{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){.to-top,.to-top b{transition:none}}
 @media print{.to-top{display:none}}
+/* phones: smaller floating buttons that turn see-through while the page is scrolling, so the names behind them stay readable */
+@media(max-width:760px){
+  .music,.auto{padding:4px}.music .disc,.auto .disc{width:34px;height:34px}
+  .auto{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 52px)}
+  .to-top{width:44px;height:44px}.to-top b{font-size:18px}
+  .e18-arrow{width:36px;height:36px;font-size:24px}
+  .music,.auto,.to-top.show,.e18-arrow{transition:opacity .35s ease,transform .3s,background .3s}
+  body.scrolling .music,body.scrolling .auto,body.scrolling .to-top.show,body.scrolling .e18-arrow:not(:disabled){opacity:.3}
+}
 </style>
 </head>
 <body class="locked">
@@ -401,7 +432,8 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 
 <div class="top">
   <a class="brand" href="index.html"><span class="capN">N</span>iña Faith · 18</a>
-  <nav aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#tables">Tables</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html">Program &amp; Script</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#tables">Tables</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html">Program &amp; Script</a><a href="#contact">Contact</a></nav>
 </div>
 
 <section class="hero">
@@ -500,10 +532,6 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 </svg></div>
         <h4>What to wear?</h4>
         <p class="t">Formal or semi-formal attire,<br>in shades of blue</p>
-        <h4>For gentlemen:</h4>
-        <p class="t">Suit, or button-up polo or long sleeves with slacks</p>
-        <h4>For ladies:</h4>
-        <p class="t">Cocktail dress or long gown</p>
         <h4>Color &amp; Motif</h4>
         <div class="dots">
           <figure><i style="background:#000080"></i><figcaption>Royal Blue</figcaption></figure>
@@ -512,171 +540,12 @@ body.leaving{opacity:0;transition:opacity .45s ease}
           <figure><i style="background:#082567"></i><figcaption>Sapphire Navy</figcaption></figure>
           <figure><i style="background:#4682B4"></i><figcaption>Steel Blue</figcaption></figure>
         </div>
-        <h4>Don'ts:</h4>
-        <ul class="donts">
-          <li>Jeans, shorts or ripped clothing</li>
-          <li>Slippers or flip-flops</li>
-          <li>Casual t-shirts</li>
-        </ul>
       </div>
     </div>
     <div class="loc" id="location">
       <p class="pill">Location Guide</p>
       <p class="when">Reception<span>|</span>5:00 PM</p>
       <p class="caps">SLT Court,<br>Kingswood Village</p>
-      <div class="venue"><svg class="venue-art" viewBox="0 0 800 520" role="img" aria-labelledby="venueT"><title id="venueT">Illustration of the reception hall: a draped tent ceiling with string lights, a curtained stage and round tables around the dance floor</title>
-<defs>
-<linearGradient id="vWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f73"/><stop offset="1" stop-color="#082567"/></linearGradient>
-<linearGradient id="vFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a63"/><stop offset="1" stop-color="#041533"/></linearGradient>
-<linearGradient id="vCurt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F52BA"/><stop offset=".5" stop-color="#2f6fd0"/><stop offset="1" stop-color="#0a3d8f"/></linearGradient>
-<linearGradient id="vBack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000080"/><stop offset=".5" stop-color="#0F52BA"/><stop offset="1" stop-color="#000080"/></linearGradient>
-<radialGradient id="vGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#cfe2ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fb0f0" stop-opacity="0"/></radialGradient>
-<radialGradient id="vDance" cx=".5" cy=".4"><stop offset="0" stop-color="#c9d3e3" stop-opacity=".6"/><stop offset="1" stop-color="#4682B4" stop-opacity=".18"/></radialGradient>
-<radialGradient id="vRug" cx=".5" cy=".45"><stop offset="0" stop-color="#1b4f9e" stop-opacity=".7"/><stop offset="1" stop-color="#0F52BA" stop-opacity="0"/></radialGradient>
-<g id="vTbl">
-<rect x="-34" y="-26" width="16" height="24" rx="5" fill="#4682B4"/><rect x="18" y="-26" width="16" height="24" rx="5" fill="#4682B4"/><rect x="-8" y="-30" width="16" height="24" rx="5" fill="#4682B4"/>
-<path d="M-48 0 Q-50 22 -44 34 Q-36 38 -28 34 Q-20 39 -12 35 Q-4 40 4 35 Q12 40 20 35 Q28 39 36 34 Q44 38 46 32 Q50 20 48 0 Z" fill="#e6edf8"/>
-<path d="M-48 0 Q-50 22 -44 34 Q-36 38 -28 34 L-30 4 Z" fill="#c9d3e3"/>
-<ellipse rx="48" ry="13" fill="#fff"/>
-<path d="M-40 10 Q0 22 40 10" stroke="#0F52BA" stroke-width="3" fill="none"/>
-<rect x="-2" y="-22" width="4" height="18" fill="#c9d3e3"/><circle cy="-26" r="8" fill="#7fb0f0"/><circle cx="-5" cy="-29" r="4" fill="#fff"/><circle cx="5" cy="-24" r="4" fill="#c9d3e3"/>
-<rect x="-56" y="12" width="16" height="30" rx="5" fill="#0F52BA"/><rect x="40" y="12" width="16" height="30" rx="5" fill="#0F52BA"/>
-</g>
-</defs>
-<rect width="800" height="270" fill="url(#vWall)"/>
-<rect y="262" width="800" height="258" fill="url(#vFloor)"/>
-<rect x="110" y="150" width="40" height="105" rx="20" fill="none" stroke="#c9d3e3" stroke-opacity=".18"/>
-<rect x="170" y="150" width="40" height="105" rx="20" fill="none" stroke="#c9d3e3" stroke-opacity=".18"/>
-<rect x="230" y="150" width="40" height="105" rx="20" fill="none" stroke="#c9d3e3" stroke-opacity=".18"/>
-<rect x="530" y="150" width="40" height="105" rx="20" fill="none" stroke="#c9d3e3" stroke-opacity=".18"/>
-<rect x="590" y="150" width="40" height="105" rx="20" fill="none" stroke="#c9d3e3" stroke-opacity=".18"/>
-<rect x="650" y="150" width="40" height="105" rx="20" fill="none" stroke="#c9d3e3" stroke-opacity=".18"/>
-<path d="M400 -40 L-40 118 Q0 128 40 118 Z" fill="#c3d1e6"/>
-<path d="M400 -40 L40 118 Q80 128 120 118 Z" fill="#9fb3d3"/>
-<path d="M400 -40 L120 118 Q160 128 200 118 Z" fill="#c3d1e6"/>
-<path d="M400 -40 L200 118 Q240 128 280 118 Z" fill="#9fb3d3"/>
-<path d="M400 -40 L280 118 Q320 128 360 118 Z" fill="#c3d1e6"/>
-<path d="M400 -40 L360 118 Q400 128 440 118 Z" fill="#9fb3d3"/>
-<path d="M400 -40 L440 118 Q480 128 520 118 Z" fill="#c3d1e6"/>
-<path d="M400 -40 L520 118 Q560 128 600 118 Z" fill="#9fb3d3"/>
-<path d="M400 -40 L600 118 Q640 128 680 118 Z" fill="#c3d1e6"/>
-<path d="M400 -40 L680 118 Q720 128 760 118 Z" fill="#9fb3d3"/>
-<path d="M400 -40 L760 118 Q800 128 840 118 Z" fill="#c3d1e6"/>
-<path d="M400 -40 L-40 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L40 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L120 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L200 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L280 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L360 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L440 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L520 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L600 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L680 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L760 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M400 -40 L840 118" stroke="#9fb3d3" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M-40 118 Q0 152 40 118 Q80 152 120 118 Q160 152 200 118 Q240 152 280 118 Q320 152 360 118 Q400 152 440 118 Q480 152 520 118 Q560 152 600 118 Q640 152 680 118 Q720 152 760 118 Q800 152 840 118 Z" fill="#fff" fill-opacity=".95"/><path d="M-40 118 Q0 152 40 118 Q80 152 120 118 Q160 152 200 118 Q240 152 280 118 Q320 152 360 118 Q400 152 440 118 Q480 152 520 118 Q560 152 600 118 Q640 152 680 118 Q720 152 760 118 Q800 152 840 118" fill="none" stroke="#9fb3d3" stroke-width="2"/>
-<circle cx="-40" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="40" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="120" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="200" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="280" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="360" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="440" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="520" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="600" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="680" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="760" cy="120" r="4" fill="#c9d3e3"/>
-<circle cx="840" cy="120" r="4" fill="#c9d3e3"/>
-<ellipse cx="400" cy="274" rx="160" ry="22" fill="#0a3d8f"/><ellipse cx="400" cy="268" rx="160" ry="20" fill="#2f6fd0"/>
-<rect x="290" y="140" width="220" height="128" fill="url(#vBack)"/>
-<path d="M300 140 V268 M322 140 V268 M344 140 V268 M456 140 V268 M478 140 V268 M500 140 V268" stroke="#000080" stroke-opacity=".45" stroke-width="3"/>
-<path d="M286 136 H514 V150 Q457 182 400 158 Q343 182 286 150 Z" fill="#c9d3e3"/>
-<path d="M286 136 Q300 230 286 268 L272 268 Q284 200 272 136 Z M514 136 Q500 230 514 268 L528 268 Q516 200 528 136 Z" fill="url(#vCurt)"/>
-<rect x="270" y="130" width="260" height="8" rx="3" fill="#c9d3e3"/>
-<text x="400" y="222" text-anchor="middle" font-family="'Great Vibes',cursive" font-size="64" fill="#fff" style="filter:drop-shadow(0 0 8px #7fb0f0)">18</text>
-<text x="400" y="252" text-anchor="middle" font-family="Cinzel,serif" font-size="14" letter-spacing="3" fill="#e6edf8">NIÑA FAITH</text>
-<circle cx="296" cy="264" r="16" fill="#4682B4"/><circle cx="285" cy="257" r="9" fill="#fff"/><circle cx="305" cy="255" r="8" fill="#7fb0f0"/><circle cx="296" cy="248" r="7" fill="#e6edf8"/>
-<circle cx="504" cy="264" r="16" fill="#4682B4"/><circle cx="493" cy="257" r="9" fill="#fff"/><circle cx="513" cy="255" r="8" fill="#7fb0f0"/><circle cx="504" cy="248" r="7" fill="#e6edf8"/>
-<ellipse cx="400" cy="380" rx="380" ry="120" fill="url(#vRug)"/><ellipse cx="400" cy="372" rx="140" ry="42" fill="url(#vDance)" stroke="#c9d3e3" stroke-opacity=".55"/>
-<path d="M0 0 H96 Q62 120 84 230 Q52 250 62 310 H0 Z" fill="url(#vCurt)"/><path d="M28 0 Q46 160 30 310 M58 0 Q70 140 54 310" stroke="#000080" stroke-opacity=".35" stroke-width="3" fill="none"/><ellipse cx="78" cy="232" rx="12" ry="6" fill="#c9d3e3"/>
-<path d="M800 0 H704 Q738 120 716 230 Q748 250 738 310 H800 Z" fill="url(#vCurt)"/><path d="M772 0 Q754 160 770 310 M742 0 Q730 140 746 310" stroke="#000080" stroke-opacity=".35" stroke-width="3" fill="none"/><ellipse cx="722" cy="232" rx="12" ry="6" fill="#c9d3e3"/>
-<path d="M400,26 Q220,117 40,132" fill="none" stroke="#4682B4" stroke-opacity=".8" stroke-width="1.2"/>
-<circle cx="364.0" cy="43.4" r="9" fill="url(#vGlow)"/><circle cx="364.0" cy="43.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="328.0" cy="59.4" r="9" fill="url(#vGlow)"/><circle cx="328.0" cy="59.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="292.0" cy="73.8" r="9" fill="url(#vGlow)"/><circle cx="292.0" cy="73.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="256.0" cy="86.6" r="9" fill="url(#vGlow)"/><circle cx="256.0" cy="86.6" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="220.0" cy="98.0" r="9" fill="url(#vGlow)"/><circle cx="220.0" cy="98.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="184.0" cy="107.8" r="9" fill="url(#vGlow)"/><circle cx="184.0" cy="107.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="148.0" cy="116.2" r="9" fill="url(#vGlow)"/><circle cx="148.0" cy="116.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="112.0" cy="123.0" r="9" fill="url(#vGlow)"/><circle cx="112.0" cy="123.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="76.0" cy="128.2" r="9" fill="url(#vGlow)"/><circle cx="76.0" cy="128.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<path d="M400,26 Q280,117 160,132" fill="none" stroke="#4682B4" stroke-opacity=".8" stroke-width="1.2"/>
-<circle cx="376.0" cy="43.4" r="9" fill="url(#vGlow)"/><circle cx="376.0" cy="43.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="352.0" cy="59.4" r="9" fill="url(#vGlow)"/><circle cx="352.0" cy="59.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="328.0" cy="73.8" r="9" fill="url(#vGlow)"/><circle cx="328.0" cy="73.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="304.0" cy="86.6" r="9" fill="url(#vGlow)"/><circle cx="304.0" cy="86.6" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="280.0" cy="98.0" r="9" fill="url(#vGlow)"/><circle cx="280.0" cy="98.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="256.0" cy="107.8" r="9" fill="url(#vGlow)"/><circle cx="256.0" cy="107.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="232.0" cy="116.2" r="9" fill="url(#vGlow)"/><circle cx="232.0" cy="116.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="208.0" cy="123.0" r="9" fill="url(#vGlow)"/><circle cx="208.0" cy="123.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="184.0" cy="128.2" r="9" fill="url(#vGlow)"/><circle cx="184.0" cy="128.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<path d="M400,26 Q340,117 280,132" fill="none" stroke="#4682B4" stroke-opacity=".8" stroke-width="1.2"/>
-<circle cx="388.0" cy="43.4" r="9" fill="url(#vGlow)"/><circle cx="388.0" cy="43.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="376.0" cy="59.4" r="9" fill="url(#vGlow)"/><circle cx="376.0" cy="59.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="364.0" cy="73.8" r="9" fill="url(#vGlow)"/><circle cx="364.0" cy="73.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="352.0" cy="86.6" r="9" fill="url(#vGlow)"/><circle cx="352.0" cy="86.6" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="340.0" cy="98.0" r="9" fill="url(#vGlow)"/><circle cx="340.0" cy="98.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="328.0" cy="107.8" r="9" fill="url(#vGlow)"/><circle cx="328.0" cy="107.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="316.0" cy="116.2" r="9" fill="url(#vGlow)"/><circle cx="316.0" cy="116.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="304.0" cy="123.0" r="9" fill="url(#vGlow)"/><circle cx="304.0" cy="123.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="292.0" cy="128.2" r="9" fill="url(#vGlow)"/><circle cx="292.0" cy="128.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<path d="M400,26 Q460,117 520,132" fill="none" stroke="#4682B4" stroke-opacity=".8" stroke-width="1.2"/>
-<circle cx="412.0" cy="43.4" r="9" fill="url(#vGlow)"/><circle cx="412.0" cy="43.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="424.0" cy="59.4" r="9" fill="url(#vGlow)"/><circle cx="424.0" cy="59.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="436.0" cy="73.8" r="9" fill="url(#vGlow)"/><circle cx="436.0" cy="73.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="448.0" cy="86.6" r="9" fill="url(#vGlow)"/><circle cx="448.0" cy="86.6" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="460.0" cy="98.0" r="9" fill="url(#vGlow)"/><circle cx="460.0" cy="98.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="472.0" cy="107.8" r="9" fill="url(#vGlow)"/><circle cx="472.0" cy="107.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="484.0" cy="116.2" r="9" fill="url(#vGlow)"/><circle cx="484.0" cy="116.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="496.0" cy="123.0" r="9" fill="url(#vGlow)"/><circle cx="496.0" cy="123.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="508.0" cy="128.2" r="9" fill="url(#vGlow)"/><circle cx="508.0" cy="128.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<path d="M400,26 Q520,117 640,132" fill="none" stroke="#4682B4" stroke-opacity=".8" stroke-width="1.2"/>
-<circle cx="424.0" cy="43.4" r="9" fill="url(#vGlow)"/><circle cx="424.0" cy="43.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="448.0" cy="59.4" r="9" fill="url(#vGlow)"/><circle cx="448.0" cy="59.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="472.0" cy="73.8" r="9" fill="url(#vGlow)"/><circle cx="472.0" cy="73.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="496.0" cy="86.6" r="9" fill="url(#vGlow)"/><circle cx="496.0" cy="86.6" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="520.0" cy="98.0" r="9" fill="url(#vGlow)"/><circle cx="520.0" cy="98.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="544.0" cy="107.8" r="9" fill="url(#vGlow)"/><circle cx="544.0" cy="107.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="568.0" cy="116.2" r="9" fill="url(#vGlow)"/><circle cx="568.0" cy="116.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="592.0" cy="123.0" r="9" fill="url(#vGlow)"/><circle cx="592.0" cy="123.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="616.0" cy="128.2" r="9" fill="url(#vGlow)"/><circle cx="616.0" cy="128.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<path d="M400,26 Q580,117 760,132" fill="none" stroke="#4682B4" stroke-opacity=".8" stroke-width="1.2"/>
-<circle cx="436.0" cy="43.4" r="9" fill="url(#vGlow)"/><circle cx="436.0" cy="43.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="472.0" cy="59.4" r="9" fill="url(#vGlow)"/><circle cx="472.0" cy="59.4" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="508.0" cy="73.8" r="9" fill="url(#vGlow)"/><circle cx="508.0" cy="73.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="544.0" cy="86.6" r="9" fill="url(#vGlow)"/><circle cx="544.0" cy="86.6" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="580.0" cy="98.0" r="9" fill="url(#vGlow)"/><circle cx="580.0" cy="98.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="616.0" cy="107.8" r="9" fill="url(#vGlow)"/><circle cx="616.0" cy="107.8" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="652.0" cy="116.2" r="9" fill="url(#vGlow)"/><circle cx="652.0" cy="116.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="688.0" cy="123.0" r="9" fill="url(#vGlow)"/><circle cx="688.0" cy="123.0" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<circle cx="724.0" cy="128.2" r="9" fill="url(#vGlow)"/><circle cx="724.0" cy="128.2" r="3" fill="#fff" stroke="#0F52BA" stroke-width=".8"/>
-<path d="M400 0 V30" stroke="#c9d3e3" stroke-width="2"/><path d="M370 34 Q400 56 430 34" fill="none" stroke="#c9d3e3" stroke-width="3"/>
-<path d="M374 40 l-4 10 l4 10 l4 -10 Z" fill="#fff" opacity=".9"/><circle cx="374" cy="50" r="10" fill="url(#vGlow)"/>
-<path d="M387 40 l-4 10 l4 10 l4 -10 Z" fill="#fff" opacity=".9"/><circle cx="387" cy="50" r="10" fill="url(#vGlow)"/>
-<path d="M400 40 l-4 10 l4 10 l4 -10 Z" fill="#fff" opacity=".9"/><circle cx="400" cy="50" r="10" fill="url(#vGlow)"/>
-<path d="M413 40 l-4 10 l4 10 l4 -10 Z" fill="#fff" opacity=".9"/><circle cx="413" cy="50" r="10" fill="url(#vGlow)"/>
-<path d="M426 40 l-4 10 l4 10 l4 -10 Z" fill="#fff" opacity=".9"/><circle cx="426" cy="50" r="10" fill="url(#vGlow)"/>
-<use href="#vTbl" transform="translate(175 312) scale(0.6)"/>
-<use href="#vTbl" transform="translate(625 312) scale(0.6)"/>
-<use href="#vTbl" transform="translate(95 370) scale(0.74)"/>
-<use href="#vTbl" transform="translate(705 370) scale(0.74)"/>
-<use href="#vTbl" transform="translate(255 345) scale(0.66)"/>
-<use href="#vTbl" transform="translate(545 345) scale(0.66)"/>
-<use href="#vTbl" transform="translate(160 445) scale(0.9)"/>
-<use href="#vTbl" transform="translate(640 445) scale(0.9)"/>
-<use href="#vTbl" transform="translate(318 478) scale(0.95)"/>
-<use href="#vTbl" transform="translate(482 478) scale(0.95)"/>
-</svg></div>
       <div class="map"><iframe title="Map of SLT Court, Kingswood Village" src="https://www.google.com/maps?q=SLT+Court+Kingswood+Village&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=SLT+Court+Kingswood+Village" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
@@ -701,7 +570,13 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 
 
 
-<footer class="band">
+<footer class="band" id="contact">
+  <ul class="contact" aria-label="Contact">
+    <li><a href="mailto:bsherilyn18@gmail.com"><span>Email</span>bsherilyn18@gmail.com</a></li>
+    <li><a href="tel:+639938416958"><span>Phone</span>+63 993 841 6958</a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Minglanilla%2C+Cebu%2C+Philippines" target="_blank" rel="noopener"><span>Location</span>Minglanilla, Cebu, Philippines</a></li>
+    <li><a href="https://portfolio-5d761a.gitlab.io" target="_blank" rel="noopener"><span>Portfolio</span>portfolio-5d761a.gitlab.io</a></li>
+  </ul>
   <p>© Sherilyn Briones</p>
 </footer>
 
@@ -891,14 +766,6 @@ let cur = 0;
 const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft, behavior: still.matches ? "instant" : "smooth" }); };
 arrows.forEach(b => b.addEventListener("click", () => go(cur + +b.dataset.step)));
 track.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); } });
-// replay the names' entrance each time a list slides into view
-const replay = s => {
-  const els = s.querySelectorAll("[data-reveal]");
-  if (!els.length) return;
-  els.forEach(el => el.classList.toggle("in", false));
-  void s.offsetWidth;
-  requestAnimationFrame(() => els.forEach(el => el.classList.add("in")));
-};
 const paint = () => {
   const w = track.clientWidth, x = track.scrollLeft;
   if (!w) return;                       // slider hidden (e.g. printing): nothing to lay out
@@ -908,7 +775,7 @@ const paint = () => {
     inn.style.opacity = (1 - a * .7).toFixed(3);
   });
   const i = Math.round(x / w);
-  if (i !== cur) { cur = i; replay(slides[i]); if (i > 0) sec.classList.add("swiped"); }
+  if (i !== cur) { cur = i; if (i > 0) sec.classList.add("swiped"); }
   arrows[0].disabled = cur === 0; arrows[1].disabled = cur === slides.length - 1;
 };
 let raf = 0;
@@ -975,13 +842,8 @@ const stars = (n, w, h, maxY) => { let o = ""; for (let i = 0; i < n; i++) { con
     g += st + `</g>`;
   }
   g += `<path d="M0 6 Q200 110 400 20 Q600 120 800 26 Q1000 120 1200 20 Q1400 110 1600 6" fill="none" stroke="#9fc4ff" stroke-opacity=".5" stroke-width="1.5"/></g>`;
-  // mist with a bed of lilies along the bottom
+  // a bed of lilies along the bottom
   g += `<g class="clouds">`;
-  for (let i = 0; i < 30; i++) {
-    const x = rnd() * 1700 - 50, y = 860 + rnd() * 140, rx = 90 + rnd() * 160, ry = 30 + rnd() * 50;
-    const c = ["#ffffff", "#e6edf8", "#c9d3e3", "#9fc4ff", "#4682B4"][Math.floor(rnd() * 5)];
-    g += `<ellipse cx="${P(x)}" cy="${P(y)}" rx="${P(rx)}" ry="${P(ry)}" fill="${c}" opacity="${(0.3 + rnd() * 0.35).toFixed(2)}" filter="url(#blur18)"/>`;
-  }
   for (let x = -20; x < 1640; x += 38 + rnd() * 30) g += leaf(x, 1010, 55 + rnd() * 60, -40 + rnd() * 80, .2);
   for (let x = 40; x < 1600; x += 150 + rnd() * 120) {
     if (Math.abs(x - 800) < 160) continue;
@@ -1024,13 +886,23 @@ document.getElementById("sky2").innerHTML = sky2;
 
 // fade sections up as they scroll into view
 function startReveal() {
-  const els = [...document.querySelectorAll(".invite > *:not(.sky), .e18 .scroll, .e18 h3, .e18 .meaning, #tables .wrap > *:not(.tbl-grid), .tbl, .arch2, .loc > *, .reminder-block > *, .gift-block > *, .cta > *")];
-  const oneCol = document.getElementById("eighteens").classList.contains("s-scroll");
-  document.querySelectorAll(".e18 ol").forEach(ol => [...ol.children].forEach((li, i) => { li.style.setProperty("--d", (oneCol ? 0.25 + i * 0.07 : (i % 9) * 0.06).toFixed(2) + "s"); els.push(li); }));
+  const els = [...document.querySelectorAll(".invite > *:not(.sky), .arch2, .loc > *, .reminder-block > *, .gift-block > *, .cta > *")];
+  // the 18s and the tables are left out on purpose: they stay fully visible, scrolling up or down, so the names can always be read
   els.forEach(el => el.setAttribute("data-reveal", ""));
   if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px 12% 0px", threshold: 0 });
   els.forEach(el => io.observe(el));
+}
+// header height, so the Tables search box can sit just below it while it sticks
+{
+  const bar = document.querySelector(".top");
+  const setBar = () => document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  setBar(); addEventListener("resize", setBar); addEventListener("load", setBar);
+}
+// mark the page as scrolling, and clear it shortly after it stops (used to fade the floating buttons on phones)
+{
+  let t;
+  addEventListener("scroll", () => { document.body.classList.add("scrolling"); clearTimeout(t); t = setTimeout(() => document.body.classList.remove("scrolling"), 700); }, { passive: true });
 }
 // smooth fade when going to the program page
 document.querySelectorAll('a[href$=".html"]').forEach(a => a.addEventListener("click", e => {
@@ -1095,7 +967,7 @@ const autoScroll = (() => {
       userPaused = false; play();
       if (reduce) { gate.remove(); opened(); return; }
       if (gate.classList.contains("opening")) return;
-      // the lily glides to the centre and blooms, petals burst out, then the page is revealed
+      // the lily lifts and dissolves, then the page fades in
       const lilyEl = document.getElementById("gate-lily"), r = lilyEl.getBoundingClientRect();
       gate.style.setProperty("--to-mid", (innerHeight / 2 - (r.top + r.height / 2)).toFixed(0) + "px");
       let petals = "";
@@ -1133,6 +1005,23 @@ const autoScroll = (() => {
   update();
   btn.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
 })();
+</script>
+<script>
+// mobile menu: the three-line button opens and closes the page links
+{
+  const top = document.querySelector(".top"), btn = top.querySelector(".menu-btn");
+  const set = open => { top.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
+  btn.addEventListener("click", () => set(!top.classList.contains("open")));
+  // on phones: show the line under the word you touch, then close the menu
+  top.querySelectorAll("nav a").forEach(a => {
+    a.addEventListener("touchstart", () => a.classList.add("tap"), { passive: true });
+    a.addEventListener("touchcancel", () => a.classList.remove("tap"));
+    a.addEventListener("click", () => setTimeout(() => { set(false); a.classList.remove("tap"); }, 350));
+  });
+  top.querySelectorAll("nav a").forEach(a => a.addEventListener("touchmove", () => a.classList.remove("tap"), { passive: true }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && top.classList.contains("open")) { set(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (!top.contains(e.target)) set(false); });
+}
 </script>
 </body>
 </html>
