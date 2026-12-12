@@ -53,7 +53,7 @@ body{margin:0;background:#082567;color:var(--ink);font:17px/1.65 Lora,Georgia,se
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.top nav,.menu-btn span{transition:none}}
 .hero{color:#fff;text-align:center;background:none}
-.scene{position:relative;height:clamp(560px,100vh,920px);overflow:hidden;
+.scene{position:relative;height:clamp(540px,calc(100svh - var(--bar-h,60px)),920px);overflow:hidden;
   background:none}
 .sky{position:absolute;inset:0;width:100%;height:100%}
 .sky .tw{animation:tw 3.2s ease-in-out infinite}
@@ -61,9 +61,12 @@ body{margin:0;background:#082567;color:var(--ink);font:17px/1.65 Lora,Georgia,se
 .sway{animation:sway 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
 @keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 @media(prefers-reduced-motion:reduce){.sway{animation:none}}
-.scene-text{position:absolute;left:0;right:0;bottom:clamp(36px,8vh,100px);padding:0 16px}
-.scene h1{font:400 clamp(54px,10vw,140px)/1.05 "Great Vibes",cursive;margin:0;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 44px rgba(15,82,186,.95)}
-.decade{font:400 clamp(30px,5vw,56px)/1.1 "Great Vibes",cursive;margin:2px 0 0;color:#eef3fb;text-shadow:0 0 12px rgba(255,255,255,.7),0 0 30px rgba(0,0,128,.8)}
+.scene-text{position:absolute;left:0;right:0;bottom:clamp(90px,21vh,220px);padding:0 16px;z-index:1;isolation:isolate}
+/* a soft navy shade behind the name so it reads clearly over the white lilies */
+.scene-text::before{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;top:-28%;bottom:-30%;pointer-events:none;
+  background:radial-gradient(55% 60% at 50% 55%,rgba(2,12,52,.72),rgba(2,12,52,.4) 55%,transparent 78%)}
+.scene h1{font:400 clamp(54px,10vw,140px)/1.05 "Great Vibes",cursive;margin:0;text-shadow:0 2px 4px rgba(0,0,40,.85),0 0 18px rgba(0,0,60,.6),0 0 26px rgba(127,176,240,.45)}
+.decade{font:400 clamp(30px,5vw,56px)/1.1 "Great Vibes",cursive;margin:2px 0 0;color:#eef3fb;text-shadow:0 2px 4px rgba(0,0,40,.85),0 0 16px rgba(0,0,60,.6)}
 .invite{position:relative;overflow:hidden;padding:clamp(44px,6vw,84px) max(5vw,16px) clamp(56px,7vw,100px);background:none}
 .invite .sky{opacity:.8}
 .invite>*:not(.sky){position:relative}
@@ -91,13 +94,13 @@ body{margin:0;background:#082567;color:var(--ink);font:17px/1.65 Lora,Georgia,se
 .btn:hover,.btn:focus-visible{background:var(--silver);outline:2px solid #fff;outline-offset:3px}
 h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.1;color:var(--accent);margin:0 0 8px;text-wrap:balance}
 .lead{color:var(--muted);max-width:68ch;margin:0 0 22px}
-#eighteens{background:none;position:relative;overflow:clip}
+#eighteens{background:none;position:relative;overflow-x:clip;overflow-y:visible}
 #eighteens>.bokeh{z-index:0}
 .e18-stage{z-index:1}
 .e18-track>.e18,.e18-track>.e18:nth-child(even){background:none;border-top:0}
 .e18-track .bokeh{display:none}
 /* Tables: seating plan, one card per table on the same night sky as the 18s */
-#tables{background:none;position:relative;overflow:clip;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(5vw,16px)}
+#tables{background:none;position:relative;overflow-x:clip;overflow-y:visible;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(5vw,16px)}
 #tables>.bokeh{z-index:0}
 #tables>.wrap{position:relative;z-index:1}
 .tbl-title{font:400 clamp(58px,10vw,108px)/1.05 "Great Vibes",cursive;margin:0;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.85),0 0 32px rgba(70,130,180,.95)}
@@ -119,6 +122,9 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 .tbl li{font:600 13px/1.45 Cinzel,serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border-radius:6px;transition:background .3s,color .3s}
 .tbl li+li{border-top:1px solid rgba(15,82,186,.12)}
 /* search highlight: matching names glow, their table lifts, the others fade back */
+.e18 li.match{background:linear-gradient(90deg,#0F52BA,#4682B4);color:#fff;border-radius:6px;box-shadow:0 0 14px rgba(15,82,186,.55)}
+.e18 li.match em{color:#e6edf8}
+.e18 li.pulse{animation:pulse 1s ease-in-out 3}
 .tbl li.match{background:linear-gradient(90deg,#0F52BA,#4682B4);color:#fff;border-top-color:transparent;box-shadow:0 0 14px rgba(15,82,186,.55)}
 .tbl li.match+li{border-top-color:transparent}
 .tbl li.pulse{animation:pulse 1s ease-in-out 3}
@@ -166,7 +172,7 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 .e18{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(6vw,20px);
   background:none;border-top:0}
 .e18:nth-child(even){background:none}
-.bokeh{position:absolute;inset:0;pointer-events:none}
+.bokeh{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px,#000 calc(100% - 140px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 140px,#000 calc(100% - 140px),transparent 100%)}
 .bokeh i{position:absolute;border-radius:50%}
 .bokeh i.tw{animation:glow 4.5s ease-in-out infinite}
 @keyframes glow{50%{opacity:.15}}
@@ -302,28 +308,52 @@ footer{padding-bottom:clamp(80px,10vw,110px)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.music.on .disc{animation:none}}
 @media(max-width:600px){.music .lbl{display:none}.music{padding:8px}}
-.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;overflow:hidden;
-  background:radial-gradient(55% 45% at 50% 40%,rgba(70,130,180,.7),transparent 70%),linear-gradient(180deg,#000080 0%,#082567 55%,#003153 100%);transition:opacity .9s ease,visibility .9s}
+/* ---------- welcome screen: a folded invitation card. Navy cover with a silver frame, a lily and her name; the Open Invitation button below ---------- */
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;overflow:hidden;
+  background:radial-gradient(55% 45% at 50% 50%,rgba(70,130,180,.5),transparent 70%),linear-gradient(180deg,#000080 0%,#082567 55%,#003153 100%)}
 .gate .sky{position:absolute;inset:0;width:100%;height:100%}
-.gate-in{position:relative}
-.gate svg.moon{width:clamp(90px,16vw,140px);height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 0 24px rgba(201,211,227,.8))}
-.gate .k{font:500 clamp(13px,1.8vw,16px)/1.4 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);margin:0}
-.gate h2{font:400 clamp(50px,9.5vw,112px)/1.05 "Great Vibes",cursive;margin:8px 0 0;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 40px rgba(15,82,186,.95)}
-.gate button{position:relative;overflow:hidden;isolation:isolate;margin-top:34px;padding:16px 40px;border-radius:999px;border:1px solid rgba(255,255,255,.75);color:#fff;cursor:pointer;font:600 clamp(16px,2.2vw,20px)/1 Cinzel,serif;letter-spacing:.08em;
-  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(201,211,227,.15));box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8);animation:pulse 2.4s ease-in-out infinite;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s,letter-spacing .35s,box-shadow .35s,border-color .35s}
-/* hover: a white fill rises from the bottom, a light sweep crosses the glass, the button lifts and glows */
-.gate button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,#fff,#dfe8f8);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.gate button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);pointer-events:none}
-.gate button span{position:relative;z-index:2}
-.gate button:focus-visible{outline:none;border-color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.22),0 0 30px rgba(127,176,240,.6),inset 0 1px 0 rgba(255,255,255,.8)}
-.gate button:hover{color:var(--navy,#000080);letter-spacing:.14em;transform:translateY(-3px) scale(1.04);border-color:#fff;animation:none;
-  box-shadow:0 16px 38px rgba(0,0,0,.4),0 0 0 6px rgba(255,255,255,.14),0 0 42px rgba(127,176,240,.85)}
-.gate button:hover::before{transform:none}
-.gate button:hover::after{left:130%;transition:left .8s ease}
-.gate button:active{transform:translateY(-1px) scale(1.01)}
-@keyframes pulse{50%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 10px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.8)}}
-@media(prefers-reduced-motion:reduce){.gate button,.gate button::before{animation:none;transition:none}.gate{transition:none}}
+.gate-in{position:relative;display:flex;flex-direction:column;align-items:center}
+.gate .k{display:flex;align-items:center;gap:14px;font:500 clamp(11px,1.5vw,13px)/1.4 Cinzel,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--silver);margin:0 0 clamp(18px,3.5vh,28px)}
+.gate .k::before,.gate .k::after{content:"";width:clamp(28px,6vw,56px);height:1px;background:linear-gradient(90deg,transparent,rgba(201,211,227,.8))}
+.gate .k::after{transform:scaleX(-1)}
+@media(max-width:520px){.gate .k{letter-spacing:.16em;white-space:nowrap}.gate .k::before,.gate .k::after{display:none}}
+.fc-wrap{--spread:1;position:relative;width:min(64vw,300px,46vh);aspect-ratio:5/7;perspective:1800px}
+@media(max-width:640px){.fc-wrap{--spread:.72}}
+.fc{position:absolute;inset:0;transform-style:preserve-3d}
+/* inside page */
+.fc-inside{position:absolute;inset:0;border-radius:4px;color:#082567;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 16px;
+  background:radial-gradient(120% 80% at 50% 0%,#ffffff,#eef3fb 55%,#d9e4f4);
+  box-shadow:0 2px 3px rgba(0,0,20,.3),0 26px 44px rgba(0,0,20,.5),inset 0 0 0 9px #f7f9fd,inset 0 0 0 10px #0F52BA,inset 0 0 0 13px #f7f9fd,inset 0 0 0 14px rgba(15,82,186,.4)}
+.fc-inside .card-lily{width:clamp(44px,11vw,60px);height:auto}
+.fc-inside .in-k{font:600 clamp(8px,1.3vw,10px)/1.4 Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#4682B4;margin:0}
+.fc-inside b{font:400 clamp(30px,6.6vw,44px)/1.05 "Great Vibes",cursive;color:#000080;margin:2px 0}
+.fc-inside small{font:600 clamp(8px,1.3vw,10px)/1.5 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:#082567}
+.fc-inside small+small{color:#4682B4}
+/* cover: swings open from its left edge like a book */
+.fc-cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d}
+.fc-face{position:absolute;inset:0;border-radius:4px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fc-front{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;
+  background:linear-gradient(90deg,rgba(0,0,20,.28),transparent 7%),radial-gradient(70% 45% at 50% 32%,rgba(127,176,240,.38),transparent 70%),linear-gradient(160deg,#123f9c,#082567 60%,#061a4a);
+  box-shadow:0 2px 3px rgba(0,0,20,.35),0 26px 44px rgba(0,0,20,.5),inset 0 0 0 1px rgba(201,211,227,.5)}
+.fc-front::before,.fc-front::after{content:"";position:absolute;border-radius:2px;pointer-events:none}
+.fc-front::before{inset:12px;border:1px solid rgba(201,211,227,.6)}
+.fc-front::after{inset:17px;border:1px solid rgba(201,211,227,.25)}
+.fc-front .cover-lily{width:clamp(62px,16vw,90px);height:auto;filter:drop-shadow(0 0 12px rgba(201,211,227,.55))}
+.fc-front h2{font:400 clamp(34px,7.6vw,52px)/1 "Great Vibes",cursive;margin:8px 0 0;color:#fff;text-shadow:0 2px 4px rgba(0,0,40,.6),0 0 18px rgba(127,176,240,.4)}
+.fc-front h2 span.l2{display:block}
+.fc-18{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:600 clamp(11px,1.8vw,13px)/1 Cinzel,serif;letter-spacing:.3em;color:var(--silver)}
+.fc-18::before,.fc-18::after{content:"";width:22px;height:1px;background:rgba(201,211,227,.7)}
+.fc-back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 1px,transparent 1px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 1px,transparent 1px 12px),linear-gradient(180deg,#1d5bc0,#0F52BA 55%,#0a3d8f);box-shadow:inset 0 0 0 1px rgba(201,211,227,.4),inset -14px 0 24px -14px rgba(0,0,20,.5)}
+.open-btn{position:relative;margin-top:clamp(26px,5vh,40px);overflow:hidden;isolation:isolate;white-space:nowrap;padding:15px 38px;border-radius:999px;border:1px solid rgba(255,255,255,.85);color:#fff;cursor:pointer;background:transparent;
+  font:600 clamp(12px,1.6vw,14px)/1 Cinzel,serif;letter-spacing:.3em;text-transform:uppercase;
+  transition:color .4s ease,border-color .4s ease,box-shadow .4s ease,transform .4s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.open-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:scaleX(0);transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.open-btn span{position:relative;z-index:2;display:inline-block;margin-right:-.3em}
+.open-btn:hover{color:#082567;border-color:#fff;transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,20,.45),0 0 26px rgba(159,196,255,.6)}
+.open-btn:hover::before{transform:scaleX(1)}
+.open-btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:4px}
+.open-btn:active{transform:none;filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){.open-btn,.open-btn::before{transition:none}}
 body.locked{overflow:hidden}
 /* ---------- opening: the lily lifts and dissolves, then the page fades in ---------- */
 .bloom{display:none}
@@ -340,12 +370,24 @@ body.locked{overflow:hidden}
 body{animation:pageIn .8s ease both}
 @keyframes pageIn{from{opacity:0}}
 body.leaving{opacity:0;transition:opacity .45s ease}
-.gate-in>*{transition:opacity .6s ease,transform .7s ease,filter .6s ease}
-.gate.opening .gate-in>*:not(.moon){opacity:0;transform:translateY(6px)}
-.gate svg.moon{position:relative;z-index:3;transition:transform 1.6s cubic-bezier(.25,.1,.25,1),opacity 1.2s ease .3s,filter 1.6s ease}
-.gate.opening svg.moon{transform:translateY(-12px) scale(1.12);opacity:0;filter:drop-shadow(0 0 40px rgba(255,255,255,.95))}
-.gate.iris{animation:iris 1.4s ease forwards}
-@keyframes iris{to{opacity:0}}
+/* Open Invitation:
+   1. the line and the button fade
+   2. the cover swings open to the left like a book while the card slides over, so the open spread sits centred
+   3. a short pause on the open card
+   4. the open card comes forward and grows until it dissolves into the page */
+.gate .k,.open-btn{transition:opacity .5s ease,transform .7s cubic-bezier(.65,0,.35,1),color .4s,border-color .4s,box-shadow .4s}
+.gate.opening .k{opacity:0;transform:translateY(-10px)}
+.gate.opening .open-btn{opacity:0;transform:translateY(8px);pointer-events:none}
+.fc-wrap{transition:transform 1.3s cubic-bezier(.65,0,.35,1),opacity .9s ease}
+.fc-cover{transition:transform 1.4s cubic-bezier(.55,.05,.25,1)}
+.gate.card-open .fc-wrap{transform:translateX(calc(50% * var(--spread))) scale(var(--spread))}
+.gate.card-open .fc-cover{transform:rotateY(-178deg)}
+.gate{transition:opacity 1s ease .3s}
+.gate.iris{opacity:0;pointer-events:none}
+.gate.iris .fc-wrap{transform:translateX(calc(50% * var(--spread))) scale(calc(var(--spread) * 1.9));opacity:0;transition:transform 1.3s cubic-bezier(.4,0,.2,1),opacity 1s ease .15s}
+@media(prefers-reduced-motion:reduce){.fc-wrap,.fc-cover,.gate{transition:none}}
+.js .scene .sky{transform:scale(1.06);transform-origin:50% 45%;transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
+.opened .scene .sky{transform:none}
 .js .moon-g{opacity:0;transform:scale(.98);transform-box:fill-box;transform-origin:50% 50%;transition:opacity 2.4s ease .2s,transform 3s cubic-bezier(.25,.1,.25,1) .2s}
 .js .strands{opacity:0;transform:translateY(-12px);transition:opacity 2.4s ease .5s,transform 3s cubic-bezier(.25,.1,.25,1) .5s}
 .js .clouds{opacity:0;transform:translateY(10px);transition:opacity 2.4s ease .3s,transform 3s cubic-bezier(.25,.1,.25,1) .3s}
@@ -356,6 +398,8 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 .js .scene h1{transition-delay:.9s}.js .decade{transition-delay:1.35s}.js .born{transition-delay:1.75s}
 .opened .moon-g,.opened .strands,.opened .clouds{opacity:1;transform:none}
 .opened .scene h1,.opened .decade,.opened .born{opacity:1;transform:none;filter:none}
+.js .scene-text::before{opacity:0;transition:opacity 1.6s ease .7s}
+.opened .scene-text::before{opacity:1}
 .js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.25,.1,.25,1);transition-delay:var(--d,0s)}
 .js [data-reveal].in{opacity:1;transform:none}
 /* scroll 18s: names and title fade softly into place */
@@ -373,7 +417,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 .js .s-floral .scroll[data-reveal] .fl{opacity:0;scale:.97;transition:opacity 1.6s ease .3s,scale 2s cubic-bezier(.25,.1,.25,1) .3s}
 .js .s-floral .scroll[data-reveal].in .fl{opacity:1;scale:1}
 @media(prefers-reduced-motion:reduce){
-  body,.gate.iris{animation:none}.gate.iris{opacity:0}
+  body{animation:none}.gate.iris{opacity:0}.js .scene .sky{transform:none;transition:none}
   .js .moon-g,.js .strands,.js .clouds,.js .scene h1,.js .decade,.js .born,.js [data-reveal]{opacity:1;transform:none;filter:none;transition:none}
   .js .s-scroll .scroll li[data-reveal],.js .s-scroll .scroll h3[data-reveal]{opacity:1;transform:none;filter:none;transition:none}
   .js .s-floral .scroll li[data-reveal]::before,.js .s-floral .scroll li[data-reveal]::after,.js .s-floral .scroll[data-reveal] .fl{opacity:1;scale:1;rotate:0deg;transition:none}
@@ -422,12 +466,28 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-name">
   <svg class="sky" id="sky-gate" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="gate-in">
-    <svg class="moon" id="gate-lily" viewBox="0 0 100 100" aria-hidden="true"></svg>
     <p class="k">You're invited to the debut of</p>
-    <h2 id="gate-name"><span class="capN">N</span>iña Faith Briones</h2>
-    <button type="button" id="open-invite"><span>Open Invitation</span></button>
+    <div class="fc-wrap">
+      <div class="fc">
+        <div class="fc-inside" aria-hidden="true">
+          <svg class="card-lily" id="card-lily" viewBox="0 0 100 100"></svg>
+          <p class="in-k">Together with her family</p>
+          <b><span class="capN">N</span>iña Faith</b>
+          <small>Eighteenth Birthday</small>
+          <small>January 16, 2027 · 5:00 PM</small>
+        </div>
+        <div class="fc-cover">
+          <div class="fc-face fc-front">
+            <svg class="cover-lily" id="cover-lily" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <h2 id="gate-name"><span class="capN">N</span>iña Faith <span class="l2">Briones</span></h2>
+            <p class="fc-18" aria-hidden="true">18</p>
+          </div>
+          <div class="fc-face fc-back" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="open-btn" id="open-invite"><span>Open Invitation</span></button>
   </div>
-  <div class="bloom" aria-hidden="true"></div>
 </div>
 
 <div class="top">
@@ -440,14 +500,12 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   <div class="scene">
     <svg class="sky" id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div class="scene-text">
-      <h1><span class="capN">N</span>iña Faith Briones</h1>
       <p class="decade">a decade and eight</p>
       <p class="born">Born <time datetime="--01-15">January 15</time></p>
     </div>
   </div>
   <div class="invite">
     <svg class="sky" id="sky0" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <p class="rule">You're invited to the debut of</p>
     <p class="inv-name"><span class="capN">N</span>iña Faith<br>Briones</p>
     <p class="date"><time datetime="2027-01-16T17:00+08:00">Saturday, January 16, 2027<span>|</span>5:00 PM</time></p>
     <div class="count" id="count" aria-label="Countdown to the debut">
@@ -502,7 +560,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   <div class="bokeh" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="tbl-title" id="tables-title">Tables</h2>
-    <p class="tbl-lead">Find your name and your table for the evening.</p>
+    <p class="tbl-lead">Find your name, your table and your part in the 18s.</p>
     <div class="finder" role="search">
       <label class="sr" for="find-name">Search your name</label>
       <div class="finder-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
@@ -572,7 +630,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 
 <footer class="band" id="contact">
   <ul class="contact" aria-label="Contact">
-    <li><a href="mailto:bsherilyn18@gmail.com"><span>Email</span>bsherilyn18@gmail.com</a></li>
+    <li><a href="mailto:sherilynbriones18@gmail.com"><span>Email</span>sherilynbriones18@gmail.com</a></li>
     <li><a href="tel:+639938416958"><span>Phone</span>+63 993 841 6958</a></li>
     <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Minglanilla%2C+Cebu%2C+Philippines" target="_blank" rel="noopener"><span>Location</span>Minglanilla, Cebu, Philippines</a></li>
     <li><a href="https://portfolio-5d761a.gitlab.io" target="_blank" rel="noopener"><span>Portfolio</span>portfolio-5d761a.gitlab.io</a></li>
@@ -580,14 +638,14 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   <p>© Sherilyn Briones</p>
 </footer>
 
-<audio id="bgm" src="music/Young%20and%20Beautiful%20-%20Lana%20del%20Rey%20Piano%20cover.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="music/Sidekick%20-%20Dawin%20(Lyrics)%20%5BwiyKfs1NZvU%5D.mp3" loop preload="auto"></audio>
 <button class="auto" id="auto" type="button" aria-pressed="false" hidden>
   <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l5 5 5-5M7 13l5 5 5-5"/></svg></span>
   <span class="lbl" id="auto-lbl">Auto-scroll: off</span>
 </button>
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="Play background music">
   <span class="disc"><svg id="music-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-  <span class="lbl">Young and Beautiful · Piano</span>
+  <span class="lbl">Sidekick · Dawin</span>
 </button>
 
 <script>
@@ -607,8 +665,8 @@ const T = [
   ["Mr. Addie Marc Villena","Mr. Elmer Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. John Aj Villarta","Jonathan","Mr. Aj Versoza","Mr. Karl Gilbert Resma","Mr. Michael Briones","Ms. Mariel","Ate Gi2","Ate Shem","Konsehal Ging2"],
   ["Mr. Duane Jocson","Ate Lordee Repunte","Ms. Amariah Margarett Repunte","Te Laiza Hernan","Ms. Lyka","Mr. John Mark Engco","Ms. Niña Marie Repunte","Ma Susan","Ma'am Fanie","Ma'am Susan","Nang Trening","Ate Susan"],
   ["Ms. Mariahney Damaolao","Ms. Twinkalet Ogabang","Ms. Layel Escalante","Ms. Layve Gem Escalante","Ms. Akihira Sellona","Mr. Garveen Cañedo","Ms. Kassandra Deiparine","Ms. Actrezah Dingal","Mr. Fritz Lykhaim Arquillano","Mr. Hutch","Ms. Sophie Canencia","Ms. Yuri Nicole","Mr. Tamtam","Mr. Poyo"],
-  ["Ate Armie Adlawan","Ate Joanna","Ate Pinky","Ms. Hannah","Ms. Katrina Kate Pantuan","Ms. Ikaika Adlawan","Mr. Matthew Unabia","Mr. Marco","Ms. Ashley Kate Tolentino","Ms. Zyrenne Arago","Ms. Lila Fernandez","Mr. Arniel Briones"],
-  ["Mrs. Maria Dolores Deiparine","Mr. Allan Briones","Ms. Myca Briones","Ms. Lara","Ms. Charlene Briones","Ms. Arlene Briones","Mrs. Linda Briones","Mr. Arnold Briones"]
+  ["Ate Armie Adlawan","Ate Joanna","Ate Pinky","Ms. Hannah","Ms. Katrina Kate Pantuan","Ms. Ikaika Adlawan","Mr. Matthew Unabia","Mr. Marco","Ms. Ashley Kate Tolentino","Ms. Zyrenne Arago","Ms. Lila Fernandez"],
+  ["Mrs. Maria Dolores Deiparine","Mr. Allan Briones","Ms. Myca Briones","Ms. Lara","Ms. Charlene Briones","Ms. Arlene Briones","Mrs. Linda Briones","Mr. Arnold Briones","Mr. Arniel Briones","Ms. Maxene","Mr. Mike","Mr. Beltran Villanueva"]
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 for (const ol of document.querySelectorAll("ol[data-list]")) {
@@ -622,26 +680,37 @@ for (const ol of document.querySelectorAll("ol[data-list]")) {
 const grid = document.getElementById("tbl-grid");
 grid.innerHTML = T.map((names, i) =>
   `<article class="tbl"><h3>Table ${i + 1}</h3><span class="seats">${names.length} guests</span><ol>${names.map(n => `<li>${esc(n)}</li>`).join("")}</ol></article>`).join("");
-// search: highlight every matching name in the cards, list the matches with their table
+// search: one box finds a name in the tables and in the 18s; matches light up and are listed with their table or 18s list
 {
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 const cards = [...grid.children];
 const seats = cards.flatMap((card, i) => [...card.querySelectorAll("li")].map(li => ({ name: li.textContent, key: norm(li.textContent).split(" "), li, card, table: "Table " + (i + 1) })));
+const e18sec = document.getElementById("eighteens"), e18slides = [...e18sec.querySelectorAll(".e18")];
+const roles = e18slides.flatMap(sl => [...sl.querySelectorAll("li:not(.open)")].map(li => {
+  const name = li.querySelector("span").firstChild.textContent.trim();
+  return { name, key: norm(name).split(" "), li, slide: sl, table: sl.querySelector("h3").textContent };
+}));
+const people = seats.concat(roles);
 const input = document.getElementById("find-name"), out = document.getElementById("find-results");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let found = [];
 const show = () => {
   const words = norm(input.value).split(" ").filter(Boolean);
-  found = words.length ? seats.filter(p => words.every(w => p.key.some(k => k.startsWith(w)))) : [];
-  seats.forEach(p => p.li.classList.toggle("match", found.includes(p)));
+  found = words.length ? people.filter(p => words.every(w => p.key.some(k => k.startsWith(w)))).sort((x, y) => x.name.localeCompare(y.name)) : [];
+  people.forEach(p => p.li.classList.toggle("match", found.includes(p)));
   cards.forEach(c => { const hit = found.some(p => p.card === c); c.classList.toggle("has-match", hit); c.classList.toggle("dim", words.length > 0 && !hit); });
   out.innerHTML = !words.length ? "" : found.length
-    ? found.slice(0, 8).map((p, j) => `<li><button type="button" data-j="${j}"><span>${esc(p.name)}</span><b>${p.table}</b></button></li>`).join("")
+    ? found.slice(0, 12).map((p, j) => `<li><button type="button" data-j="${j}"><span>${esc(p.name)}</span><b>${p.table}</b></button></li>`).join("")
     : '<li class="none">No name found. Try your first name only, or ask an usher.</li>';
 };
 const jump = p => {
-  p.li.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "center" });
-  p.li.classList.remove("pulse"); void p.li.offsetWidth; p.li.classList.add("pulse");
+  // an 18s match: slide to that list first, then scroll to the name
+  let wait = 0;
+  if (p.slide && e18sec._go) { e18sec._go(e18slides.indexOf(p.slide)); wait = still.matches ? 0 : 500; }
+  setTimeout(() => {
+    p.li.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "center", inline: "nearest" });
+    p.li.classList.remove("pulse"); void p.li.offsetWidth; p.li.classList.add("pulse");
+  }, wait);
 };
 input.addEventListener("input", show);
 input.addEventListener("keydown", e => { if (e.key === "Enter" && found[0]) { e.preventDefault(); jump(found[0]); } });
@@ -763,7 +832,7 @@ const sec = document.getElementById("eighteens"), track = sec.querySelector(".e1
 const slides = [...track.children], arrows = sec.querySelectorAll(".e18-arrow");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let cur = 0;
-const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft, behavior: still.matches ? "instant" : "smooth" }); };
+const go = sec._go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft, behavior: still.matches ? "instant" : "smooth" }); };
 arrows.forEach(b => b.addEventListener("click", () => go(cur + +b.dataset.step)));
 track.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); } });
 const paint = () => {
@@ -851,10 +920,13 @@ const stars = (n, w, h, maxY) => { let o = ""; for (let i = 0; i < n; i++) { con
   }
   g += `</g>`;
   document.getElementById("sky").innerHTML = g;
+  // the lily on the inside page of the folded card
+  const cl = document.getElementById("card-lily");
+  if (cl) cl.innerHTML = lily(50, 56, 44, 0, .92);
+  // the lily on the folded card's cover
+  const cv = document.getElementById("cover-lily");
+  if (cv) cv.innerHTML = lily(50, 56, 44, 0, .94);
   document.getElementById("sky0").innerHTML = stars(110, 1600, 700) + [[160,120,12],[1440,180,10],[1340,560,12],[240,600,9]].map(([x,y,r]) => spark(x, y, r)).join("");
-  // the welcome screen's emblem: a single lily
-  const em = document.getElementById("gate-lily");
-  if (em) em.innerHTML = `<defs>${LDEFS.replace(/id="lily(\w+)"/g, 'id="gl$1"')}</defs>` + lily(50, 56, 44, 0, .92).replace(/url\(#lily(\w+)\)/g, "url(#gl$1)");
 }
 
 // countdown to Saturday, January 16, 2027, 5:00 PM (Philippine time)
@@ -953,7 +1025,8 @@ const autoScroll = (() => {
   a.addEventListener("error", () => { b.hidden = true; });
   // welcome screen: opening the invitation starts the song
   const gate = document.getElementById("gate"), open = document.getElementById("open-invite");
-  document.getElementById("sky-gate").innerHTML = stars(150, 1600, 1000) + [[260,200,14],[1340,240,12],[420,780,10],[1240,760,13]].map(([x,y,r]) => spark(x, y, r)).join("");
+  const gateSky = stars(150, 1600, 1000) + [[260,200,14],[1340,240,12],[420,780,10],[1240,760,13]].map(([x,y,r]) => spark(x, y, r)).join("");
+  document.getElementById("sky-gate").innerHTML = gateSky;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // always start at the top (the moon and the name), never where the last visit left off
   try { history.scrollRestoration = "manual"; } catch (_) {}
@@ -967,21 +1040,13 @@ const autoScroll = (() => {
       userPaused = false; play();
       if (reduce) { gate.remove(); opened(); return; }
       if (gate.classList.contains("opening")) return;
-      // the lily lifts and dissolves, then the page fades in
-      const lilyEl = document.getElementById("gate-lily"), r = lilyEl.getBoundingClientRect();
-      gate.style.setProperty("--to-mid", (innerHeight / 2 - (r.top + r.height / 2)).toFixed(0) + "px");
-      let petals = "";
-      const reach = Math.hypot(innerWidth, innerHeight) * .6;
-      for (let i = 0; i < 42; i++) {
-        const a = (i * 137.5) % 360, s = 10 + Math.random() * 16, d = reach * (.35 + Math.random() * .65);
-        petals += `<i style="--a:${a.toFixed(1)}deg;--s:${s.toFixed(1)}px;--d:${d.toFixed(0)}px;--sp:${(Math.random() * 360 - 180).toFixed(0)}deg;--t:${(1.5 + Math.random() * .7).toFixed(2)}s;--dl:${(.35 + Math.random() * .35).toFixed(2)}s"></i>`;
-      }
-      gate.querySelector(".bloom").innerHTML = petals;
+      // the cover swings open like a book, then the open card grows into the page
       gate.classList.add("opening");
       const timers = [];
       const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-      const finish = () => { gate.classList.add("iris"); opened(); setTimeout(() => gate.remove(), 1500); };
-      at(1150, finish);
+      const finish = () => { gate.classList.add("card-open", "iris"); opened(); setTimeout(() => gate.remove(), 1500); };
+      at(350, () => gate.classList.add("card-open"));
+      at(2400, finish);
       // tap again to skip
       gate.addEventListener("click", () => { if (gate.classList.contains("iris")) return; timers.forEach(clearTimeout); finish(); });
     });
