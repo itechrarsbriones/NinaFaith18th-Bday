@@ -522,7 +522,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 <div class="top">
   <a class="brand" href="index.html"><span class="capN">N</span>iña Faith · 18</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
-  <nav id="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#tables">Tables</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html">Program &amp; Script</a><a href="#contact">Contact</a></nav>
+  <nav id="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#tables">Tables</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html">Program &amp; Script</a><a href="bingo.html">Human Bingo</a><a href="#contact">Contact</a></nav>
 </div>
 
 <section class="hero">
@@ -901,18 +901,30 @@ paint();
     return true;
   };
   // a fling or drag that runs past the end of a list stops there
+  // (phones keep gliding after the finger lifts, so the hold stays on for a few seconds and briefly
+  // freezes page scrolling to stop that glide; the page only moves on once the last list is shown)
+  let touchT = 0;
+  const hold = L => {
+    window.scrollTo({ top: L, behavior: "instant" });
+    if (Date.now() - touchT < 4000) {
+      const de = document.documentElement;
+      de.style.overflow = "hidden";
+      requestAnimationFrame(() => { de.style.overflow = ""; window.scrollTo({ top: L, behavior: "instant" }); prevY = L; });
+    }
+  };
   addEventListener("scroll", () => {
     const y = scrollY, p = prevY; prevY = y;
-    if (!more() || clicked > gesture || Date.now() - gesture > 1500 || y <= p) return;
+    if (!more() || clicked > gesture || Date.now() - gesture > 4000 || y <= p) return;
     const L = limit();
-    if (p <= L + 2 && y > L) { window.scrollTo({ top: L, behavior: "instant" }); prevY = L; heldAt = Date.now(); fresh = false; }
+    if (p <= L + 2 && y > L) { hold(L); prevY = L; heldAt = Date.now(); fresh = false; }
   }, { passive: true });
   // a further push down while held brings in the next list
   addEventListener("wheel", e => { gesture = Date.now(); if (e.deltaY > 0 && atLimit()) { e.preventDefault(); if (Date.now() - heldAt > 450) next(); else heldAt = Date.now(); } }, { passive: false });
   let ty = 0;
-  addEventListener("touchstart", e => { gesture = Date.now(); fresh = atLimit(); ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener("touchend", () => { touchT = gesture = Date.now(); }, { passive: true });
+  addEventListener("touchstart", e => { touchT = gesture = Date.now(); fresh = atLimit(); ty = e.touches[0].clientY; }, { passive: true });
   addEventListener("touchmove", e => {
-    gesture = Date.now();
+    touchT = gesture = Date.now();
     if (!atLimit()) return;
     const dy = ty - e.touches[0].clientY;
     if (dy > 0) { e.preventDefault(); if (fresh && dy > 40) { next(); fresh = false; } }
