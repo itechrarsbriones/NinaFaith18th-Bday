@@ -14,18 +14,5 @@ function guest_tables(): array
     return json_decode($m[1], true) ?: [];
 }
 
-function guest_name(string $code): ?string
-{
-    foreach (guest_tables() as $names) {
-        foreach ($names as $name) if (guest_code($name) === $code) return $name;
-    }
-    return null;
-}
-
-// address of the folder this site is in, for example https://example.com/
-function site_url(): string
-{
-    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
-    $host = preg_replace('/[^A-Za-z0-9.:\-]/', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
-    return ($https ? 'https://' : 'http://') . $host . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
-}
+// where the site is online; the personal links are ONLINE_URL . 'i/' . code
+const ONLINE_URL = 'https://itechrarsbriones.github.io/NinaFaith18th-Bday/';

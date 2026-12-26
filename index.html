@@ -706,6 +706,12 @@ const T = [
   ["Mrs. Maria Dolores Deiparine","Mr. Allan Briones","Ms. Myca Briones","Ms. Lara","Ms. Charlene Briones","Ms. Arlene Briones","Mrs. Linda Briones","Mr. Arnold Briones","Mr. Arniel Briones","Ms. Maxene","Mr. Mike","Mr. Beltran Villanueva","Mr. Jun"],
   ["Ms. Connie Alinsornorin","Ms. Camile Alinsornorin","Mrs. Melissa Campo","Ms. Trexie Ann Gonzales"]
 ];
+// a guest's personal link ends in ?g=their-code (the same code guests.php makes): greet them by name
+{
+  const code = n => n.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const g = new URLSearchParams(location.search).get("g"), name = g && T.flat().find(n => code(n) === g);
+  if (name) { const d = document.querySelector(".gate-copy .dear"); d.textContent = "Dear " + name + ","; d.hidden = false; }
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 for (const ol of document.querySelectorAll("ol[data-list]")) {
   ol.innerHTML = L[ol.dataset.list].map(e => {

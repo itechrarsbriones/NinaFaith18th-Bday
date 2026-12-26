@@ -7,8 +7,6 @@ header('X-Robots-Tag: noindex');
 try { $admin = bingo_is_admin(); } catch (Throwable $e) { $admin = false; }
 if (!$admin) { header('Location: bingo-admin.php'); exit; }
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$url = site_url();
-$local = (bool) preg_match('#^http://(localhost|127\.|192\.168\.|10\.)#', $url);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -35,14 +33,14 @@ label{display:flex;gap:6px;align-items:center;font-size:15px}input[type=checkbox
 <main>
 <h1>Invitation Links</h1>
 <p>Tap <b>Copy message</b>, then paste it to that guest on Messenger. On a phone, <b>Share</b> lets you choose Messenger directly. <a href="bingo-admin.php">Bingo results</a></p>
-<?php if ($local): ?><p class="warn"><b>Don't send these yet.</b> These links only work on this computer. Open this page on your online site to get the real ones.</p><?php endif ?>
+<?php if (!is_file(__DIR__ . '/i/' . guest_code(guest_tables()[0][0] ?? '') . '.html')): ?><p class="warn">Run <b>php build-invites.php</b> first to make the guest pages.</p><?php endif ?>
 <p><input type="search" id="find" placeholder="Find a guest" aria-label="Find a guest"></p>
 <p id="count" role="status"></p>
 <?php foreach (guest_tables() as $i => $names): ?>
 <section><h2>Table <?= $i + 1 ?></h2>
 <?php foreach ($names as $name): $code = guest_code($name); ?>
 <div class="g" data-code="<?= $h($code) ?>" data-name="<?= $h($name) ?>">
-  <a href="<?= $h($url . 'invite.php?g=' . $code) ?>" target="_blank"><?= $h($name) ?></a>
+  <a href="<?= $h(ONLINE_URL . 'i/' . $code) ?>" target="_blank"><?= $h($name) ?></a>
   <button type="button" class="copy">Copy message</button>
   <button type="button" class="share" hidden>Share</button>
   <label><input type="checkbox"> Sent</label>
