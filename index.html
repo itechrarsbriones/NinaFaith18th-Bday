@@ -696,7 +696,7 @@ const L = {
   shots: ["Ms. Layel Escalante","Mr. Duane Jocson","Ms. Lila Fernandez","Mr. Poyo","Ms. Ashley Kate Tolentino","Ms. Cathlyn Villondo","Mr. Hutch","Mr. Tamtam","Mr. Emoy","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Twinkalet Ogabang","Ms. Layve Gem Escalante","Ms. Zyrenne Arago","Ms. Yuri Nicole","Ms. Eliza Castillo","Ms. Kassandra Deiparine","Mr. Marco"]
 };
 const T = [
-  ["Mr. Renato Briones Sr.","Mrs. Babyluz Briones","Mr. Johnreb Briones","Mrs. Aurea Clarette Briones","Mr. Renato Briones Jr.","Mrs. Kimberly Briones","Mr. Thompson Jay Briones","Ms. Feyre Grace Briones","Ms. Sherilyn Briones","Ms. Christine Briones","Ms. Ruthesa Abangan","Mr. Jayjohn Genabe Villena"],
+  ["Mr. Renato Briones Sr.","Mrs. Babyluz Briones","Mr. Johnreb Briones","Mrs. Aurea Clarette Briones","Mr. Renato Briones Jr.","Mrs. Kimberly Briones","Mr. Thompson Jay Briones","Ms. Feyre Grace Briones","Ms. Sherilyn Briones","Ms. Christine Briones","Ms. Ruthesa Abangan","Mr. Jayjohn Genabe Villena","Niña Faith Briones"],
   ["Mr. Christian Dave Hernan","Mr. Ricah Jocson","Ms. Aileen Grace Pardillo","Ms. Janna Mikaela Pardillo","Ms. Elyzza Marie Pardillo","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Cathlyn Villondo","Ms. Shanty Nudnud","Mr. Glenn John Concepcion","Ms. Ryzamae Jocson","Ms. Jamaica Reston","Mr. Emoy"],
   ["Ms. Shae Marie Ocampo","Ms. Edelweisse Tabanas","Ms. Kashieka Belarma","Ms. Eliza Castillo","Ms. Victoria Aldueso","Ms. Kimberly Caralde","Ms. Tamira Denise Ravelo","Ms. Vaneza Flores","Ms. Hannah Jane Omasdang","Ms. Chezka Bacarisas","Ms. Ryza Bacarisas","Ms. Kimberly Villagracia"],
   ["Mr. Addie Marc Villena","Mr. Elmer Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. John Aj Villarta","Jonathan","Mr. Aj Versoza","Mr. Karl Gilbert Resma","Mr. Michael Briones","Ms. Mariel","Ate Gi2","Ate Shem","Konsehal Ging2"],
@@ -896,10 +896,9 @@ paint();
 // The lists play by themselves: each one glides down to its last name, pauses, then turns to the next.
 // Until the last list has finished, the page can't be scrolled down past this section (scrolling up and the menu links still work).
 {
-  const PAUSE = 1800, MIN = 5000, GLIDE = 6, IDLE = 1500, TURN = 1000;  // ms at a list's end, least ms per list, seconds to glide down a list, ms after a touch before gliding on, ms per turn
-  const KEY = "nf-18s-done", last = slides.length - 1;
-  let done = false, inside = false, tgt = 0, turnT = 0, shownT = 0, endT = 0, quietT = 0, jumpT = 0, touching = false, pos = 0, prevT = 0, prevY = scrollY, ty = 0;
-  try { done = sessionStorage.getItem(KEY) === "1"; } catch (_) {}
+  const PAUSE = 1800, MIN = 5000, GLIDE = 6, IDLE = 1500, TURN = 1000, MOST = 11000, AGAIN = 6000;  // ms at a list's end, least ms per list, seconds to glide down a list, ms after a touch before gliding on, ms per turn, most ms on an untouched list, ms per list when replaying
+  const last = slides.length - 1;
+  let done = false, inside = false, tgt = 0, turnT = 0, shownT = 0, endT = 0, quietT = 0, jumpT = 0, touching = false, pos = 0, prevT = 0, prevY = scrollY, ty = 0, left = false;
   const now = () => performance.now();
   const top = () => sec.getBoundingClientRect().top + scrollY - (document.querySelector(".top").offsetHeight || 0);
   // the page position where the current list's last name is fully in view
@@ -910,15 +909,19 @@ paint();
   // a sideways swipe or an arrow also moves the show along
   track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); if (now() > turnT && i !== tgt) { tgt = i; shownT = now(); endT = 0; } }, { passive: true });
   arrows.forEach(b => b.addEventListener("click", () => { show(Math.max(0, Math.min(last, cur + +b.dataset.step))); }, true));
-  const finish = () => { done = true; inside = false; sec.classList.add("done"); try { sessionStorage.setItem(KEY, "1"); } catch (_) {} };
-  if (done) sec.classList.add("done");
+  const finish = () => { done = true; inside = false; sec.classList.add("done"); left = false; };
   const turn = () => { show(tgt + 1); go(tgt); window.scrollTo({ top: top(), behavior: still.matches ? "instant" : "smooth" }); };
   const tick = t => {
-    if (done) return;
     requestAnimationFrame(tick);
-    const dt = Math.min(t - prevT, 64) / 1000; prevT = t;
+    const dt = Math.min(t - prevT, 500) / 1000; prevT = t;   // by the clock, so slow phones glide at the same speed
     if (!document.body.classList.contains("opened") || !track.clientWidth || now() < jumpT) return;
     const T = top(), L = limit(), y = scrollY;
+    if (done) {   // played once: the page is free, and coming back to the section keeps the lists turning
+      const here = y > T - innerHeight / 3 && y < T + sec.offsetHeight - innerHeight / 2;
+      if (!here) { left = true; shownT = now(); }
+      else if (left && !touching && now() > quietT && now() - shownT > AGAIN) { show(tgt < last ? tgt + 1 : 0); go(tgt); }
+      return;
+    }
     if (y < T - 4) { if (now() > turnT) inside = false; return; }
     if (!inside) { if (y > L + 4) return; inside = true; shownT = now(); endT = 0; pos = y; }   // already further down the page: leave it alone
     if (now() < turnT) { pos = y; return; }
@@ -929,7 +932,9 @@ paint();
       return;
     }
     endT = 0;
-    if (touching || now() < quietT || still.matches) { pos = y; return; }
+    if (touching || now() < quietT) { pos = y; return; }
+    if (now() - shownT > (still.matches ? MIN : MOST)) { put(L); pos = L; return; }   // animations off, or a very slow device: go straight to the end of the list
+    if (still.matches) return;
     if (Math.abs(pos - y) > 2) pos = y;
     pos = Math.min(L, pos + Math.max(60, (L - T) / GLIDE) * dt);
     put(pos);

@@ -176,7 +176,8 @@ INSERT INTO guests (guest_id, title, full_name) VALUES
   (102, 'Ms.', 'Connie Alinsornorin'),
   (103, 'Ms.', 'Camile Alinsornorin'),
   (104, 'Mrs.', 'Melissa Campo'),
-  (105, 'Ms.', 'Trexie Ann Gonzales');
+  (105, 'Ms.', 'Trexie Ann Gonzales'),
+  (106, NULL,  'Niña Faith Briones');
 
 INSERT INTO segment_entries (segment_id, position, guest_id, song) VALUES
   -- 1: 18 Roses
@@ -222,9 +223,10 @@ INSERT INTO seating_tables (table_no, label) VALUES
   (9, 'Table 9');
 
 INSERT INTO table_seats (table_no, seat_no, guest_id) VALUES
-  -- Table 1 (12)
+  -- Table 1 (13)
   (1, 1, 18), (1, 2, 84), (1, 3, 15), (1, 4, 20), (1, 5, 16), (1, 6, 23),
   (1, 7, 1), (1, 8, 19), (1, 9, 22), (1, 10, 21), (1, 11, 85), (1, 12, 14),
+  (1, 13, 106),
   -- Table 2 (13)
   (2, 1, 17), (2, 2, 50), (2, 3, 32), (2, 4, 69), (2, 5, 88), (2, 6, 28),
   (2, 7, 78), (2, 8, 24), (2, 9, 34), (2, 10, 11), (2, 11, 26), (2, 12, 33),
