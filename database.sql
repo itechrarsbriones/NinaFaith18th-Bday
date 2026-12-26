@@ -171,7 +171,12 @@ INSERT INTO guests (guest_id, title, full_name) VALUES
   (97, 'Ms.',  'Lara'),
   (98, 'Ms.',  'Maxene'),
   (99, 'Mr.',  'Mike'),
-  (100, 'Mr.', 'Beltran Villanueva');
+  (100, 'Mr.', 'Beltran Villanueva'),
+  (101, 'Mr.', 'Jun'),
+  (102, 'Ms.', 'Connie Alinsornorin'),
+  (103, 'Ms.', 'Camile Alinsornorin'),
+  (104, 'Mrs.', 'Melissa Campo'),
+  (105, 'Ms.', 'Trexie Ann Gonzales');
 
 INSERT INTO segment_entries (segment_id, position, guest_id, song) VALUES
   -- 1: 18 Roses
@@ -213,7 +218,8 @@ INSERT INTO seating_tables (table_no, label) VALUES
   (5, 'Table 5'),
   (6, 'Table 6'),
   (7, 'Table 7'),
-  (8, 'Table 8');
+  (8, 'Table 8'),
+  (9, 'Table 9');
 
 INSERT INTO table_seats (table_no, seat_no, guest_id) VALUES
   -- Table 1 (12)
@@ -240,10 +246,12 @@ INSERT INTO table_seats (table_no, seat_no, guest_id) VALUES
   -- Table 7 (11)
   (7, 1, 38), (7, 2, 40), (7, 3, 48), (7, 4, 65), (7, 5, 58), (7, 6, 66),
   (7, 7, 89), (7, 8, 83), (7, 9, 74), (7, 10, 81), (7, 11, 72),
-  -- Table 8 (12)
+  -- Table 8 (13)
   (8, 1, 51), (8, 2, 95), (8, 3, 96), (8, 4, 97), (8, 5, 91), (8, 6, 92),
   (8, 7, 93), (8, 8, 94), (8, 9, 90),
-  (8, 10, 98), (8, 11, 99), (8, 12, 100);
+  (8, 10, 98), (8, 11, 99), (8, 12, 100), (8, 13, 101),
+  -- Table 9 (4)
+  (9, 1, 102), (9, 2, 103), (9, 3, 104), (9, 4, 105);
 
 -- Handy view: the full program in order.
 CREATE OR REPLACE VIEW program AS

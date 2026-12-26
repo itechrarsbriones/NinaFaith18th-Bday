@@ -100,7 +100,7 @@ li{padding:4px 0}li strong{display:block;color:#fff;overflow-wrap:anywhere}li sp
 <main>
 <div class="head">
   <h1>Bingo Results</h1>
-  <?php if ($admin): ?><form method="post"><button name="logout" value="1">Log out</button></form><?php endif ?>
+  <?php if ($admin): ?><a href="invite-links.php" target="_top" style="color:#cfe0ff">Invitation links</a><form method="post"><button name="logout" value="1">Log out</button></form><?php endif ?>
 </div>
 <?php if (!$admin): ?>
 <p class="muted">For the host only.</p>
