@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Parisienne&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+/* the program is not final yet: delete the next line to show its links again */
+[data-program]{display:none!important}
 /* VOICE: warm, royal, celebratory — a keepsake page about the debutante.
    IDEA: the front of a debut souvenir booklet, bound in midnight blue.
    PICTURE: a dreamy night garden: a large glowing lily, hanging lily vines, a lily bed in the mist, her name glowing over it; then the invitation with date and countdown.
@@ -71,6 +73,9 @@ body{margin:0;background:#082567;color:var(--ink);font:17px/1.65 Lora,Georgia,se
 .invite .sky{opacity:.8}
 .invite>*:not(.sky){position:relative}
 .invite>.lily-corner,.remind>.lily-corner,#tables>.lily-corner{position:absolute;width:clamp(120px,19vw,280px);height:auto;pointer-events:none;opacity:.9;z-index:0}
+/* flowers melt into the background so no line shows where two sections meet */
+.lily-corner.tl,.lily-corner.tr{-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+.lily-corner.bl,.lily-corner.br{-webkit-mask-image:linear-gradient(0deg,transparent 4%,#000 48%);mask-image:linear-gradient(0deg,transparent 4%,#000 48%)}
 .lily-corner.tl{top:0;left:0}.lily-corner.tr{top:0;right:0}.lily-corner.bl{bottom:0;left:0}.lily-corner.br{bottom:0;right:0}
 .arch-lily{position:absolute;top:10px;left:50%;width:clamp(64px,12vw,96px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 0 12px rgba(159,196,255,.6));pointer-events:none}
 .rule{display:flex;align-items:center;gap:16px;max-width:780px;margin:0 auto;font:500 clamp(14px,1.8vw,18px)/1.3 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#e6edf8}
@@ -167,7 +172,7 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-
 .e18-hint{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;font:italic 14px/1 Lora,serif;color:#9fb3d3;pointer-events:none;transition:opacity .6s}
 .e18-hint::after{content:" →";display:inline-block;animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(6px)}}
-#eighteens.swiped .e18-hint{opacity:0}
+#eighteens.done .e18-hint{opacity:0}
 @media(prefers-reduced-motion:reduce){.e18-track{scroll-behavior:auto}.e18-hint::after{animation:none}}
 .e18{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(60px,8vw,104px) max(6vw,20px);
   background:none;border-top:0}
@@ -522,7 +527,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 <div class="top">
   <a class="brand" href="index.html"><span class="capN">N</span>iña Faith · 18</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
-  <nav id="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#tables">Tables</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html">Program &amp; Script</a><a href="bingo.html">Human Bingo</a><a href="#contact">Contact</a></nav>
+  <nav id="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">The Debutante</a><a href="#eighteens">The 18s</a><a href="#tables">Tables</a><a href="#dress-code">Dress Code</a><a href="#location">Location</a><a href="#reminder">Reminder</a><a href="#gift">Gift Guide</a><a href="program.html" data-program>Program &amp; Script</a><a href="bingo.html">Human Bingo</a><a href="#contact">Contact</a></nav>
 </div>
 
 <section class="hero">
@@ -545,7 +550,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
     </div>
     <p class="count-done" id="count-done">Today is the day!</p>
     <p class="line">"Eighteen years of grace, a lifetime of dreams. Tonight, a little girl steps into a brand new chapter as a young woman."</p>
-    <div class="actions"><a class="btn" href="program.html">View the program</a><a class="btn ghost" href="#eighteens">See the 18s</a></div>
+    <div class="actions"><a class="btn" href="program.html" data-program>View the program</a><a class="btn ghost" href="#eighteens">See the 18s</a></div>
   </div>
 </section>
 
@@ -554,7 +559,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   <div class="e18-stage">
   <div class="e18-side prev"><button class="e18-arrow" type="button" data-step="-1" aria-label="Previous list">‹</button></div>
   <div class="e18-side next"><button class="e18-arrow" type="button" data-step="1" aria-label="Next list">›</button></div>
-  <div class="e18-track" tabindex="0" aria-label="The 18s lists, swipe sideways">
+  <div class="e18-track" tabindex="0" aria-label="The 18s lists, one after another">
   <article class="e18" id="e18-roses"><div class="bokeh" aria-hidden="true"></div><div class="e18-in">
     <div class="scroll"><h3>18 Roses</h3>
     <ol data-list="roses"></ol></div>
@@ -582,7 +587,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   </div></article>
   </div>
   </div>
-  <p class="e18-hint" aria-hidden="true">Swipe to see the next list</p>
+  <p class="e18-hint" aria-hidden="true">The next list opens by itself</p>
 </section>
 
 <section id="tables" aria-labelledby="tables-title">
@@ -639,6 +644,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
     <div class="reminder-block" id="reminder">
     <h2>Important Reminder</h2>
     <p class="caps">All participants of the 18th program (Roses, Candles, Treasures, Bills, and Shots) must arrive on time at the venue.</p>
+    <p class="caps">Please also bring your own fan to stay cool and comfortable.</p>
     </div>
     <div class="gift-block" id="gift">
       <h2>Gift Guide</h2>
@@ -649,10 +655,10 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   </div>
 </section>
 
-<section class="cta band">
+<section class="cta band" data-program>
   <h2>The evening, chapter by chapter</h2>
   <p>From the grand entrance to the final toast, see the full program flow and the host's script for the night.</p>
-  <a class="btn" href="program.html">Open the program &amp; script</a>
+  <a class="btn" href="program.html" data-program>Open the program &amp; script</a>
 </section>
 
 
@@ -667,24 +673,24 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   <p>© Sherilyn Briones</p>
 </footer>
 
-<audio id="bgm" src="music/Sidekick%20-%20Dawin%20(Lyrics)%20%5BwiyKfs1NZvU%5D.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="music/One%20Direction%20-%2018%20(Studio%20Instrumental).mp3" loop preload="auto"></audio>
 <button class="auto" id="auto" type="button" aria-pressed="false" hidden>
   <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l5 5 5-5M7 13l5 5 5-5"/></svg></span>
   <span class="lbl" id="auto-lbl">Auto-scroll: off</span>
 </button>
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="Play background music">
   <span class="disc"><svg id="music-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-  <span class="lbl">Sidekick · Dawin</span>
+  <span class="lbl">18 · One Direction</span>
 </button>
 
 <script>
 document.documentElement.classList.add("js");
 {
 const L = {
-  roses: ["Mr. Thompson Jay Briones","Mr. Addie Marc Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. Elmer Villena","Mr. John Aj Villarta","Mr. Aj Versoza","Mr. Garveen Cañedo","Mr. Fritz Lykhaim Arquillano","Mr. John Mark Engco","Mr. Glenn John Concepcion","Mr. Michael Briones","Mr. Karl Gilbert Resma","Mr. Jayjohn Genabe Villena","Mr. Johnreb Briones","Mr. Renato Briones Jr.",["Mr. Christian Dave Hernan","Lover"],["Mr. Renato Briones Sr.","Everything I Own"]],
+  roses: ["Mr. Thompson Jay Briones","Mr. Addie Marc Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. Elmer Villena","Mr. John Aj Villarta","Mr. Aj Versoza","Mr. Garveen Cañedo","Mr. Fritz Lykhaim Arquillano","Mr. John Mark Engco","Mr. Glenn John Concepcion","Mr. Michael Briones","Mr. Karl Gilbert Resma","Mr. Jayjohn Genabe Villena","Mr. Johnreb Briones","Mr. Renato Briones Jr.","Mr. Christian Dave Hernan","Mr. Renato Briones Sr."],
   candles: ["Ms. Feyre Grace Briones","Mrs. Aurea Clarette Briones","Ms. Christine Briones","Ms. Sherilyn Briones","Mrs. Kimberly Briones","Ms. Cathlyn Villondo","Ms. Actrezah Dingal","Ms. Ryzamae Jocson","Ms. Layve Gem Escalante","Ms. Jelliane Laspuña","Ms. Kimberly Caralde","Ms. Victoria Aldueso","Ms. Kashieka Belarma","Ms. Aileen Grace Pardillo","Ms. Jamaica Reston","Ms. Shanty Nudnud","Ms. Edelweisse Tabanas","Ms. Shae Marie Ocampo"],
   treasures: ["Ms. Hannah Jane Omasdang","Ms. Mariahney Damaolao","Ms. Layel Escalante","Ms. Ryza Bacarisas","Ms. Eliza Castillo","Ms. Katrina Kate Pantuan","Ms. Kimberly Villagracia","Ms. Mariel","Ms. Vaneza Flores","Ms. Tamira Denise Ravelo","Ms. Kassandra Deiparine","Ms. Akihira Sellona","Ms. Hannah","Ms. Ikaika Adlawan","Ms. Niña Marie Repunte","Ms. Chezka Bacarisas","Ms. Janna Mikaela Pardillo","Ms. Sophie Canencia"],
-  bills: ["Konsehal Ging2","Ate Armie Adlawan","Ma'am Fanie","Ate Joanna","Ate Gi2","Ate Lordee Repunte","Nang Trening","Ate Susan","Ma'am Susan","Ma Susan","Te Laiza Hernan","Ate Pinky","Jonathan","Mr. Ricah Jocson","Mrs. Maria Dolores Deiparine","Ate Shem",null,null],
+  bills: ["Konsehal Ging2","Ate Armie Adlawan","Ma'am Fanie","Ate Joanna","Ate Gi2","Ate Lordee Repunte","Nang Trening","Ate Susan Nacua","Ma'am Susan Adlawan","Ma Susan Hernan","Te Laiza Hernan","Ate Pinky","Jonathan","Mr. Ricah Jocson","Mrs. Maria Dolores Deiparine","Ate Shem",null,null],
   shots: ["Ms. Layel Escalante","Mr. Duane Jocson","Ms. Lila Fernandez","Mr. Poyo","Ms. Ashley Kate Tolentino","Ms. Cathlyn Villondo","Mr. Hutch","Mr. Tamtam","Mr. Emoy","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Twinkalet Ogabang","Ms. Layve Gem Escalante","Ms. Zyrenne Arago","Ms. Yuri Nicole","Ms. Eliza Castillo","Ms. Kassandra Deiparine","Mr. Marco"]
 };
 const T = [
@@ -692,7 +698,7 @@ const T = [
   ["Mr. Christian Dave Hernan","Mr. Ricah Jocson","Ms. Aileen Grace Pardillo","Ms. Janna Mikaela Pardillo","Ms. Elyzza Marie Pardillo","Ms. Jelliane Laspuña","Mr. Joshua Cañada","Ms. Cathlyn Villondo","Ms. Shanty Nudnud","Mr. Glenn John Concepcion","Ms. Ryzamae Jocson","Ms. Jamaica Reston","Mr. Emoy"],
   ["Ms. Shae Marie Ocampo","Ms. Edelweisse Tabanas","Ms. Kashieka Belarma","Ms. Eliza Castillo","Ms. Victoria Aldueso","Ms. Kimberly Caralde","Ms. Tamira Denise Ravelo","Ms. Vaneza Flores","Ms. Hannah Jane Omasdang","Ms. Chezka Bacarisas","Ms. Ryza Bacarisas","Ms. Kimberly Villagracia"],
   ["Mr. Addie Marc Villena","Mr. Elmer Villena","Mr. Dave Villena","Mr. Kyle Villena","Mr. John Aj Villarta","Jonathan","Mr. Aj Versoza","Mr. Karl Gilbert Resma","Mr. Michael Briones","Ms. Mariel","Ate Gi2","Ate Shem","Konsehal Ging2"],
-  ["Mr. Duane Jocson","Ate Lordee Repunte","Ms. Amariah Margarett Repunte","Te Laiza Hernan","Ms. Lyka","Mr. John Mark Engco","Ms. Niña Marie Repunte","Ma Susan","Ma'am Fanie","Ma'am Susan","Nang Trening","Ate Susan"],
+  ["Mr. Duane Jocson","Ate Lordee Repunte","Ms. Amariah Margarett Repunte","Te Laiza Hernan","Ms. Lyka","Mr. John Mark Engco","Ms. Niña Marie Repunte","Ma Susan Hernan","Ma'am Fanie","Ma'am Susan Adlawan","Nang Trening","Ate Susan Nacua"],
   ["Ms. Mariahney Damaolao","Ms. Twinkalet Ogabang","Ms. Layel Escalante","Ms. Layve Gem Escalante","Ms. Akihira Sellona","Mr. Garveen Cañedo","Ms. Kassandra Deiparine","Ms. Actrezah Dingal","Mr. Fritz Lykhaim Arquillano","Mr. Hutch","Ms. Sophie Canencia","Ms. Yuri Nicole","Mr. Tamtam","Mr. Poyo"],
   ["Ate Armie Adlawan","Ate Joanna","Ate Pinky","Ms. Hannah","Ms. Katrina Kate Pantuan","Ms. Ikaika Adlawan","Mr. Matthew Unabia","Mr. Marco","Ms. Ashley Kate Tolentino","Ms. Zyrenne Arago","Ms. Lila Fernandez"],
   ["Mrs. Maria Dolores Deiparine","Mr. Allan Briones","Ms. Myca Briones","Ms. Lara","Ms. Charlene Briones","Ms. Arlene Briones","Mrs. Linda Briones","Mr. Arnold Briones","Mr. Arniel Briones","Ms. Maxene","Mr. Mike","Mr. Beltran Villanueva"]
@@ -788,7 +794,7 @@ const LILY = (() => {
     LILY.vine(28, 170, 1) + LILY.vine(78, 110, -1, false) + LILY.vine(132, 200, 1) + LILY.vine(196, 80, -1, false) + `</g></svg>`;
   const bottom = flip => `<svg class="lily-corner ${flip ? "br" : "bl"}" viewBox="0 0 300 260" aria-hidden="true"><g${flip ? ' transform="translate(300 0) scale(-1 1)"' : ""}>` +
     LILY.spray(78, 262, 1) + LILY.spray(190, 266, .62) + `</g></svg>`;
-  document.querySelectorAll(".invite, .remind, #tables").forEach(sec => sec.insertAdjacentHTML("afterbegin", top(0) + top(1) + bottom(0) + bottom(1)));
+  document.querySelectorAll(".invite, .remind, #tables").forEach(sec => sec.insertAdjacentHTML("afterbegin", (sec.matches(".remind") ? "" : top(0) + top(1)) + bottom(0) + bottom(1)));
   // a lily crowning the Dress Code arch
   document.querySelectorAll(".arch2").forEach(a => a.insertAdjacentHTML("afterbegin",
     `<svg class="arch-lily" viewBox="0 0 120 100" aria-hidden="true">${LILY.leaf(60, 70, 46, -68, .2) + LILY.leaf(60, 70, 46, 68, .2) + LILY.bud(60, 70, 40, -30) + LILY.bud(60, 70, 40, 30) + LILY.lily(60, 52, 40, 0, .9)}</svg>`));
@@ -863,7 +869,7 @@ const paint = () => {
     inn.style.opacity = (1 - a * .7).toFixed(3);
   });
   const i = Math.round(x / w);
-  if (i !== cur) { cur = i; if (i > 0) sec.classList.add("swiped"); }
+  if (i !== cur) { cur = i; }
   arrows[0].disabled = cur === 0; arrows[1].disabled = cur === slides.length - 1;
 };
 let raf = 0;
@@ -878,73 +884,70 @@ addEventListener("resize", () => {
   paint();
 });
 paint();
-// scrolling down holds at the end of each list: one more scroll/swipe down brings in the next list,
-// and only after the last list does the page carry on to the Tables
+// The lists play by themselves: each one glides down to its last name, pauses, then turns to the next.
+// Until the last list has finished, the page can't be scrolled down past this section (scrolling up and the menu links still work).
 {
-  let tgt = 0, goT = 0, ignoreT = 0, cool = 0, gesture = 0, clicked = 0, prevY = scrollY, holdSince = 0, heldAt = 0, fresh = true;
-  const go0 = go;
-  sec._go = i => { tgt = Math.max(0, Math.min(slides.length - 1, i)); clearTimeout(goT); goT = setTimeout(() => goT = 0, 900); go0(i); };
-  arrows.forEach(b => b.addEventListener("click", () => { tgt = Math.max(0, Math.min(slides.length - 1, cur + +b.dataset.step)); clearTimeout(goT); goT = setTimeout(() => goT = 0, 900); }, true));
-  track.addEventListener("scroll", () => { if (!goT) tgt = Math.round(track.scrollLeft / (track.clientWidth || 1)); }, { passive: true });
-  const barH = () => (document.querySelector(".top") || {}).offsetHeight || 0;
-  const more = () => tgt < slides.length - 1;
-  // the page position where the current list's last name (and its meaning) is fully in view
-  const secTop = () => sec.getBoundingClientRect().top + scrollY - barH();
-  const limit = () => Math.max(secTop(), scrollY + slides[tgt].querySelector(".e18-in").getBoundingClientRect().bottom + 40 - innerHeight);
-  const atLimit = () => more() && Math.abs(scrollY - limit()) < 4;
-  const next = () => {
-    if (Date.now() < cool || !more()) return false;
-    cool = Date.now() + 1100; ignoreT = Date.now() + 1000;
-    sec._go(tgt + 1);
-    const top = secTop();
-    if (top < scrollY) window.scrollTo({ top, behavior: still.matches ? "instant" : "smooth" });
-    return true;
-  };
-  // a fling or drag that runs past the end of a list stops there
-  // (phones keep gliding after the finger lifts, so the hold stays on for a few seconds and briefly
-  // freezes page scrolling to stop that glide; the page only moves on once the last list is shown)
-  let touchT = 0;
-  const hold = L => {
-    window.scrollTo({ top: L, behavior: "instant" });
-    if (Date.now() - touchT < 4000) {
-      const de = document.documentElement;
-      de.style.overflow = "hidden";
-      requestAnimationFrame(() => { de.style.overflow = ""; window.scrollTo({ top: L, behavior: "instant" }); prevY = L; });
+  const PAUSE = 1800, MIN = 5000, GLIDE = 6, IDLE = 1500, TURN = 1000;  // ms at a list's end, least ms per list, seconds to glide down a list, ms after a touch before gliding on, ms per turn
+  const KEY = "nf-18s-done", last = slides.length - 1;
+  let done = false, inside = false, tgt = 0, turnT = 0, shownT = 0, endT = 0, quietT = 0, jumpT = 0, touching = false, pos = 0, prevT = 0, prevY = scrollY, ty = 0;
+  try { done = sessionStorage.getItem(KEY) === "1"; } catch (_) {}
+  const now = () => performance.now();
+  const top = () => sec.getBoundingClientRect().top + scrollY - (document.querySelector(".top").offsetHeight || 0);
+  // the page position where the current list's last name is fully in view
+  const limit = () => Math.max(top(), scrollY + slides[tgt].querySelector(".e18-in").getBoundingClientRect().bottom + 40 - innerHeight);
+  const put = y => window.scrollTo({ top: y, behavior: "instant" });
+  const locked = () => !done && inside && now() > jumpT;
+  const show = i => { tgt = i; turnT = now() + TURN; shownT = now(); endT = 0; };
+  // a sideways swipe or an arrow also moves the show along
+  track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); if (now() > turnT && i !== tgt) { tgt = i; shownT = now(); endT = 0; } }, { passive: true });
+  arrows.forEach(b => b.addEventListener("click", () => { show(Math.max(0, Math.min(last, cur + +b.dataset.step))); }, true));
+  const finish = () => { done = true; inside = false; sec.classList.add("done"); try { sessionStorage.setItem(KEY, "1"); } catch (_) {} };
+  if (done) sec.classList.add("done");
+  const turn = () => { show(tgt + 1); go(tgt); window.scrollTo({ top: top(), behavior: still.matches ? "instant" : "smooth" }); };
+  const tick = t => {
+    if (done) return;
+    requestAnimationFrame(tick);
+    const dt = Math.min(t - prevT, 64) / 1000; prevT = t;
+    if (!document.body.classList.contains("opened") || !track.clientWidth || now() < jumpT) return;
+    const T = top(), L = limit(), y = scrollY;
+    if (y < T - 4) { if (now() > turnT) inside = false; return; }
+    if (!inside) { if (y > L + 4) return; inside = true; shownT = now(); endT = 0; pos = y; }   // already further down the page: leave it alone
+    if (now() < turnT) { pos = y; return; }
+    if (y > L + 1) { put(L); pos = L; return; }
+    if (y >= L - 2) {
+      if (!endT) endT = now();
+      if (!touching && now() - endT > PAUSE && now() - shownT > MIN) tgt < last ? turn() : finish();
+      return;
     }
+    endT = 0;
+    if (touching || now() < quietT || still.matches) { pos = y; return; }
+    if (Math.abs(pos - y) > 2) pos = y;
+    pos = Math.min(L, pos + Math.max(60, (L - T) / GLIDE) * dt);
+    put(pos);
   };
+  requestAnimationFrame(tick);
+  // a fast fling can't jump over the section, and the phone's glide is stopped at the end of the list
   addEventListener("scroll", () => {
     const y = scrollY, p = prevY; prevY = y;
-    if (!more() || clicked > gesture || Date.now() - gesture > 4000 || y <= p) return;
+    if (done || now() < jumpT || now() < turnT || y <= p || !document.body.classList.contains("opened")) return;
     const L = limit();
-    if (p <= L + 2 && y > L) { hold(L); prevY = L; heldAt = Date.now(); fresh = false; }
+    if (y <= L + 1 || !(inside || p <= L + 1)) return;
+    if (!inside) { inside = true; shownT = now(); endT = 0; }
+    const de = document.documentElement;
+    put(L); pos = prevY = L; de.style.overflow = "hidden";
+    requestAnimationFrame(() => { de.style.overflow = ""; put(L); });
   }, { passive: true });
-  // a further push down while held brings in the next list
-  addEventListener("wheel", e => { gesture = Date.now(); if (e.deltaY > 0 && atLimit()) { e.preventDefault(); if (Date.now() - heldAt > 450) next(); else heldAt = Date.now(); } }, { passive: false });
-  let ty = 0;
-  addEventListener("touchend", () => { touchT = gesture = Date.now(); }, { passive: true });
-  addEventListener("touchstart", e => { touchT = gesture = Date.now(); fresh = atLimit(); ty = e.touches[0].clientY; }, { passive: true });
-  addEventListener("touchmove", e => {
-    touchT = gesture = Date.now();
-    if (!atLimit()) return;
-    const dy = ty - e.touches[0].clientY;
-    if (dy > 0) { e.preventDefault(); if (fresh && dy > 40) { next(); fresh = false; } }
-  }, { passive: false });
-  addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input, textarea")) return;
-    gesture = Date.now();
-    if ((e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) && atLimit()) { e.preventDefault(); next(); }
-  });
-  addEventListener("pointerdown", e => { if (e.pointerType === "mouse") clicked = Date.now() + 1; }, { passive: true });
-  addEventListener("click", e => { if (e.target.closest && e.target.closest("a[href*='#'], button")) clicked = Date.now() + 1; }, true);
-  // auto-scroll: pause at the end of a list, then turn to the next one
-  window.e18Hold = pos => {
-    if (!more() || Date.now() < ignoreT) { holdSince = 0; return null; }
-    const L = limit();
-    if (scrollY > L + 2 || pos <= L) { holdSince = 0; return null; }
-    if (!holdSince) holdSince = Date.now();
-    if (Date.now() - holdSince > 1800) { holdSince = 0; next(); return "turn"; }
-    return L;
-  };
+  const quiet = () => { quietT = now() + IDLE; };
+  const blocked = () => locked() && (now() < turnT || scrollY >= limit() - 2);
+  addEventListener("wheel", e => { quiet(); if (e.deltaY > 0 && blocked() && e.cancelable) e.preventDefault(); }, { passive: false });
+  addEventListener("touchstart", e => { touching = true; quiet(); ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener("touchmove", e => { quiet(); if (ty - e.touches[0].clientY > 0 && e.cancelable && blocked() && !track.contains(e.target)) e.preventDefault(); }, { passive: false });
+  for (const n of ["touchend", "touchcancel"]) addEventListener(n, e => { touching = e.touches.length > 0; quiet(); }, { passive: true });
+  addEventListener("keydown", e => { quiet(); if (e.key === "Tab") jumpT = now() + 1000; });
+  // menu links and buttons that lead to another part of the page may pass through
+  addEventListener("click", e => { quiet(); if (e.target.closest && e.target.closest("a[href*='#'], #to-top")) { inside = false; jumpT = now() + 2000; } }, true);
+  // the page's own auto-scroll waits while the lists are playing
+  window.e18Busy = () => !done && inside;
 }
 }
 
@@ -1082,9 +1085,7 @@ const autoScroll = (() => {
     if (!running) return;
     const dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
     pos += SPEED * dt;
-    const h = window.e18Hold && window.e18Hold(pos);
-    if (h === "turn") { stop(); later(2600); return; }
-    if (typeof h === "number") pos = h;
+    if (window.e18Busy && window.e18Busy()) { pos = scrollY; raf = requestAnimationFrame(step); return; }
     window.scrollTo({ top: pos, behavior: "instant" });
     if (atBottom()) { stop(); return; }
     raf = requestAnimationFrame(step);

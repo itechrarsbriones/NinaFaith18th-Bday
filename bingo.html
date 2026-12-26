@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Parisienne&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+/* the program is not final yet: delete the next line to show its links again */
+[data-program]{display:none!important}
 /* VOICE: formal, warm, elegant — a royal evening read aloud by a host.
    IDEA: the host's program booklet, set in the same moonlit midnight-blue world as the invitation page.
    PICTURE: a night-garden banner with a glowing lily, hanging lily vines and a lily bed in the mist, her name glowing over it; glass cards for each segment.
@@ -149,6 +151,10 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 .player{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:600 13px/1 Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .player input{font:16px Lora,serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:8px 14px;width:min(240px,60vw)}
 .player input:focus{outline:none;border-color:rgba(255,255,255,.7)}
+.player input[aria-invalid="true"]{border-color:#ffd9a0;box-shadow:0 0 0 2px rgba(255,217,160,.45)}
+.player-warn,.sync{margin:0 0 12px;font-size:15px;color:#ffd9a0}
+.sync{margin:14px 0 0;text-align:center;color:var(--muted)}
+.player-warn:empty,.sync:empty{display:none}
 .progress{font:600 13px/1 Cinzel,serif;letter-spacing:.08em;color:#fff;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);white-space:nowrap}
 .letters,.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,10px)}
 .letters{margin-bottom:clamp(4px,1vw,10px)}
@@ -184,6 +190,10 @@ dialog input{width:100%;font:18px Lora,serif;color:#fff;background:rgba(0,0,0,.2
 dialog input:focus{outline:none;border-color:#fff}
 dialog .warn{min-height:1.4em;margin:6px 0 0;font-size:14px;color:#ffd9a0}
 dialog .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
+#results-dlg{width:min(900px,94vw)}
+#results-dlg iframe{display:block;width:100%;height:70vh;border:0}
+#results-dlg form{padding:0 16px 14px}
+.btn[hidden]{display:none}
 .win{text-align:center}
 .win .big{font:400 clamp(54px,12vw,84px)/1 "Great Vibes",cursive;color:#fff;margin:6px 0 8px;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 40px rgba(159,196,255,.95)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
@@ -192,7 +202,7 @@ dialog .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin
 @media(max-width:480px){.bingo-wrap .intro{padding:18px 12px}}
 @media(prefers-reduced-motion:reduce){.sq{transition:none}.confetti{display:none}}
 @media print{
-  .tools,.player input,.progress,dialog{display:none}
+  .tools,.player input,.player-warn,.sync,.progress,dialog{display:none}
   .sq{color:#000;background:none!important;border:1px solid #888;box-shadow:none!important;font-size:9.5pt}
   .sq .who,.sq.free .who{color:#000}.letters span{color:#000;text-shadow:none}
   .how li::before{color:#000;background:none;border-color:#888}
@@ -206,7 +216,7 @@ dialog .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin
 <div class="top">
   <a class="brand" href="index.html"><span class="capN">N</span>iña Faith · 18</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
-  <nav id="site-nav" aria-label="Pages"><a href="index.html">The Debutante</a><a href="program.html">Program &amp; Script</a><a href="bingo.html" aria-current="page">Human Bingo</a><a href="index.html#contact">Contact</a></nav>
+  <nav id="site-nav" aria-label="Pages"><a href="index.html">The Debutante</a><a href="program.html" data-program>Program &amp; Script</a><a href="bingo.html" aria-current="page">Human Bingo</a><a href="index.html#contact">Contact</a></nav>
 </div>
 
 <section class="scene">
@@ -229,32 +239,37 @@ dialog .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin
   <h2>How to Play</h2>
   <p>Mingle, meet new faces, and fill your card. Every square asks you to <b>find someone who…</b> fits the description. Ask around, and when you find a match, tap the square and write their name.</p>
   <ol class="how">
-    <li><span>Type your name at the top of your card.</span></li>
+    <li><span>Type your name at the top of your card. It is <b>required</b> before you can play.</span></li>
     <li><span>Find a guest who fits a square, then tap it and enter their name.</span></li>
     <li><span>The same guest can sign more than one square if they fit. Niña's square is free.</span></li>
-    <li><span>Fill <b>all 24 squares</b> on your card, then shout <b>"Bingo!"</b> and show your card to the host.</span></li>
+    <li><span>Fill <b>all 24 squares</b> on your card, then shout <b>"Bingo!"</b></span></li>
+    <li><span>Tap <b>Submit card</b> to send it to the host. Submitting is open only on the day of the program, <b>January 16, 2027</b>. Keep this page open while you play, because refreshing it starts a new card.</span></li>
   </ol>
 </section>
 
 <article class="seg in" id="card">
   <div class="card-head">
-    <label class="player">Player <input id="player" type="text" maxlength="40" placeholder="Your name" autocomplete="name"></label>
+    <label class="player">Player <input id="player" type="text" maxlength="40" placeholder="Your name (required)" autocomplete="name" required aria-describedby="player-warn"></label>
     <span class="progress" id="progress" aria-live="polite">0 / 24 found</span>
   </div>
+  <p class="player-warn" id="player-warn" role="alert"></p>
   <div class="letters" aria-hidden="true"><span>N</span><span>I</span><span>Ñ</span><span>A</span><span>18</span></div>
   <div class="grid" id="grid" role="grid" aria-label="Human bingo card"></div>
   <div class="tools">
+    <button class="btn" type="button" id="submit-card">Submit card</button>
+    <button class="btn" type="button" id="see-results" hidden>See results</button>
     <button class="btn ghost" type="button" id="clear">Clear names</button>
     <button class="btn ghost" type="button" id="shuffle">New card</button>
     <button class="btn ghost" type="button" onclick="print()">Print card</button>
   </div>
+  <p class="sync" id="sync" role="status"></p>
 </article>
 
 <article class="seg in" id="prizes">
   <header><h2>Prizes &amp; House Rules</h2></header>
   <ul class="prizes">
     <li>Only a full card wins: every square must have a name. A straight line doesn't count.</li>
-    <li>The first three guests with a full card win a prize from the debutante.</li>
+    <li>The first three guests to submit a full card win a prize from the debutante.</li>
     <li>The host may ask a signer to prove it, so no made-up names!</li>
     <li>Play during cocktails and dinner, but please stay seated during the program segments.</li>
   </ul>
@@ -277,12 +292,17 @@ dialog .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin
   </form>
 </dialog>
 
+<dialog id="results-dlg" aria-label="Bingo results">
+  <iframe id="results-frame" title="Bingo results"></iframe>
+  <form method="dialog"><div class="row"><button class="btn">Close</button></div></form>
+</dialog>
+
 <dialog id="win">
   <form method="dialog" class="win">
     <h3>You did it</h3>
     <p class="big">Bingo!</p>
-    <p id="win-msg">Show this card to the host to claim your prize.</p>
-    <div class="row" style="justify-content:center"><button class="btn" value="ok">Keep playing</button></div>
+    <p id="win-msg">Submit your card to the host to claim your prize.</p>
+    <div class="row" style="justify-content:center"><button class="btn" value="submit">Submit card</button><button class="btn ghost" value="ok">Close</button></div>
   </form>
 </dialog>
 
@@ -446,6 +466,73 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const stamp = `<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">${window.LILY ? LILY.lily(50, 56, 46, 0, .92) : ""}</svg>`;
 const done = i => i === FREE || !!st.names[i];
 
+// ---------- send the card to the host's results page ----------
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+const sync = document.getElementById("sync"), pWarn = document.getElementById("player-warn");
+if (!st.id) { st.id = newId(); save(); }
+// st.dirty: submitted by the player but not yet received by the server. st.sent: the host has this exact card.
+let sending = false, timer = 0, edits = 0;
+const changed = () => {
+  edits++;
+  if (st.sent) sync.textContent = "You changed your card. Tap Submit card again to update it.";
+  st.sent = false; save();
+};
+function submitCard() {
+  if (needName()) return;
+  const n = st.names.filter(Boolean).length;
+  if (!n) { sync.textContent = "Fill at least one square before you submit."; return; }
+  if (n < 24 && !confirm(`Your card has ${n} of 24 squares. Only a full card can win. Submit it anyway?`)) return;
+  st.dirty = true; save(); send();
+}
+async function send() {
+  clearTimeout(timer);
+  if (sending || !st.dirty || !st.player) return;
+  sending = true; sync.textContent = "Sending your card…";
+  const at = edits;
+  try {
+    const r = await fetch("bingo-save.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      card: st.id, player: st.player,
+      answers: st.cells.map((c, i) => ({ q: PROMPTS[c], name: st.names[i] })).filter((_, i) => i !== FREE)
+    }) });
+    const res = await r.json();
+    if (r.status >= 400 && r.status < 500) { // refused, for example on the wrong day: trying again won't help
+      st.dirty = false; sync.textContent = res.error;
+    } else {
+      if (!r.ok || !res.ok) throw new Error("not saved");
+      st.dirty = false; st.sent = at === edits;
+      sync.textContent = st.sent ? (res.test ? "Test card submitted." : "Submitted! The host has your card.") : "Submitted, but you changed your card since. Tap Submit card again to update it.";
+    }
+    if (r.ok && isAdmin) showResults();
+  } catch {
+    sync.textContent = "Not sent yet. Keep this page open and we'll keep trying.";
+    timer = setTimeout(send, 5000);
+  }
+  save(); sending = false;
+}
+// admin devices only: see the results without leaving the game (the server decides who is an admin)
+let isAdmin = false;
+const seeBtn = document.getElementById("see-results"), resDlg = document.getElementById("results-dlg"), resFrame = document.getElementById("results-frame");
+function showResults() { resFrame.src = "bingo-admin.php"; if (!resDlg.open) resDlg.showModal(); }
+seeBtn.addEventListener("click", showResults);
+resDlg.addEventListener("close", () => { resFrame.src = "about:blank"; });
+fetch("bingo-save.php", { cache: "no-store" }).then(r => r.json()).then(r => { isAdmin = r.admin === true; seeBtn.hidden = !isAdmin; }).catch(() => {});
+addEventListener("online", send);
+document.getElementById("submit-card").addEventListener("click", submitCard);
+document.getElementById("win").addEventListener("close", e => { if (e.target.returnValue === "submit") submitCard(); e.target.returnValue = ""; });
+// a finished card stays in the results; starting over begins a new entry
+const restart = cells => {
+  if (sending || st.dirty) { alert("Your card is still being sent to the host. Please try again in a moment."); return; }
+  if (st.won) st.id = newId();
+  st.cells = cells; st.names = Array(25).fill(""); st.won = 0; st.sent = false; sync.textContent = "";
+  save(); render();
+};
+const needName = () => {
+  if (st.player) return false;
+  pWarn.textContent = "Please enter your name first, then you can fill your card.";
+  player.setAttribute("aria-invalid", "true"); player.focus();
+  return true;
+};
+
 function render() {
   grid.innerHTML = st.cells.map((c, i) => i === FREE
     ? `<div class="sq free" role="gridcell" aria-label="Free square: Niña">${stamp}<span class="q">FREE</span><span class="who"><span class="capN">N</span>iña</span></div>`
@@ -472,18 +559,18 @@ function confetti() {
 function after() {
   const full = render();
   if (full && !st.won) {
-    document.getElementById("win-msg").textContent = `${st.player ? st.player + ", you" : "You"} filled the whole card! Show it to the host to claim your prize.`;
+    document.getElementById("win-msg").textContent = `${st.player ? st.player + ", you" : "You"} filled the whole card! Submit it to the host to claim your prize.`;
     document.getElementById("win").showModal(); confetti();
   }
   st.won = full ? 1 : 0;
-  save();
+  changed();
 }
 
 // sign a square
 const dlg = document.getElementById("dlg"), dName = document.getElementById("dlg-name"), warn = document.getElementById("dlg-warn");
 let cur = -1;
 grid.addEventListener("click", e => {
-  const b = e.target.closest("button.sq"); if (!b) return;
+  const b = e.target.closest("button.sq"); if (!b || needName()) return;
   cur = +b.dataset.i;
   document.getElementById("dlg-q").textContent = PROMPTS[st.cells[cur]];
   dName.value = st.names[cur]; warn.textContent = "";
@@ -499,14 +586,25 @@ document.getElementById("dlg-cancel").addEventListener("click", () => dlg.close(
 document.getElementById("dlg-remove").addEventListener("click", () => { st.names[cur] = ""; dlg.close(); after(); });
 
 player.value = st.player;
-player.addEventListener("input", () => { st.player = player.value.trim(); save(); });
+player.addEventListener("input", () => {
+  st.player = player.value.trim().replace(/\s+/g, " ");
+  if (st.player) { pWarn.textContent = ""; player.removeAttribute("aria-invalid"); }
+  changed();
+});
 document.getElementById("clear").addEventListener("click", () => {
-  if (!st.names.some(Boolean) || confirm("Clear all the names on your card?")) { st.names = Array(25).fill(""); st.won = 0; save(); render(); }
+  if (!st.names.some(Boolean) || confirm("Clear all the names on your card?")) restart(st.cells);
 });
 document.getElementById("shuffle").addEventListener("click", () => {
-  if (confirm("Get a brand-new card? This clears your current squares.")) { st.cells = newCard(); st.names = Array(25).fill(""); st.won = 0; save(); render(); }
+  if (confirm("Get a brand-new card? This clears your current squares.")) restart(newCard());
 });
+// opening or refreshing the page always gives a fresh card, unless a submitted card is still waiting to reach the host
+if (!st.dirty) {
+  st = { cells: newCard(), names: Array(25).fill(""), player: "", won: 0, id: newId() };
+  player.value = ""; save();
+}
 render();
+if (st.sent) sync.textContent = "Submitted! The host has your card.";
+send();
 }
 
 {
