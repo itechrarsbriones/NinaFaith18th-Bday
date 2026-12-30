@@ -420,18 +420,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   .js .s-scroll .scroll li[data-reveal],.js .s-scroll .scroll h3[data-reveal]{opacity:1;transform:none;filter:none;transition:none}
   .js .s-floral .scroll li[data-reveal]::before,.js .s-floral .scroll li[data-reveal]::after,.js .s-floral .scroll[data-reveal] .fl{opacity:1;scale:1;rotate:0deg;transition:none}
 }
-.auto{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);z-index:20;display:flex;align-items:center;gap:10px;
-  padding:8px 16px 8px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.7);color:#fff;cursor:pointer;font:600 13px/1 Cinzel,serif;letter-spacing:.04em;
-  background:linear-gradient(180deg,rgba(15,82,186,.9),rgba(8,37,103,.92));box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .4s}
-.auto[hidden]{display:none}
-.auto:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.auto .disc{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
-.auto svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.auto.on svg{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
-.auto:not(.on){opacity:.75}
-@media(max-width:600px){.auto .lbl{display:none}.auto{padding:8px}}
-@media(prefers-reduced-motion:reduce){.auto.on svg{animation:none}}
 .gift-block{margin-top:clamp(64px,9vw,110px)}
 .qr{width:min(300px,78vw);margin:30px auto 0;padding:10px;border-radius:22px;background:linear-gradient(180deg,#ffffff,#c9d3e3);box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 40px rgba(159,196,255,.45),0 20px 50px rgba(0,0,0,.45)}
 .qr div{aspect-ratio:311/395;overflow:hidden;border-radius:14px;background:#fff}
@@ -451,12 +440,11 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 @media print{.to-top{display:none}}
 /* phones: smaller floating buttons that turn see-through while the page is scrolling, so the names behind them stay readable */
 @media(max-width:760px){
-  .music,.auto{padding:4px}.music .disc,.auto .disc{width:34px;height:34px}
-  .auto{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 52px)}
+  .music{padding:4px}.music .disc{width:34px;height:34px}
   .to-top{width:44px;height:44px}.to-top b{font-size:18px}
   .e18-arrow{width:36px;height:36px;font-size:24px}
-  .music,.auto,.to-top.show,.e18-arrow{transition:opacity .35s ease,transform .3s,background .3s}
-  body.scrolling .music,body.scrolling .auto,body.scrolling .to-top.show,body.scrolling .e18-arrow:not(:disabled){opacity:.3}
+  .music,.to-top.show,.e18-arrow{transition:opacity .35s ease,transform .3s,background .3s}
+  body.scrolling .music,body.scrolling .to-top.show,body.scrolling .e18-arrow:not(:disabled){opacity:.3}
 }
 </style>
 </head>
@@ -589,7 +577,7 @@ body.leaving{opacity:0;transition:opacity .45s ease}
   </div></article>
   </div>
   </div>
-  <p class="e18-hint" aria-hidden="true">The next list opens by itself</p>
+  <p class="e18-hint" aria-hidden="true">Swipe for the next list</p>
 </section>
 
 <section id="tables" aria-labelledby="tables-title">
@@ -676,10 +664,6 @@ body.leaving{opacity:0;transition:opacity .45s ease}
 </footer>
 
 <audio id="bgm" src="music/One%20Direction%20-%2018%20(Studio%20Instrumental).mp3" loop preload="auto"></audio>
-<button class="auto" id="auto" type="button" aria-pressed="false" hidden>
-  <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l5 5 5-5M7 13l5 5 5-5"/></svg></span>
-  <span class="lbl" id="auto-lbl">Auto-scroll: off</span>
-</button>
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="Play background music">
   <span class="disc"><svg id="music-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   <span class="lbl">18 · One Direction</span>
@@ -704,7 +688,7 @@ const T = [
   ["Ms. Mariahney Damaolao","Ms. Twinkalet Ogabang","Ms. Layel Escalante","Ms. Layve Gem Escalante","Ms. Akihira Sellona","Mr. Garveen Cañedo","Ms. Kassandra Deiparine","Ms. Actrezah Dingal","Mr. Fritz Lykhaim Arquillano","Mr. Hutch","Ms. Sophie Canencia","Ms. Yuri Nicole","Mr. Tamtam","Mr. Poyo"],
   ["Ate Armie Adlawan","Ate Joanna","Ate Pinky","Ms. Hannah","Ms. Katrina Kate Pantuan","Ms. Ikaika Adlawan","Mr. Matthew Unabia","Mr. Marco","Ms. Ashley Kate Tolentino","Ms. Zyrenne Arago","Ms. Lila Fernandez"],
   ["Mrs. Maria Dolores Deiparine","Mr. Allan Briones","Ms. Myca Briones","Ms. Lara","Ms. Charlene Briones","Ms. Arlene Briones","Mrs. Linda Briones","Mr. Arnold Briones","Mr. Arniel Briones","Ms. Maxene","Mr. Mike","Mr. Beltran Villanueva","Mr. Jun"],
-  ["Ms. Connie Alinsornorin","Ms. Camile Alinsornorin","Mrs. Melissa Campo","Ms. Trexie Ann Gonzales"]
+  ["Ms. Connie Alinsornorin","Ms. Camile Alinsornorin","Mrs. Melissa Campo","Ms. Trexie Ann Gonzales","Ms. Sybelle Leyson"]
 ];
 // a guest's personal link ends in ?g=their-code (the same code guests.php makes): greet them by name
 {
@@ -866,7 +850,7 @@ const sec = document.getElementById("eighteens"), track = sec.querySelector(".e1
 const slides = [...track.children], arrows = sec.querySelectorAll(".e18-arrow");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let cur = 0;
-const go = sec._go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft, behavior: still.matches ? "instant" : "smooth" }); };
+const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft, behavior: still.matches ? "instant" : "smooth" }); };
 arrows.forEach(b => b.addEventListener("click", () => go(cur + +b.dataset.step)));
 track.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); } });
 const paint = () => {
@@ -880,6 +864,7 @@ const paint = () => {
   const i = Math.round(x / w);
   if (i !== cur) { cur = i; }
   arrows[0].disabled = cur === 0; arrows[1].disabled = cur === slides.length - 1;
+  sec.classList.toggle("done", cur === slides.length - 1);   // no "next list" hint on the last one
 };
 let raf = 0;
 track.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }, { passive: true });
@@ -893,76 +878,6 @@ addEventListener("resize", () => {
   paint();
 });
 paint();
-// The lists play by themselves: each one glides down to its last name, pauses, then turns to the next.
-// Until the last list has finished, the page can't be scrolled down past this section (scrolling up and the menu links still work).
-{
-  const PAUSE = 1800, MIN = 5000, GLIDE = 6, IDLE = 1500, TURN = 1000, MOST = 11000, AGAIN = 6000;  // ms at a list's end, least ms per list, seconds to glide down a list, ms after a touch before gliding on, ms per turn, most ms on an untouched list, ms per list when replaying
-  const last = slides.length - 1;
-  let done = false, inside = false, tgt = 0, turnT = 0, shownT = 0, endT = 0, quietT = 0, jumpT = 0, touching = false, pos = 0, prevT = 0, prevY = scrollY, ty = 0, left = false;
-  const now = () => performance.now();
-  const top = () => sec.getBoundingClientRect().top + scrollY - (document.querySelector(".top").offsetHeight || 0);
-  // the page position where the current list's last name is fully in view
-  const limit = () => Math.max(top(), scrollY + slides[tgt].querySelector(".e18-in").getBoundingClientRect().bottom + 40 - innerHeight);
-  const put = y => window.scrollTo({ top: y, behavior: "instant" });
-  const locked = () => !done && inside && now() > jumpT;
-  const show = i => { tgt = i; turnT = now() + TURN; shownT = now(); endT = 0; };
-  // a sideways swipe or an arrow also moves the show along
-  track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); if (now() > turnT && i !== tgt) { tgt = i; shownT = now(); endT = 0; } }, { passive: true });
-  arrows.forEach(b => b.addEventListener("click", () => { show(Math.max(0, Math.min(last, cur + +b.dataset.step))); }, true));
-  const finish = () => { done = true; inside = false; sec.classList.add("done"); left = false; };
-  const turn = () => { show(tgt + 1); go(tgt); window.scrollTo({ top: top(), behavior: still.matches ? "instant" : "smooth" }); };
-  const tick = t => {
-    requestAnimationFrame(tick);
-    const dt = Math.min(t - prevT, 500) / 1000; prevT = t;   // by the clock, so slow phones glide at the same speed
-    if (!document.body.classList.contains("opened") || !track.clientWidth || now() < jumpT) return;
-    const T = top(), L = limit(), y = scrollY;
-    if (done) {   // played once: the page is free, and coming back to the section keeps the lists turning
-      const here = y > T - innerHeight / 3 && y < T + sec.offsetHeight - innerHeight / 2;
-      if (!here) { left = true; shownT = now(); }
-      else if (left && !touching && now() > quietT && now() - shownT > AGAIN) { show(tgt < last ? tgt + 1 : 0); go(tgt); }
-      return;
-    }
-    if (y < T - 4) { if (now() > turnT) inside = false; return; }
-    if (!inside) { if (y > L + 4) return; inside = true; shownT = now(); endT = 0; pos = y; }   // already further down the page: leave it alone
-    if (now() < turnT) { pos = y; return; }
-    if (y > L + 1) { put(L); pos = L; return; }
-    if (y >= L - 2) {
-      if (!endT) endT = now();
-      if (!touching && now() - endT > PAUSE && now() - shownT > MIN) tgt < last ? turn() : finish();
-      return;
-    }
-    endT = 0;
-    if (touching || now() < quietT) { pos = y; return; }
-    if (now() - shownT > (still.matches ? MIN : MOST)) { put(L); pos = L; return; }   // animations off, or a very slow device: go straight to the end of the list
-    if (still.matches) return;
-    if (Math.abs(pos - y) > 2) pos = y;
-    pos = Math.min(L, pos + Math.max(60, (L - T) / GLIDE) * dt);
-    put(pos);
-  };
-  requestAnimationFrame(tick);
-  // a fast fling can't jump over the section, and the phone's glide is stopped at the end of the list
-  addEventListener("scroll", () => {
-    const y = scrollY, p = prevY; prevY = y;
-    if (done || now() < jumpT || now() < turnT || y <= p || !document.body.classList.contains("opened")) return;
-    const L = limit();
-    if (y <= L + 1 || !(inside || p <= L + 1)) return;
-    if (!inside) { inside = true; shownT = now(); endT = 0; }
-    const de = document.documentElement;
-    put(L); pos = prevY = L; de.style.overflow = "hidden";
-    requestAnimationFrame(() => { de.style.overflow = ""; put(L); });
-  }, { passive: true });
-  const quiet = () => { quietT = now() + IDLE; };
-  const blocked = () => locked() && (now() < turnT || scrollY >= limit() - 2);
-  addEventListener("wheel", e => { quiet(); if (e.deltaY > 0 && blocked() && e.cancelable) e.preventDefault(); }, { passive: false });
-  addEventListener("touchstart", e => { touching = true; quiet(); ty = e.touches[0].clientY; }, { passive: true });
-  addEventListener("touchmove", e => { quiet(); if (ty - e.touches[0].clientY > 0 && e.cancelable && blocked() && !track.contains(e.target)) e.preventDefault(); }, { passive: false });
-  for (const n of ["touchend", "touchcancel"]) addEventListener(n, e => { touching = e.touches.length > 0; quiet(); }, { passive: true });
-  addEventListener("keydown", e => { quiet(); if (e.key === "Tab") jumpT = now() + 1000; });
-  // menu links and buttons that lead to another part of the page may pass through
-  addEventListener("click", e => { quiet(); if (e.target.closest && e.target.closest("a[href*='#'], #to-top")) { inside = false; jumpT = now() + 2000; } }, true);
-  // the page's own auto-scroll waits while the lists are playing
-  window.e18Busy = () => !done && inside;
-}
 }
 
 // glowing bokeh lights behind each 18s panel
@@ -1087,32 +1002,6 @@ document.querySelectorAll('a[href$=".html"]').forEach(a => a.addEventListener("c
 }));
 addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 
-// auto-scroll: after the invitation opens the page glides down on its own;
-// any scroll, swipe, tap or key pauses it, and it resumes after a few idle seconds
-const autoScroll = (() => {
-  const btn = document.getElementById("auto"), lbl = document.getElementById("auto-lbl");
-  const SPEED = 42, IDLE = 5000;           // pixels per second, ms of no input before resuming
-  let enabled = !matchMedia("(prefers-reduced-motion: reduce)").matches, running = false, last = 0, pos = 0, idleT = 0, raf = 0;
-  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-  const show = () => { btn.classList.toggle("on", enabled); btn.setAttribute("aria-pressed", enabled); lbl.textContent = "Auto-scroll: " + (enabled ? "on" : "off"); btn.setAttribute("aria-label", enabled ? "Turn auto-scroll off" : "Turn auto-scroll on"); };
-  const step = t => {
-    if (!running) return;
-    const dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
-    pos += SPEED * dt;
-    if (window.e18Busy && window.e18Busy()) { pos = scrollY; raf = requestAnimationFrame(step); return; }
-    window.scrollTo({ top: pos, behavior: "instant" });
-    if (atBottom()) { stop(); return; }
-    raf = requestAnimationFrame(step);
-  };
-  const start = () => { if (!enabled || running || atBottom()) return; running = true; last = 0; pos = scrollY; raf = requestAnimationFrame(step); };
-  const stop = () => { running = false; cancelAnimationFrame(raf); };
-  const later = ms => { clearTimeout(idleT); idleT = setTimeout(start, ms); };
-  const userInput = e => { if (e.target.closest && e.target.closest("#auto")) return; stop(); if (enabled) later(IDLE); };
-  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(t => addEventListener(t, userInput, { passive: true }));
-  btn.addEventListener("click", () => { enabled = !enabled; show(); clearTimeout(idleT); enabled ? start() : stop(); });
-  return { begin(delay) { btn.hidden = false; show(); if (enabled) later(delay); } };
-})();
-
 // background music: starts on the first tap/click anywhere (browsers block autoplay with sound), toggled by the button
 {
   const a = document.getElementById("bgm"), b = document.getElementById("music"), ic = document.getElementById("music-ic");
@@ -1136,7 +1025,7 @@ const autoScroll = (() => {
   const toTop = () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
   toTop();
   addEventListener("load", toTop);
-  const opened = () => { toTop(); document.body.classList.add("opened"); document.body.classList.remove("locked"); startReveal(); autoScroll.begin(4000); };
+  const opened = () => { toTop(); document.body.classList.add("opened"); document.body.classList.remove("locked"); startReveal(); };
   {
     let musicGo = false;
     const startMusic = () => { if (musicGo) return; musicGo = true; userPaused = false; a.muted = false; play(); };
