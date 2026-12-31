@@ -1,9 +1,9 @@
 <?php
-// Makes one small page per guest in i/, for GitHub Pages. Run it after changing names in the Tables of index.html:
+// Makes one small page per guest in i/, plus invite-links.html listing them all, for GitHub Pages. Run it after changing names in the Tables of index.html:
 //   php build-invites.php
 // Each page gives Messenger a preview with the guest's name, then opens the invitation. Old pages are kept so sent links still work.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
-require __DIR__ . '/guests.php';
+require_once __DIR__ . '/guests.php';
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 @mkdir(__DIR__ . '/i');
 $made = [];
@@ -34,4 +34,7 @@ foreach (guest_tables() as $names) foreach ($names as $name) {
 </html>
 ');
 }
-echo count($made), " guest pages ready\n";
+ob_start();
+require __DIR__ . '/invite-links.php';
+file_put_contents(__DIR__ . '/invite-links.html', ob_get_clean());
+echo count($made), " guest pages and invite-links.html ready\n";

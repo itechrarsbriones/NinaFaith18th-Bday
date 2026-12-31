@@ -1,11 +1,14 @@
 <?php
-// Admin only: every guest's personal link, ready to send on Messenger.
+// Every guest's personal link, ready to send on Messenger. Admin only here;
+// build-invites.php also saves it as invite-links.html for GitHub Pages, where there is no login.
+require_once __DIR__ . '/guests.php';
+if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/bingo-db.php';
-require __DIR__ . '/guests.php';
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 try { $admin = bingo_is_admin(); } catch (Throwable $e) { $admin = false; }
 if (!$admin) { header('Location: bingo-admin.php'); exit; }
+}
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
@@ -13,6 +16,7 @@ $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Invitation Links</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +36,7 @@ label{display:flex;gap:6px;align-items:center;font-size:15px}input[type=checkbox
 <body>
 <main>
 <h1>Invitation Links</h1>
-<p>Tap <b>Copy message</b>, then paste it to that guest on Messenger. On a phone, <b>Share</b> lets you choose Messenger directly. <a href="bingo-admin.php">Bingo results</a></p>
+<p>Tap <b>Copy message</b>, then paste it to that guest on Messenger. On a phone, <b>Share</b> lets you choose Messenger directly.<?php if (PHP_SAPI !== 'cli'): ?> <a href="bingo-admin.php">Bingo results</a><?php endif ?></p>
 <?php if (!is_file(__DIR__ . '/i/' . guest_code(guest_tables()[0][0] ?? '') . '.html')): ?><p class="warn">Run <b>php build-invites.php</b> first to make the guest pages.</p><?php endif ?>
 <p><input type="search" id="find" placeholder="Find a guest" aria-label="Find a guest"></p>
 <p id="count" role="status"></p>
